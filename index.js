@@ -22,7 +22,7 @@ const Review = require('./models/review');
 
 const app = express();
 app.use(session({
-    secret: 'secreto_super_seguro_anibase',
+    secret: process.env.SESSION_SECRET || 'secreto_super_seguro_anibase',
     resave: false,
     saveUninitialized: true
 }));
@@ -62,9 +62,17 @@ const authLimiter = rateLimit({
 });
 
 // --- BOT AUTÓNOMO MASIVO (HISTÓRICO COMPLETO + ACTUALIZACIÓN DIARIA) ---
+let isSyncingAniList = false;
+
 async function sincronizarCatalogoCompletoAniList() {
+    if (isSyncingAniList) {
+        console.log('⏳ [BOT MASIVO] Ya hay una sincronización en curso, omitiendo llamada duplicada.');
+        return;
+    }
+
+    isSyncingAniList = true;
     console.log('🤖 [BOT MASIVO] Iniciando sincronización del catálogo histórico completo (1980 - Actualidad)...');
-    
+
     const estaciones = {
         'WINTER': 'Invierno',
         'SPRING': 'Primavera',
@@ -165,8 +173,8 @@ async function sincronizarCatalogoCompletoAniList() {
                         }
                     });
 
-                    const pageData = response.data.data.Page;
-                    const animesApi = pageData.media;
+                    const pageData = response.data?.data?.Page;
+                    const animesApi = pageData?.media;
 
                     if (!animesApi || animesApi.length === 0) break;
 
@@ -189,9 +197,9 @@ async function sincronizarCatalogoCompletoAniList() {
                         if (item.status === 'NOT_YET_RELEASED') estadoMapeado = 'Próximamente';
                         if (item.status === 'FINISHED') estadoMapeado = 'Finalizado';
 
-                        const tituloAnime = item.title.romaji || item.title.english || 'Sin título';
+                        const tituloAnime = item.title?.romaji || item.title?.english || 'Sin título';
                         const estudioNombre = item.studios && item.studios.nodes[0] ? item.studios.nodes[0].name : 'Desconocido';
-                        const puntuacionReal = item.averageScore ? (item.averageScore / 10).toFixed(1) : 0.0;
+                        const puntuacionReal = item.averageScore ? Number((item.averageScore / 10).toFixed(1)) : 0.0;
 
                         const formatAniDate = (d) => {
                             if (!d || !d.year) return '';
@@ -217,13 +225,13 @@ async function sincronizarCatalogoCompletoAniList() {
                         }
 
                         const temporadaEspanol = estaciones[item.season] || 'Invierno';
-                        const tagsExtraidos = item.tags ? item.tags.sort((a, b) => b.rank - a.rank).map(t => t.name) : [];
-                        
+                        const tagsExtraidos = item.tags ? [...item.tags].sort((a, b) => b.rank - a.rank).map(t => t.name) : [];
+
                         const relacionesMapeadas = item.relations?.edges ? item.relations.edges.map(edge => ({
-                            titulo: edge.node.title.romaji || edge.node.title.english,
+                            titulo: edge.node?.title?.romaji || edge.node?.title?.english || '',
                             tipoRelacion: edge.relationType,
-                            imagenUrl: edge.node.coverImage?.large || '',
-                            idAnilist: edge.node.id
+                            imagenUrl: edge.node?.coverImage?.large || '',
+                            idAnilist: edge.node?.id
                         })) : [];
 
                         await Anime.findOneAndUpdate(
@@ -231,9 +239,9 @@ async function sincronizarCatalogoCompletoAniList() {
                             {
                                 titulo: tituloAnime,
                                 titulosAlternativos: {
-                                    ingles: item.title.english || '',
-                                    romaji: item.title.romaji || '',
-                                    japones: item.title.native || ''
+                                    ingles: item.title?.english || '',
+                                    romaji: item.title?.romaji || '',
+                                    japones: item.title?.native || ''
                                 },
                                 sinopsis: item.description ? item.description.replace(/<[^>]*>?/gm, '') : 'Sin descripción',
                                 imagenUrl: item.coverImage ? item.coverImage.large : '',
@@ -255,13 +263,14 @@ async function sincronizarCatalogoCompletoAniList() {
                         );
                     }
 
-                    hayMasPaginas = pageData.pageInfo.hasNextPage;
+                    hayMasPaginas = Boolean(pageData.pageInfo?.hasNextPage);
                     paginaActual++;
-                    await new Promise(resolve => setTimeout(resolve, 800));
+                    await new Promise(resolve => setTimeout(resolve, 900));
 
                 } catch (error) {
+                    const status = error.response?.status;
                     console.error(`⚠️ Error en año ${anio} (página ${paginaActual}):`, error.response?.data || error.message);
-                    await new Promise(resolve => setTimeout(resolve, 5000));
+                    await new Promise(resolve => setTimeout(resolve, status === 429 ? 10000 : 5000));
                 }
             }
         }
@@ -269,6 +278,8 @@ async function sincronizarCatalogoCompletoAniList() {
         console.log('🎉 [BOT MASIVO] ¡Sincronización histórica completa finalizada con éxito!');
     } catch (error) {
         console.error('❌ Error general en el bot masivo:', error.message);
+    } finally {
+        isSyncingAniList = false;
     }
 }
 
@@ -281,7 +292,7 @@ mongoose.connect(MONGO_URI)
     console.log("¡Conexión exitosa a la base de datos de MongoDB Atlas! 🚀");
     app.listen(PORT, () => {
       console.log(`🔒 Servidor seguro corriendo en el puerto ${PORT}`);
-      
+
       // Al encender el servidor, arranca la sincronización masiva automática
       sincronizarCatalogoCompletoAniList();
 
@@ -341,12 +352,29 @@ app.post('/api/animes', async (req, res) => {
     try {
         const nuevoAnime = new Anime(req.body);
         const animeGuardado = await nuevoAnime.save();
-        res.status(201).json({ 
-            mensaje: '¡Anime guardado con éxito en la nube! 🌟', 
-            anime: animeGuardado 
+        res.status(201).json({
+            mensaje: '¡Anime guardado con éxito en la nube! 🌟',
+            anime: animeGuardado
         });
     } catch (error) {
         res.status(400).json({ error: 'Error al guardar el anime', detalle: error.message });
+    }
+});
+
+// OBTENER UN ANIME POR ID
+app.get('/api/animes/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: 'ID de anime no válido.' });
+        }
+        const anime = await Anime.findById(id).lean();
+        if (!anime) {
+            return res.status(404).json({ error: 'Anime no encontrado.' });
+        }
+        res.status(200).json(anime);
+    } catch (error) {
+        res.status(500).json({ error: 'Error al obtener el anime', detalle: error.message });
     }
 });
 
@@ -354,9 +382,9 @@ app.post('/api/animes', async (req, res) => {
 app.get('/api/animes', async (req, res) => {
     try {
         const page = parseInt(req.query.page) || 1;
-const allItems = req.query.all === 'true';
-const limit = allItems ? 0 : 20;
-const skip = allItems ? 0 : (page - 1) * limit;
+        const allItems = req.query.all === 'true';
+        const limit = allItems ? 0 : 20;
+        const skip = allItems ? 0 : (page - 1) * limit;
 
         const { titulo, genero, estado, tipo, temporada, anio, ordenar, tag } = req.query;
         let filtro = {};
@@ -393,7 +421,7 @@ const skip = allItems ? 0 : (page - 1) * limit;
             filtro.anio = Number(anio);
         }
 
-        let orden = { puntuacion: -1 }; 
+        let orden = { puntuacion: -1 };
         if (ordenar === 'popular_asc' || ordenar === 'menos populares') {
             orden = { puntuacion: 1 };
         } else if (ordenar === 'popular_desc' || ordenar === 'más populares') {
@@ -412,17 +440,17 @@ const skip = allItems ? 0 : (page - 1) * limit;
             .limit(limit)
             .lean();
 
+        const totalPages = limit > 0 ? Math.max(1, Math.ceil(totalAnimes / limit)) : 1;
+
         res.status(200).json({
             animes,
             currentPage: page,
-            totalPages: Math.ceil(totalAnimes / limit) || 1,
+            totalPages,
             totalAnimes
         });
     } catch (error) {
         res.status(500).json({ error: 'Error al obtener los animes', detalle: error.message });
     }
-
-
 });
 
 // RUTA PARA ELIMINAR UN ANIME POR SU ID
@@ -430,7 +458,7 @@ app.delete('/api/animes/:id', async (req, res) => {
     try {
         const { id } = req.params;
         const animeEliminado = await Anime.findByIdAndDelete(id);
-        
+
         if (!animeEliminado) {
             return res.status(404).json({ error: 'Anime no encontrado en la base de datos.' });
         }
@@ -570,9 +598,9 @@ app.get('/auth/google', (req, res, next) => {
     const host = req.get('host');
     const dynamicCallback = `${protocol}://${host}/auth/google/callback`;
 
-    passport.authenticate('google', { 
+    passport.authenticate('google', {
         scope: ['profile', 'email'],
-        callbackURL: dynamicCallback 
+        callbackURL: dynamicCallback
     })(req, res, next);
 });
 
@@ -581,7 +609,7 @@ app.get('/auth/google/callback', (req, res, next) => {
     const host = req.get('host');
     const dynamicCallback = `${protocol}://${host}/auth/google/callback`;
 
-    passport.authenticate('google', { 
+    passport.authenticate('google', {
         failureRedirect: '/',
         callbackURL: dynamicCallback,
         failureMessage: true
@@ -590,7 +618,7 @@ app.get('/auth/google/callback', (req, res, next) => {
             console.log("Error en autenticación de Google:", err);
             return res.redirect('/');
         }
-        
+
         try {
             const googleUser = req.user._json || req.user;
             const email = googleUser.email || (googleUser.emails && googleUser.emails[0] ? googleUser.emails[0].value : 'google@user.com');
@@ -615,9 +643,11 @@ app.get('/auth/google/callback', (req, res, next) => {
                 avatar: dbUser.avatar
             };
 
+            const safeUserJson = JSON.stringify(JSON.stringify(userData));
+
             res.send(`
                 <script>
-                    localStorage.setItem('anibase_user', '${JSON.stringify(userData)}');
+                    localStorage.setItem('anibase_user', ${safeUserJson});
                     window.location.href = '/';
                 </script>
             `);
@@ -762,6 +792,11 @@ app.delete('/api/reviews/:reviewId', async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: 'Error al eliminar reseña', detalle: error.message });
     }
+});
+
+// SOPORTE DE URLs LIMPIAS PARA FICHAS DE ANIME / FORMATOS
+app.get(/^\/(anime|ova|ona|pelicula|especial)\/.+$/i, (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 module.exports = app;

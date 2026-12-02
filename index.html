@@ -197,7 +197,7 @@
                         </div>
 
                         <input type="file" id="avatarFileInput" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" onchange="handleAvatarUpload(event)">
-                        
+
                         <p class="text-[10px] text-gray-400 max-w-[220px] leading-tight mb-4">
                             Formatos: JPG o PNG (máx. 5 MB). La plataforma analiza y rechaza automáticamente contenido explícito.
                         </p>
@@ -360,57 +360,57 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
-        <input type="text" id="dirSearchInput" oninput="applyDirectoryFilters()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
-        <select id="dirAnioFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los años</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
-        <select id="dirGeneroFilter" onchange="applyDirectoryFilters()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los géneros</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
-        <select id="dirTagFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todas las etiquetas</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
-        <select id="dirEstadoFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los estados</option>
-            <option value="En emisión">En emisión</option>
-            <option value="Finalizado">Finalizado</option>
-            <option value="Próximamente">Próximamente</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
-        <select id="dirTipoFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los tipos</option>
-            <option value="Serie">Serie</option>
-            <option value="Película">Película</option>
-            <option value="OVA">OVA</option>
-            <option value="Especial">Especial</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
-        <select id="dirSortOrder" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="popular_desc">🔥 Más populares</option>
-            <option value="popular_asc">📉 Menos populares</option>
-            <option value="recent">⏰ Recién agregados</option>
-            <option value="az">🔤 Alfabético (A-Z)</option>
-        </select>
-    </div>
-</div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
+                        <input type="text" id="dirSearchInput" oninput="applyDirectoryFilters()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
+                        <select id="dirAnioFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los años</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
+                        <select id="dirGeneroFilter" onchange="applyDirectoryFilters()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
+                        <select id="dirTagFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todas las etiquetas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
+                        <select id="dirEstadoFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los estados</option>
+                            <option value="En emisión">En emisión</option>
+                            <option value="Finalizado">Finalizado</option>
+                            <option value="Próximamente">Próximamente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
+                        <select id="dirTipoFilter" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los tipos</option>
+                            <option value="Serie">Serie</option>
+                            <option value="Película">Película</option>
+                            <option value="OVA">OVA</option>
+                            <option value="Especial">Especial</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
+                        <select id="dirSortOrder" onchange="applyDirectoryFilters()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="popular_desc">🔥 Más populares</option>
+                            <option value="popular_asc">📉 Menos populares</option>
+                            <option value="recent">⏰ Recién agregados</option>
+                            <option value="az">🔤 Alfabético (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button onclick="resetDirectoryFilters()" class="bg-accent hover:bg-accenthover text-white px-4 py-2 rounded-xl text-xs font-semibold transition shadow-lg shadow-accent/20 cursor-pointer">
@@ -434,12 +434,12 @@
 
                 <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
                     <div id="seasonButtonsContainer" class="flex flex-wrap gap-2">
-                        <button onclick="filterSeasonTab('Invierno')" class="season-btn bg-accent text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-md cursor-pointer">❄️ Invierno</button>
-                        <button onclick="filterSeasonTab('Primavera')" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🌸 Primavera</button>
-                        <button onclick="filterSeasonTab('Verano')" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">☀️ Verano</button>
-                        <button onclick="filterSeasonTab('Otoño')" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🍁 Otoño</button>
+                        <button onclick="filterSeasonTab('Invierno', event)" class="season-btn bg-accent text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-md cursor-pointer">❄️ Invierno</button>
+                        <button onclick="filterSeasonTab('Primavera', event)" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🌸 Primavera</button>
+                        <button onclick="filterSeasonTab('Verano', event)" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">☀️ Verano</button>
+                        <button onclick="filterSeasonTab('Otoño', event)" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🍁 Otoño</button>
                     </div>
-                    
+
                     <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
                         <div class="w-full sm:w-48">
                             <select id="seasonYearFilter" onchange="renderTemporadas()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-200 focus:outline-none focus:border-accent transition">
@@ -486,58 +486,58 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
-        <input type="text" id="listSearchInput" oninput="renderMiListaUI()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
-        <select id="listAnioFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los años</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
-        <select id="listGeneroFilter" onchange="renderMiListaUI()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los géneros</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
-        <select id="listTagFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todas las etiquetas</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
-        <select id="listEstadoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los estados</option>
-            <option value="En emisión">En emisión</option>
-            <option value="Finalizado">Finalizado</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
-        <select id="listTipoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="">Todos los tipos</option>
-            <option value="Serie">Serie</option>
-            <option value="Película">Película</option>
-            <option value="OVA">OVA</option>
-            <option value="Especial">Especial</option>
-        </select>
-    </div>
-    <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
-        <select id="listSortOrder" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-            <option value="popular_desc">🔥 Más populares</option>
-            <option value="popular_asc">📉 Menos populares</option>
-            <option value="recent">⏰ Recién agregados</option>
-            <option value="az">🔤 Alfabético (A-Z)</option>
-        </select>
-    </div>
-</div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
+                        <input type="text" id="listSearchInput" oninput="renderMiListaUI()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
+                        <select id="listAnioFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los años</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
+                        <select id="listGeneroFilter" onchange="renderMiListaUI()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
+                        <select id="listTagFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todas las etiquetas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
+                        <select id="listEstadoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los estados</option>
+                            <option value="En emisión">En emisión</option>
+                            <option value="Finalizado">Finalizado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
+                        <select id="listTipoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="">Todos los tipos</option>
+                            <option value="Serie">Serie</option>
+                            <option value="Película">Película</option>
+                            <option value="OVA">OVA</option>
+                            <option value="Especial">Especial</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
+                        <select id="listSortOrder" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                            <option value="popular_desc">🔥 Más populares</option>
+                            <option value="popular_asc">📉 Menos populares</option>
+                            <option value="recent">⏰ Recién agregados</option>
+                            <option value="az">🔤 Alfabético (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
 
-              <div id="miListaGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>  
+                <div id="miListaGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
             </div>
         </section>
 
@@ -545,7 +545,7 @@
         <section id="section-serieson" class="tab-section hidden space-y-6">
             <div class="bg-cardbg border border-accent/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
                 <div class="absolute -right-20 -top-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
-                
+
                 <div class="max-w-3xl mx-auto">
                     <div class="text-center mb-8">
                         <div class="inline-flex items-center gap-2 bg-accent/20 text-accent border border-accent/30 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider mb-3">
@@ -556,7 +556,7 @@
                     </div>
 
                     <div id="quizContainer" class="bg-darkbg border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-                        
+
                         <!-- Pantalla Inicial -->
                         <div id="quizWelcomeView" class="text-center py-6 space-y-6">
                             <div class="w-20 h-20 mx-auto rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center text-accent text-3xl shadow-lg">
@@ -577,7 +577,7 @@
                                 <span id="quizProgressText" class="font-bold text-accent">Pregunta 1 de 10</span>
                                 <span id="quizCategoryBadge" class="bg-gray-800 px-2.5 py-1 rounded-lg text-pink-400 font-bold">Preferencias</span>
                             </div>
-                            
+
                             <div class="space-y-4">
                                 <h4 id="quizQuestionTitle" class="text-lg sm:text-xl font-bold text-white"></h4>
                                 <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3 pt-2"></div>
@@ -597,7 +597,7 @@
                                 <i class="fa-solid fa-circle-check mr-1.5"></i> ¡Match Perfecto Encontrado!
                             </div>
                             <h4 class="text-2xl font-extrabold text-white">Tu anime recomendado por Neko es:</h4>
-                            
+
                             <div id="quizResultContent" class="bg-cardbg border border-pink-500/40 rounded-2xl p-6 text-left max-w-xl mx-auto shadow-xl text-gray-200 space-y-3"></div>
 
                             <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
@@ -773,7 +773,7 @@
     <!-- Modal Ficha Detallada Anime -->
     <div id="detailModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-2 sm:p-4">
         <div class="bg-cardbg border border-gray-800 rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden my-auto">
-            
+
             <!-- Cabecera fija con el botón de cerrar siempre a la mano -->
             <div class="absolute top-3 right-3 z-20">
                 <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-gray-800/90 hover:bg-gray-700 text-gray-200 flex items-center justify-center transition cursor-pointer shadow-lg border border-white/10">
@@ -796,7 +796,7 @@
         </div>
     </div>
 
-   <!-- Modal Compartir Anime / Lista -->
+    <!-- Modal Compartir Anime / Lista -->
     <div id="shareModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
         <div class="bg-cardbg border border-gray-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-center">
             <button onclick="closeShareModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer">
@@ -807,7 +807,7 @@
             </div>
             <h3 class="text-xl font-bold text-white mb-2" id="shareModalTitle">Compartir con Amigos</h3>
             <p class="text-xs text-gray-400 mb-6" id="shareModalDesc">Envía tu recomendación o lista personalizada a tus contactos</p>
-            
+
             <div class="grid grid-cols-2 gap-3 mb-4">
                 <button onclick="shareVia('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white p-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
                     <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
@@ -930,7 +930,6 @@
                         <input type="text" id="generos" placeholder="Shounen, Acción, Fantasía" class="w-full bg-darkbg border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-accent transition">
                     </div>
                 </div>
-
 
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">URL de Imagen / Poster</label>
@@ -1184,19 +1183,30 @@
             { texto: "Para terminar: ¿Alguna condición extra que te encante?", opciones: ["Que tenga un plot-twist brutal al final", "Que los personajes secundarios tengan gran desarrollo", "Que trate sobre superación personal o arte", "Ninguna, confío plenamente en Neko"] }
         ];
 
-window.onload = async function() {
+        function getParsedUser(rawValue = null) {
+            const source = rawValue !== null ? rawValue : localStorage.getItem('anibase_user');
+            if (!source || typeof source !== 'string') return null;
+            try {
+                const parsed = JSON.parse(source);
+                if (parsed && typeof parsed === 'object') return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        window.onload = async function() {
+            currentUser = localStorage.getItem('anibase_user') || null;
             populateYearSelectors();
             populateGenreSelectors();
             checkAuthUI();
             checkUserSession();
             initLevelSystem();
-            
+
             cargarMiListaPersonal();
             await fetchAnimes();
             populateTagSelector();
-            
+
             await fetchForumPosts();
-setInterval(fetchForumPosts, 30000);
+            setInterval(fetchForumPosts, 30000);
 
             initPrivacySettings();
             const savedTab = localStorage.getItem('anibase_current_tab');
@@ -1205,8 +1215,9 @@ setInterval(fetchForumPosts, 30000);
             } else {
                 switchTab('inicio');
             }
-        };
 
+            await openAnimeFromUrlIfPresent();
+        };
 
         function initPrivacySettings() {
             const savedPrivacy = localStorage.getItem('nekoaoi_public_profile');
@@ -1223,38 +1234,36 @@ setInterval(fetchForumPosts, 30000);
             showToast(isPublic ? "Perfil cambiado a Público 🌐" : "Perfil cambiado a Privado 🔒", "success");
         }
 
-function populateYearSelectors() {
-    const currentYear = new Date().getFullYear();
-    const yearSelects = ['dirAnioFilter', 'listAnioFilter', 'seasonYearFilter', 'anio'];
-    
-    yearSelects.forEach(selectId => {
-        const el = document.getElementById(selectId);
-        if (!el) return;
-        el.innerHTML = '';
+        function populateYearSelectors() {
+            const currentYear = new Date().getFullYear();
+            const yearSelects = ['dirAnioFilter', 'listAnioFilter', 'seasonYearFilter', 'anio'];
 
-        // Agregar "Todos los años" solo en Directorio y Mi Lista
-        if (selectId === 'dirAnioFilter' || selectId === 'listAnioFilter') {
-            const defaultOpt = document.createElement('option');
-            defaultOpt.value = '';
-            defaultOpt.textContent = 'Todos los años';
-            el.appendChild(defaultOpt);
+            yearSelects.forEach(selectId => {
+                const el = document.getElementById(selectId);
+                if (!el) return;
+                el.innerHTML = '';
+
+                if (selectId === 'dirAnioFilter' || selectId === 'listAnioFilter') {
+                    const defaultOpt = document.createElement('option');
+                    defaultOpt.value = '';
+                    defaultOpt.textContent = 'Todos los años';
+                    el.appendChild(defaultOpt);
+                }
+
+                for (let y = currentYear; y >= 1980; y--) {
+                    const opt = document.createElement('option');
+                    opt.value = y;
+                    opt.textContent = y;
+                    el.appendChild(opt);
+                }
+            });
         }
-
-        for (let y = currentYear; y >= 1980; y--) {
-            const opt = document.createElement('option');
-            opt.value = y;
-            opt.textContent = y;
-            el.appendChild(opt);
-        }
-    });
-}
-
 
         const animeFLVGenres = [
-            "Acción", "Aventura", "Comedia", "Drama", "Fantasía", "Sci-Fi", "Romance", 
-            "Shounen", "Seinen", "Slice of Life", "Misterio", "Sobrenatural", 
-            "Isekai", "Ecchi", "Deportes", "Mecha", "Psicológico", "Terror", 
-            "Gore", "Suspense", "Magia", "Artes Marciales", "Fantasía Oscura", 
+            "Acción", "Aventura", "Comedia", "Drama", "Fantasía", "Sci-Fi", "Romance",
+            "Shounen", "Seinen", "Slice of Life", "Misterio", "Sobrenatural",
+            "Isekai", "Ecchi", "Deportes", "Mecha", "Psicológico", "Terror",
+            "Gore", "Suspense", "Magia", "Artes Marciales", "Fantasía Oscura",
             "Música", "Parodia", "Historical", "Military", "School", "Shoujo", "Josei", "Superpoderes"
         ];
 
@@ -1344,18 +1353,15 @@ function populateYearSelectors() {
 
                     let userData = data.user || { username: username || (email.split('@')[0]), email: email };
 
-                    const previousUser = localStorage.getItem('anibase_user');
-                    if (previousUser) {
-                        try {
-                            const parsedOldUser = JSON.parse(previousUser);
-                            if (parsedOldUser.avatar && !userData.avatar) {
-                                userData.avatar = parsedOldUser.avatar;
-                            }
-                        } catch (e) {}
+                    const parsedOldUser = getParsedUser();
+                    if (parsedOldUser && parsedOldUser.avatar && !userData.avatar) {
+                        userData.avatar = parsedOldUser.avatar;
                     }
 
-                    localStorage.setItem('anibase_user', JSON.stringify(userData));
-                    
+                    const serializedUser = JSON.stringify(userData);
+                    localStorage.setItem('anibase_user', serializedUser);
+                    currentUser = serializedUser;
+
                     setTimeout(() => {
                         toggleAuthModal(false);
                         location.reload();
@@ -1375,17 +1381,15 @@ function populateYearSelectors() {
         }
 
         function checkAuthUI() {
-            const savedUser = localStorage.getItem('anibase_user');
+            const user = getParsedUser();
             const loginBtn = document.getElementById('loginBtn');
             const profileMenu = document.getElementById('userProfileMenu');
-            
+
             const settingsLoggedOut = document.getElementById('settingsLoggedOut');
             const settingsLoggedIn = document.getElementById('settingsLoggedIn');
             const forumAvatar = document.getElementById('forumPostAvatar');
 
-            if (savedUser) {
-                const user = JSON.parse(savedUser);
-                
+            if (user) {
                 if (loginBtn) loginBtn.classList.add('hidden');
                 if (profileMenu) profileMenu.classList.remove('hidden');
 
@@ -1393,7 +1397,7 @@ function populateYearSelectors() {
                 const emailEl = document.getElementById('dropdownEmail');
                 const avatarEl = document.getElementById('navUserAvatar');
                 const avatarSrc = user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.username || 'U')}&background=13C8D6&color=fff`;
-                
+
                 if (nameEl) nameEl.textContent = user.username || 'Usuario';
                 if (emailEl) emailEl.textContent = user.email || 'correo@ejemplo.com';
                 if (avatarEl) avatarEl.src = avatarSrc;
@@ -1425,12 +1429,12 @@ function populateYearSelectors() {
         }
 
         function checkUserSession() {
-            const savedUser = localStorage.getItem('anibase_user');
+            const userObj = getParsedUser();
             const loginNavBtn = document.getElementById('loginBtn');
             const userProfileMenu = document.getElementById('userProfileMenu');
             const authModal = document.getElementById('authModal');
 
-            if (savedUser) {
+            if (userObj) {
                 if (authModal) authModal.classList.add('hidden');
                 if (loginNavBtn) loginNavBtn.classList.add('hidden');
                 if (userProfileMenu) {
@@ -1438,10 +1442,9 @@ function populateYearSelectors() {
                     userProfileMenu.style.display = 'flex';
                 }
 
-                const userObj = JSON.parse(savedUser);
                 const addAnimeBtn = document.getElementById('addAnimeBtn');
                 if (addAnimeBtn) {
-                    if (userObj && (userObj.email === 'jose.ips@hotmail.com' || userObj.role === 'admin')) {
+                    if (userObj.email === 'jose.ips@hotmail.com' || userObj.role === 'admin') {
                         addAnimeBtn.classList.remove('hidden');
                     } else {
                         addAnimeBtn.classList.add('hidden');
@@ -1487,14 +1490,14 @@ function populateYearSelectors() {
             if (tabId === 'ajustes') updateUserForumPostsCount();
         }
 
-let currentPage = 1;
-let totalPages = 1;
+        let currentPage = 1;
+        let totalPages = 1;
 
-async function fetchAnimes(page = 1) {
+        async function fetchAnimes(page = 1) {
             try {
                 const query = document.getElementById('dirSearchInput') ? document.getElementById('dirSearchInput').value : '';
                 const genero = document.getElementById('dirGeneroFilter') ? document.getElementById('dirGeneroFilter').value : '';
-                const tag = document.getElementById('dirTagFilter') ? document.getElementById('dirTagFilter').value : ''; // <--- Añadir esto
+                const tag = document.getElementById('dirTagFilter') ? document.getElementById('dirTagFilter').value : '';
                 const estado = document.getElementById('dirEstadoFilter') ? document.getElementById('dirEstadoFilter').value : '';
                 const tipo = document.getElementById('dirTipoFilter') ? document.getElementById('dirTipoFilter').value : '';
                 const anio = document.getElementById('dirAnioFilter') ? document.getElementById('dirAnioFilter').value : '';
@@ -1504,7 +1507,7 @@ async function fetchAnimes(page = 1) {
                     page: page,
                     titulo: query,
                     genero: genero,
-                    tag: tag, // <--- Incluirlo en los parámetros
+                    tag: tag,
                     estado: estado,
                     tipo: tipo,
                     anio: anio,
@@ -1512,64 +1515,57 @@ async function fetchAnimes(page = 1) {
                 });
 
                 const response = await fetch(`${API_URL}?${params.toString()}`);
-                // ... resto del código        if (!response.ok) throw new Error("Error en el servidor");
-        
-        const data = await response.json();
-        allAnimes = data.animes || [];
-        currentPage = data.currentPage || 1;
-        totalPages = data.totalPages || 1;
-        
-        document.getElementById('animeCount').textContent = `${data.totalAnimes || allAnimes.length} animes registrados (Página ${currentPage} de ${totalPages})`;
-        
-        // Renderizamos las tarjetas del directorio actual
-        renderAnimes(allAnimes, 'directoryGrid');
-        renderDirectoryPagination();
-        
-        // Actualizamos también las secciones del inicio
-        renderHomeSections();
-    } catch (error) {
-        console.error("Error al cargar animes:", error);
-    }
-}
 
-function renderDirectoryPagination() {
-    let pagContainer = document.getElementById('directoryPaginationContainer');
-    if (!pagContainer) {
-        pagContainer = document.createElement('div');
-        pagContainer.id = 'directoryPaginationContainer';
-        pagContainer.className = "flex items-center justify-center gap-3 py-6 col-span-full";
-        const grid = document.getElementById('directoryGrid');
-        if (grid && grid.parentNode) {
-            grid.parentNode.insertBefore(pagContainer, grid.nextSibling);
+                const data = await response.json();
+                allAnimes = data.animes || [];
+                currentPage = data.currentPage || 1;
+                totalPages = data.totalPages || 1;
+
+                document.getElementById('animeCount').textContent = `${data.totalAnimes || allAnimes.length} animes registrados (Página ${currentPage} de ${totalPages})`;
+
+                renderAnimes(allAnimes, 'directoryGrid');
+                renderDirectoryPagination();
+                renderHomeSections();
+            } catch (error) {
+                console.error("Error al cargar animes:", error);
+            }
         }
-    }
 
-    pagContainer.innerHTML = `
-        <button onclick="cambiarPagina(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cardbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
-            <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
-        </button>
-        <span class="text-xs text-gray-300 font-semibold">Página ${currentPage} de ${totalPages || 1}</span>
-        <button onclick="cambiarPagina(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cardbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
-            Siguiente <i class="fa-solid fa-chevron-right ml-1"></i>
-        </button>
-    `;
-}
+        function renderDirectoryPagination() {
+            let pagContainer = document.getElementById('directoryPaginationContainer');
+            if (!pagContainer) {
+                pagContainer = document.createElement('div');
+                pagContainer.id = 'directoryPaginationContainer';
+                pagContainer.className = "flex items-center justify-center gap-3 py-6 col-span-full";
+                const grid = document.getElementById('directoryGrid');
+                if (grid && grid.parentNode) {
+                    grid.parentNode.insertBefore(pagContainer, grid.nextSibling);
+                }
+            }
 
-function cambiarPagina(nuevaPagina) {
-    if (nuevaPagina < 1 || nuevaPagina > totalPages) return;
-    fetchAnimes(nuevaPagina);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+            pagContainer.innerHTML = `
+                <button onclick="cambiarPagina(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cardbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
+                </button>
+                <span class="text-xs text-gray-300 font-semibold">Página ${currentPage} de ${totalPages || 1}</span>
+                <button onclick="cambiarPagina(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cardbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
+                    Siguiente <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            `;
+        }
 
+        function cambiarPagina(nuevaPagina) {
+            if (nuevaPagina < 1 || nuevaPagina > totalPages) return;
+            fetchAnimes(nuevaPagina);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-function applyDirectoryFilters() {
-    // Al cambiar cualquier filtro (año, género, tag, estado, tipo, orden o texto), 
-    // volvemos a la página 1 y le pedimos al servidor que filtre en TODO el catálogo de la BD.
-    fetchAnimes(1);
-}
+        function applyDirectoryFilters() {
+            fetchAnimes(1);
+        }
 
         function renderHomeSections() {
-            const populares = [...allAnimes].sort((a,b) => (b.puntuacion || 8) - (a.puntuacion || 8)).slice(0, 4);
+            const populares = [...allAnimes].sort((a, b) => (b.puntuacion || 8) - (a.puntuacion || 8)).slice(0, 4);
             renderAnimes(populares, 'popularesGrid');
 
             const emision = allAnimes.filter(a => a.estado === 'En emisión');
@@ -1584,69 +1580,67 @@ function applyDirectoryFilters() {
             renderAnimes(shuffled, 'aleatorioGrid');
         }
 
-
         function resetDirectoryFilters() {
-    document.getElementById('dirSearchInput').value = '';
-    document.getElementById('dirAnioFilter').value = '';
-    document.getElementById('dirGeneroFilter').value = '';
-    const tagEl = document.getElementById('dirTagFilter');
-    if (tagEl) tagEl.value = '';
-    document.getElementById('dirEstadoFilter').value = '';
-    document.getElementById('dirTipoFilter').value = '';
-    const sortEl = document.getElementById('dirSortOrder');
-    if (sortEl) sortEl.value = 'popular_desc';
-    applyDirectoryFilters();
-}
+            document.getElementById('dirSearchInput').value = '';
+            document.getElementById('dirAnioFilter').value = '';
+            document.getElementById('dirGeneroFilter').value = '';
+            const tagEl = document.getElementById('dirTagFilter');
+            if (tagEl) tagEl.value = '';
+            document.getElementById('dirEstadoFilter').value = '';
+            document.getElementById('dirTipoFilter').value = '';
+            const sortEl = document.getElementById('dirSortOrder');
+            if (sortEl) sortEl.value = 'popular_desc';
+            applyDirectoryFilters();
+        }
 
-function filterSeasonTab(season, evt) {
-    document.querySelectorAll('.season-btn').forEach(btn => {
-        btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
-        btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-    });
-    const targetBtn = evt?.currentTarget || Array.from(document.querySelectorAll('.season-btn')).find(b => b.textContent.includes(season));
-    if (targetBtn) {
-        targetBtn.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-        targetBtn.classList.add('bg-accent', 'text-white', 'shadow-md');
-    }
-    activeSeason = season;
-    renderTemporadas();
-}
+        function filterSeasonTab(season, evt) {
+            document.querySelectorAll('.season-btn').forEach(btn => {
+                btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
+                btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+            });
+            const targetBtn = evt?.currentTarget || Array.from(document.querySelectorAll('.season-btn')).find(b => b.textContent.includes(season));
+            if (targetBtn) {
+                targetBtn.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+                targetBtn.classList.add('bg-accent', 'text-white', 'shadow-md');
+            }
+            activeSeason = season;
+            renderTemporadas();
+        }
 
-async function renderTemporadas() {
-    const yearEl = document.getElementById('seasonYearFilter');
-    const year = yearEl ? yearEl.value : new Date().getFullYear();
-    const sortOrder = document.getElementById('seasonSortOrder') ? document.getElementById('seasonSortOrder').value : 'popular_desc';
+        async function renderTemporadas() {
+            const yearEl = document.getElementById('seasonYearFilter');
+            const year = yearEl ? yearEl.value : new Date().getFullYear();
+            const sortOrder = document.getElementById('seasonSortOrder') ? document.getElementById('seasonSortOrder').value : 'popular_desc';
 
-    try {
-        const params = new URLSearchParams({
-            temporada: activeSeason || '',
-            anio: year || '',
-            ordenar: sortOrder,
-            all: 'true'
-        });
+            try {
+                const params = new URLSearchParams({
+                    temporada: activeSeason || '',
+                    anio: year || '',
+                    ordenar: sortOrder,
+                    all: 'true'
+                });
 
-        const response = await fetch(`${API_URL}?${params.toString()}`);
-        if (!response.ok) throw new Error("Error al cargar temporada");
+                const response = await fetch(`${API_URL}?${params.toString()}`);
+                if (!response.ok) throw new Error("Error al cargar temporada");
 
-        const data = await response.json();
-        const filtered = data.animes || [];
-        renderAnimes(filtered, 'temporadasGrid');
-    } catch (error) {
-        console.error("Error en renderTemporadas:", error);
-        renderAnimes([], 'temporadasGrid');
-    }
-}
+                const data = await response.json();
+                const filtered = data.animes || [];
+                renderAnimes(filtered, 'temporadasGrid');
+            } catch (error) {
+                console.error("Error en renderTemporadas:", error);
+                renderAnimes([], 'temporadasGrid');
+            }
+        }
 
         async function cargarMiListaPersonal() {
             try {
-                const usuarioGuardado = localStorage.getItem('anibase_user');
-                if (!usuarioGuardado) {
+                const usuarioLogueado = getParsedUser();
+                if (!usuarioLogueado) {
                     miListaUsuario = [];
                     actualizarContadoresYVista();
                     return;
                 }
 
-                const usuarioLogueado = JSON.parse(usuarioGuardado);
                 const idUsuario = usuarioLogueado._id || usuarioLogueado.id || usuarioLogueado.email;
                 if (!idUsuario) {
                     miListaUsuario = [];
@@ -1660,7 +1654,7 @@ async function renderTemporadas() {
                         const parsed = JSON.parse(localCache);
                         miListaUsuario = Array.isArray(parsed) ? parsed : [];
                         actualizarContadoresYVista();
-                    } catch(e) {
+                    } catch (e) {
                         miListaUsuario = [];
                     }
                 }
@@ -1674,7 +1668,7 @@ async function renderTemporadas() {
 
                 const data = await respuesta.json();
                 miListaUsuario = Array.isArray(data) ? data : [];
-                
+
                 localStorage.setItem(`neko_milista_${idUsuario}`, JSON.stringify(miListaUsuario));
                 actualizarContadoresYVista();
             } catch (error) {
@@ -1697,10 +1691,9 @@ async function renderTemporadas() {
             renderMiListaUI();
         }
 
-function actualizarContadoresYVista() {
+        function actualizarContadoresYVista() {
             if (!Array.isArray(miListaUsuario)) return;
 
-            // Filtrar elementos válidos y eliminar duplicados para que el contador coincida exactamente con la vista
             const validItems = [];
             const vistosIds = new Set();
 
@@ -1738,7 +1731,6 @@ function actualizarContadoresYVista() {
             updateUserLevelUI();
         }
 
-
         function renderMiListaUI() {
             const container = document.getElementById('miListaGrid');
             if (!container) return;
@@ -1747,15 +1739,11 @@ function actualizarContadoresYVista() {
             if (activeListCat === 'sigo') estadoBusqueda = 'sigo_viendo';
             if (activeListCat === 'vi') estadoBusqueda = 'ya_vi';
 
-            // 1. Filtrar por estado y asegurar que el objeto anime exista y tenga _id
             let animesFiltrados = miListaUsuario.filter(item => {
                 if (!item || item.estadoLista !== estadoBusqueda) return false;
-                const a = item.anime;
-                // Si 'anime' es solo un ID en texto o un objeto válido
-                return a !== null && a !== undefined;
+                return item.anime !== null && item.anime !== undefined;
             });
 
-            // 2. Eliminar duplicados exactos en la misma lista para evitar el desfase en el contador
             const vistosIds = new Set();
             animesFiltrados = animesFiltrados.filter(item => {
                 const animeId = item.anime._id || item.anime;
@@ -1764,14 +1752,13 @@ function actualizarContadoresYVista() {
                 return true;
             });
 
-            const searchInput = document.getElementById('listSearchInput');
-            const query = searchInput ? searchInput.value.toLowerCase() : '';
-            const anio = document.getElementById('listAnioFilter') ? document.getElementById('listAnioFilter').value : '';
-            const genero = document.getElementById('listGeneroFilter') ? document.getElementById('listGeneroFilter').value : '';
-            const tagSeleccionado = document.getElementById('listTagFilter') ? document.getElementById('listTagFilter').value.toLowerCase() : '';
-            const estado = document.getElementById('listEstadoFilter') ? document.getElementById('listEstadoFilter').value : '';
-            const tipo = document.getElementById('listTipoFilter') ? document.getElementById('listTipoFilter').value : '';
-            const sortOrder = document.getElementById('listSortOrder') ? document.getElementById('listSortOrder').value : 'popular_desc';
+            const query = (document.getElementById('listSearchInput')?.value || '').toLowerCase();
+            const anio = document.getElementById('listAnioFilter')?.value || '';
+            const genero = document.getElementById('listGeneroFilter')?.value || '';
+            const tagSeleccionado = (document.getElementById('listTagFilter')?.value || '').toLowerCase();
+            const estado = document.getElementById('listEstadoFilter')?.value || '';
+            const tipo = document.getElementById('listTipoFilter')?.value || '';
+            const sortOrder = document.getElementById('listSortOrder')?.value || 'popular_desc';
 
             animesFiltrados = animesFiltrados.filter(item => {
                 const a = item.anime;
@@ -1784,46 +1771,44 @@ function actualizarContadoresYVista() {
                 const matchTipo = !tipo || a.tipo === tipo;
                 return matchName && matchAnio && matchGenero && matchTag && matchEstado && matchTipo;
             });
-                
 
             animesFiltrados.sort((itemA, itemB) => {
                 const a = itemA.anime || {};
                 const b = itemB.anime || {};
-                if (sortOrder === 'popular_desc') {
-                    return (b.puntuacion || 8) - (a.puntuacion || 8);
-                } else if (sortOrder === 'popular_asc') {
-                    return (a.puntuacion || 8) - (b.puntuacion || 8);
-                } else if (sortOrder === 'recent') {
-                    const timeA = a._id && a._id.startsWith('local-') ? parseInt(a._id.replace('local-', '')) : 0;
-                    const timeB = b._id && b._id.startsWith('local-') ? parseInt(b._id.replace('local-', '')) : 0;
+                if (sortOrder === 'popular_desc') return (b.puntuacion || 8) - (a.puntuacion || 8);
+                if (sortOrder === 'popular_asc') return (a.puntuacion || 8) - (b.puntuacion || 8);
+                if (sortOrder === 'recent') {
+                    const timeA = a._id && String(a._id).startsWith('local-') ? parseInt(String(a._id).replace('local-', '')) : 0;
+                    const timeB = b._id && String(b._id).startsWith('local-') ? parseInt(String(b._id).replace('local-', '')) : 0;
                     return timeB - timeA;
-                } else if (sortOrder === 'az') {
-                    return (a.titulo || '').localeCompare(b.titulo || '');
                 }
+                if (sortOrder === 'az') return (a.titulo || '').localeCompare(b.titulo || '');
                 return 0;
             });
-
-            container.innerHTML = '';
 
             if (animesFiltrados.length === 0) {
                 container.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 text-sm">No se encontraron títulos en esta categoría.</div>`;
                 return;
             }
 
-            const animesAmostrar = animesFiltrados.map(item => item.anime).filter(a => a && typeof a === 'object');
+            const animesAmostrar = animesFiltrados.map(item => {
+                if (item.anime && typeof item.anime === 'object') return item.anime;
+                const idRef = item.anime;
+                return allAnimes.find(a => a._id === idRef) || animeLookup[idRef];
+            }).filter(a => a && typeof a === 'object');
+
             renderAnimes(animesAmostrar, 'miListaGrid', true);
         }
 
-async function toggleListStatus(id, category) {
+        async function toggleListStatus(id, category) {
             try {
-                const usuarioGuardado = localStorage.getItem('anibase_user');
-                if (!usuarioGuardado) {
+                const usuarioLogueado = getParsedUser();
+                if (!usuarioLogueado) {
                     showToast("Por favor, inicia sesión para guardar animes", "error");
                     if (typeof toggleAuthModal === 'function') toggleAuthModal(true);
                     return;
                 }
 
-                const usuarioLogueado = JSON.parse(usuarioGuardado);
                 const idUsuario = usuarioLogueado._id || usuarioLogueado.id || usuarioLogueado.email || usuarioLogueado.username;
 
                 if (!idUsuario) {
@@ -1838,7 +1823,6 @@ async function toggleListStatus(id, category) {
                 let itemExistente = miListaUsuario.find(m => m.anime && (m.anime._id === id || m.anime === id));
                 let accionBackend = estadoBD;
 
-                // TOGGLE OFF: Si ya estaba en el mismo estado, lo quitamos de la lista
                 if (itemExistente && itemExistente.estadoLista === estadoBD) {
                     miListaUsuario = miListaUsuario.filter(m => {
                         const aId = m.anime && (m.anime._id || m.anime);
@@ -1847,7 +1831,7 @@ async function toggleListStatus(id, category) {
                     accionBackend = 'eliminar';
                     showToast("Anime quitado de tu lista", "success");
                 } else {
-                    const animeObj = (typeof allAnimes !== 'undefined') ? allAnimes.find(a => a._id === id) : null;
+                    const animeObj = allAnimes.find(a => a._id === id) || animeLookup[id];
                     if (itemExistente) {
                         itemExistente.estadoLista = estadoBD;
                     } else if (animeObj) {
@@ -1856,13 +1840,10 @@ async function toggleListStatus(id, category) {
                     showToast("¡Anime actualizado en tu lista personal!", "success");
                 }
 
-                // 1. Actualizamos contadores y la vista específica de Mi Lista inmediatamente
                 actualizarContadoresYVista();
-                if (typeof renderMiListaUI === 'function') renderMiListaUI();
-                if (typeof renderHomeSections === 'function') renderHomeSections();
-                if (typeof applyDirectoryFilters === 'function') applyDirectoryFilters();
+                renderHomeSections();
+                applyDirectoryFilters();
 
-                // 2. Comunicar el cambio con el Backend
                 const respuesta = await fetch(`${BASE_URL}/api/mi-lista`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1874,7 +1855,6 @@ async function toggleListStatus(id, category) {
                 });
 
                 if (!respuesta.ok) {
-                    // Si falla el servidor, revertimos volviendo a cargar
                     await cargarMiListaPersonal();
                 }
             } catch (error) {
@@ -1895,88 +1875,179 @@ async function toggleListStatus(id, category) {
             }
 
             let canDelete = false;
-            const savedUser = localStorage.getItem('anibase_user');
-            if (savedUser) {
-                try {
-                    const userObj = JSON.parse(savedUser);
-                    if (userObj && (userObj.email === 'jose.ips@hotmail.com' || userObj.role === 'admin' || userObj.role === 'moderador')) {
-                        canDelete = true;
-                    }
-                } catch(e) {}
+            const userObj = getParsedUser();
+            if (userObj && (userObj.email === 'jose.ips@hotmail.com' || userObj.role === 'admin' || userObj.role === 'moderador')) {
+                canDelete = true;
             }
 
             animes.forEach(anime => {
-    if (anime && anime._id) {
-        animeLookup[anime._id] = anime;
-    }
-        const card = document.createElement('div');
-        // Tarjeta principal con onclick para abrir la ficha
-        card.className = "bg-cardbg border border-gray-800/80 rounded-2xl overflow-hidden shadow-lg hover:border-accent/50 transition-all duration-300 flex flex-col group cursor-pointer";
-        card.onclick = () => openAnimeDetail(anime._id);
-        
-        
-        let imageUrl = anime.imagenUrl || anime.imagenPortada;
-        if (!imageUrl || imageUrl.startsWith('http') === false || imageUrl.length < 10) {
-            imageUrl = `https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=60`;
-        }
-        
-        let generosHtml = '';
-        if (anime.generos && Array.isArray(anime.generos)) {
-            generosHtml = anime.generos.slice(0, 2).map(g => `<span class="bg-darkbg text-gray-400 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-md border border-gray-800">${g}</span>`).join('');
-        }
+                if (anime && anime._id) {
+                    animeLookup[anime._id] = anime;
+                }
+                const card = document.createElement('div');
+                card.className = "bg-cardbg border border-gray-800/80 rounded-2xl overflow-hidden shadow-lg hover:border-accent/50 transition-all duration-300 flex flex-col group cursor-pointer";
+                card.onclick = () => openAnimeDetail(anime._id);
 
-        const itemGuardado = miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id));
-        const estadoActual = itemGuardado ? itemGuardado.estadoLista : null;
+                let imageUrl = anime.imagenUrl || anime.imagenPortada;
+                if (!imageUrl || imageUrl.startsWith('http') === false || imageUrl.length < 10) {
+                    imageUrl = `https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=60`;
+                }
 
-        const inPlaneo = estadoActual === 'planeo_ver';
-        const inSigo = estadoActual === 'sigo_viendo';
-        const inVi = estadoActual === 'ya_vi';
+                let generosHtml = '';
+                if (anime.generos && Array.isArray(anime.generos)) {
+                    generosHtml = anime.generos.slice(0, 2).map(g => `<span class="bg-darkbg text-gray-400 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-md border border-gray-800">${g}</span>`).join('');
+                }
 
-        card.innerHTML = `
-            <div class="relative aspect-[3/4] overflow-hidden bg-gray-900 flex items-center justify-center">
-                <img src="${imageUrl}" alt="${anime.titulo}" onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=60'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-cardbg via-transparent to-transparent opacity-80 pointer-events-none"></div>
-                <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-lg border border-white/10">
-                    ${anime.tipo || 'Serie'}
-                </span>
-            </div>
-            <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-2.5">
-                <div>
-                    <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-1 group-hover:text-accent transition mb-0.5">${anime.titulo}</h3>
-                    <div class="flex flex-wrap gap-1 mb-1">
-                        ${generosHtml}
+                const itemGuardado = miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id));
+                const estadoActual = itemGuardado ? itemGuardado.estadoLista : null;
+
+                const inPlaneo = estadoActual === 'planeo_ver';
+                const inSigo = estadoActual === 'sigo_viendo';
+                const inVi = estadoActual === 'ya_vi';
+
+                card.innerHTML = `
+                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-900 flex items-center justify-center">
+                        <img src="${imageUrl}" alt="${anime.titulo}" onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=60'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cardbg via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-lg border border-white/10">
+                            ${anime.tipo || 'Serie'}
+                        </span>
                     </div>
-                </div>
-                <div class="space-y-2 pt-2 border-t border-gray-800/80">
-                    <div class="flex items-center justify-between text-[11px] text-gray-400">
-                        <span class="text-amber-400 font-bold"><i class="fa-solid fa-star mr-1"></i> ${anime.puntuacion !== undefined && anime.puntuacion !== null ? anime.puntuacion : '0.0'}</span>
-                        <div class="flex items-center gap-2">
-                            <button onclick="event.stopPropagation(); shareAnime('${anime._id}')" class="text-gray-400 hover:text-emerald-400 transition cursor-pointer" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
-                            ${canDelete ? `<button onclick="event.stopPropagation(); deleteAnime('${anime._id}')" class="text-gray-500 hover:text-danger transition cursor-pointer" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                    <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-2.5">
+                        <div>
+                            <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-1 group-hover:text-accent transition mb-0.5">${anime.titulo}</h3>
+                            <div class="flex flex-wrap gap-1 mb-1">
+                                ${generosHtml}
+                            </div>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-gray-800/80">
+                            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                                <span class="text-amber-400 font-bold"><i class="fa-solid fa-star mr-1"></i> ${anime.puntuacion !== undefined && anime.puntuacion !== null ? anime.puntuacion : '0.0'}</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="event.stopPropagation(); shareAnime('${anime._id}')" class="text-gray-400 hover:text-emerald-400 transition cursor-pointer" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                                    ${canDelete ? `<button onclick="event.stopPropagation(); deleteAnime('${anime._id}')" class="text-gray-500 hover:text-danger transition cursor-pointer" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1 pt-0.5">
+                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'planeo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inPlaneo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Planeo</button>
+                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'sigo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inSigo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Sigo</button>
+                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'vi')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inVi ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Ya vi</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-1 pt-0.5">
-                        <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'planeo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inPlaneo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Planeo</button>
-                        <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'sigo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inSigo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Sigo</button>
-                        <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'vi')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inVi ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Ya vi</button>
-                    </div>
-                </div>
-            </div>
-        `;
-        container.appendChild(card);
-    });
+                `;
+                container.appendChild(card);
+            });
         }
 
-
-
         function shareAnime(id) {
-            const anime = allAnimes.find(a => a._id === id);
+            const anime = allAnimes.find(a => a._id === id) || animeLookup[id];
             if (!anime) return;
 
+            const cleanUrl = `${BASE_URL}${buildAnimePath(anime)}`;
             const text = `🍿 Te recomiendo ver este anime en NEKOAOI: *${anime.titulo}* (${anime.puntuacion !== undefined && anime.puntuacion !== null ? anime.puntuacion : '0.0'}★).\n${anime.sinopsis || ''}`;
-            const url = window.location.href.split('?')[0] + `?anime=${encodeURIComponent(anime.titulo)}`;
-            
-            openShareModal(`Compartir "${anime.titulo}"`, "¡Recomienda este anime a tus amigos!", text, url);
+
+            openShareModal(`Compartir "${anime.titulo}"`, "¡Recomienda este anime a tus amigos!", text, cleanUrl);
+        }
+
+        async function openAnimeDetailByName(title) {
+            const found = allAnimes.find(a =>
+                (a.titulo && a.titulo.toLowerCase() === title.toLowerCase()) ||
+                (a.titulosAlternativos && Object.values(a.titulosAlternativos).some(t => t && t.toLowerCase() === title.toLowerCase()))
+            );
+            if (found) {
+                animeLookup[found._id] = found;
+                openAnimeDetail(found._id);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}?titulo=${encodeURIComponent(title)}&page=1`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const match = (data.animes || []).find(a =>
+                        (a.titulo && a.titulo.toLowerCase() === title.toLowerCase()) ||
+                        (a.titulosAlternativos && Object.values(a.titulosAlternativos).some(t => t && t.toLowerCase() === title.toLowerCase()))
+                    ) || (data.animes && data.animes[0]);
+
+                    if (match) {
+                        animeLookup[match._id] = match;
+                        openAnimeDetail(match._id);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Error buscando anime relacionado:", e);
+            }
+
+            showToast("No se encontró este título relacionado en la base de datos.", "error");
+        }
+
+        async function openAnimeFromUrlIfPresent() {
+            const pathAnimeId = extractAnimeIdFromPath(window.location.pathname);
+            const savedId = pathAnimeId || localStorage.getItem('nekoaoi_open_anime_id');
+            if (!savedId) return;
+
+            let anime = allAnimes.find(a => a._id === savedId) || animeLookup[savedId];
+            if (!anime) {
+                try {
+                    const res = await fetch(`${API_URL}/${savedId}`);
+                    if (res.ok) {
+                        anime = await res.json();
+                        if (anime && anime._id) animeLookup[anime._id] = anime;
+                    }
+                } catch (e) {
+                    console.error("Error cargando anime desde URL:", e);
+                }
+            }
+
+            if (anime && anime._id) {
+                openAnimeDetail(anime._id);
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            const pathAnimeId = extractAnimeIdFromPath(window.location.pathname);
+            if (pathAnimeId) {
+                openAnimeDetail(pathAnimeId);
+            } else {
+                document.getElementById('detailModal').classList.remove('flex');
+                document.getElementById('detailModal').classList.add('hidden');
+            }
+        });
+
+        function getAnimeUrlPrefix(tipo) {
+            const map = {
+                'Serie': 'anime',
+                'Anime': 'anime',
+                'OVA': 'ova',
+                'ONA': 'ona',
+                'Película': 'pelicula',
+                'Pelicula': 'pelicula',
+                'Especial': 'especial'
+            };
+            return map[tipo] || 'anime';
+        }
+
+        function slugifyTitle(text) {
+            return (text || 'titulo')
+                .toString()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'titulo';
+        }
+
+        function buildAnimePath(anime) {
+            const prefix = getAnimeUrlPrefix(anime.tipo);
+            const slug = slugifyTitle(anime.titulo);
+            return `/${prefix}/${slug}-${anime._id}`;
+        }
+
+        function extractAnimeIdFromPath(pathname) {
+            const match = pathname.match(/^\/(?:anime|ova|ona|pelicula|especial)\/[^/]+-([a-fA-F0-9]{24})$/i);
+            return match ? match[1] : null;
         }
 
         function shareMyList() {
@@ -1984,7 +2055,8 @@ async function toggleListStatus(id, category) {
                 showToast("Añade animes a tu lista antes de compartirla", "error");
                 return;
             }
-            const userName = currentUser ? (JSON.parse(currentUser).username || 'Mi') : "Mi";
+            const parsedUser = getParsedUser(currentUser) || getParsedUser();
+            const userName = (parsedUser && (parsedUser.username || parsedUser.nombre)) || "Mi";
             const text = `🌟 ¡Echa un vistazo a la lista de animes de ${userName} en NEKOAOI! (${miListaUsuario.length} títulos guardados).`;
             const url = window.location.href;
 
@@ -2020,7 +2092,7 @@ async function toggleListStatus(id, category) {
                 window.open(`https://www.facebook.com/sharer/sharer.php?u=${urlEncoded}`, '_blank');
             }
         }
-        
+
         function copyShareLink() {
             const input = document.getElementById('shareLinkInput');
             input.select();
@@ -2028,8 +2100,7 @@ async function toggleListStatus(id, category) {
             showToast("¡Enlace copiado al portapapeles!", "success");
         }
 
-
-function openAnimeDetail(id) {
+        function openAnimeDetail(id) {
             let anime = allAnimes.find(a => a._id === id);
 
             if (!anime && Array.isArray(miListaUsuario)) {
@@ -2046,20 +2117,29 @@ function openAnimeDetail(id) {
                 return;
             }
 
-            let imageUrl = anime.imagenUrl || anime.imagenPortada;
-            if (!imageUrl || imageUrl.startsWith('http') === false || imageUrl.length < 10) {
-                imageUrl = `https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=60`;
+            if (anime._id) {
+                animeLookup[anime._id] = anime;
             }
 
-            // 1. Inyectamos todo el HTML del modal
+            const targetPath = buildAnimePath(anime);
+            if (window.location.pathname !== targetPath) {
+                window.history.pushState({ animeId: anime._id }, '', targetPath);
+            }
+            localStorage.setItem('nekoaoi_open_anime_id', anime._id);
+
+            let imageUrl = anime.imagenUrl || anime.imagenPortada;
+            if (!imageUrl || !imageUrl.startsWith('http') || imageUrl.length < 10) {
+                imageUrl = 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=60';
+            }
+
             document.getElementById('detailModalContent').innerHTML = `
                 <div class="flex flex-col md:flex-row gap-6">
                     <div class="w-full md:w-5/12 flex-shrink-0 space-y-3">
                         <div class="relative rounded-2xl overflow-hidden border border-gray-800 bg-gray-900 shadow-xl">
                             <img src="${imageUrl}" class="w-full h-80 object-contain">
-                           <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/10">
-    ${anime.tipo || 'Serie'} &bull; ${anime.anio || 'N/A'}
-</span>
+                            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/10">
+                                ${anime.tipo || 'Serie'} &bull; ${anime.anio || 'N/A'}
+                            </span>
                         </div>
 
                         <div class="bg-darkbg p-2.5 rounded-xl border border-gray-800 text-center">
@@ -2077,7 +2157,7 @@ function openAnimeDetail(id) {
                                 <span class="font-semibold text-gray-200">${anime.temporada || 'Desconocida'}</span>
                             </div>
                         </div>
-                        
+
                         <div class="grid grid-cols-2 gap-2 text-center text-xs my-3">
                             <div class="bg-darkbg p-2.5 rounded-xl border border-gray-800">
                                 <span class="block text-[10px] text-gray-400 uppercase font-bold">Episodios</span>
@@ -2100,7 +2180,6 @@ function openAnimeDetail(id) {
                             </span>
                         </div>
 
-                        <!-- Botón para abrir la ventana de Franquicia -->
                         <div class="my-3">
                             <button onclick="openFranchiseModal('${anime._id}')" class="w-full bg-darkbg hover:bg-gray-800 border border-gray-800 hover:border-accent text-white py-3 rounded-xl text-xs font-bold transition flex items-center justify-between px-4 cursor-pointer group shadow-lg">
                                 <div class="flex items-center gap-2.5">
@@ -2150,19 +2229,15 @@ function openAnimeDetail(id) {
                             <p class="text-xs text-gray-300 leading-relaxed">${anime.sinopsis || 'Sin sinopsis disponible.'}</p>
                         </div>
 
-                        <!-- Sección de Géneros Completos -->
                         <div class="my-3">
                             <span class="block text-[10px] text-gray-400 uppercase font-bold mb-1.5">Géneros</span>
                             <div class="flex flex-wrap gap-1.5" id="modal-generos-container"></div>
                         </div>
 
-                        <!-- Sección de Tags / Etiquetas de Trama -->
                         <div class="my-3">
                             <span class="block text-[10px] text-gray-400 uppercase font-bold mb-1.5">Etiquetas de Trama (Tags)</span>
                             <div class="flex flex-wrap gap-1.5" id="modal-tags-container"></div>
                         </div>
-
-                        <!-- Sección de Precuelas, Secuelas y Relacionados -->
 
                         <div class="bg-darkbg/80 border border-gray-800 p-3 rounded-2xl space-y-2">
                             <span class="text-xs font-bold text-gray-300 block"><i class="fa-solid fa-music text-gemini mr-1.5"></i> Openings & Endings</span>
@@ -2175,25 +2250,25 @@ function openAnimeDetail(id) {
                                 </a>
                             </div>
                         </div>
-                        <!-- Botones de Estado en Lista (Planeo, Sigo, Ya vi) dentro del Modal -->
+
                         <div class="grid grid-cols-3 gap-2 my-3">
                             <button onclick="toggleListStatus('${anime._id}', 'planeo'); openAnimeDetail('${anime._id}')" class="text-xs py-2 px-1 rounded-xl border transition cursor-pointer font-bold ${
-                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'planeo_ver') 
-                                ? 'bg-accent border-accent text-white shadow-md' 
+                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'planeo_ver')
+                                ? 'bg-accent border-accent text-white shadow-md'
                                 : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'
                             }">
                                 <i class="fa-solid fa-clock mr-1"></i> Planeo
                             </button>
                             <button onclick="toggleListStatus('${anime._id}', 'sigo'); openAnimeDetail('${anime._id}')" class="text-xs py-2 px-1 rounded-xl border transition cursor-pointer font-bold ${
-                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'sigo_viendo') 
-                                ? 'bg-accent border-accent text-white shadow-md' 
+                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'sigo_viendo')
+                                ? 'bg-accent border-accent text-white shadow-md'
                                 : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'
                             }">
-                                <i class="fa-solid alt fa-play mr-1"></i> Sigo
+                                <i class="fa-solid fa-play mr-1"></i> Sigo
                             </button>
                             <button onclick="toggleListStatus('${anime._id}', 'vi'); openAnimeDetail('${anime._id}')" class="text-xs py-2 px-1 rounded-xl border transition cursor-pointer font-bold ${
-                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'ya_vi') 
-                                ? 'bg-accent border-accent text-white shadow-md' 
+                                miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id) && m.estadoLista === 'ya_vi')
+                                ? 'bg-accent border-accent text-white shadow-md'
                                 : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'
                             }">
                                 <i class="fa-solid fa-check mr-1"></i> Ya vi
@@ -2209,75 +2284,59 @@ function openAnimeDetail(id) {
                 </div>
             `;
 
-            // 2. Rellenar dinámicamente los Géneros
             const generosContainer = document.getElementById('modal-generos-container');
             if (generosContainer && anime.generos && anime.generos.length > 0) {
-                generosContainer.innerHTML = anime.generos.map(g => 
+                generosContainer.innerHTML = anime.generos.map(g =>
                     `<span class="bg-darkbg border border-gray-800 text-gray-300 text-xs px-2.5 py-1 rounded-md font-medium">${g}</span>`
                 ).join('');
             } else if (generosContainer) {
                 generosContainer.innerHTML = `<span class="text-xs text-gray-500">Sin géneros registrados</span>`;
             }
 
-            // 3. Rellenar dinámicamente las Tags (limitadas a 8 para evitar saturar el modal)
             const tagsContainer = document.getElementById('modal-tags-container');
             if (tagsContainer && anime.tags && anime.tags.length > 0) {
-                tagsContainer.innerHTML = anime.tags.slice(0, 8).map(t => 
+                tagsContainer.innerHTML = anime.tags.slice(0, 8).map(t =>
                     `<span class="bg-cardbg border border-gray-800/80 text-gray-400 text-[10px] px-2 py-0.5 rounded-md font-normal">${t}</span>`
                 ).join('');
             } else if (tagsContainer) {
                 tagsContainer.innerHTML = `<span class="text-xs text-gray-500">Sin etiquetas adicionales</span>`;
             }
 
-
-
             document.getElementById('detailModal').classList.remove('hidden');
             document.getElementById('detailModal').classList.add('flex');
         }
 
-        function openAnimeDetailByName(title) {
-    const found = allAnimes.find(a => 
-        (a.titulo && a.titulo.toLowerCase() === title.toLowerCase()) || 
-        (a.titulosAlternativos && Object.values(a.titulosAlternativos).some(t => t && t.toLowerCase() === title.toLowerCase()))
-    );
-    if (found) {
-        openAnimeDetail(found._id);
-    } else {
-        showToast("Este anime relacionado está en AniList, pero impórtalo primero en tu base de datos si deseas abrirlo", "error");
-    }
-}
-
-
         function closeDetailModal() {
             document.getElementById('detailModal').classList.remove('flex');
             document.getElementById('detailModal').classList.add('hidden');
+            localStorage.removeItem('nekoaoi_open_anime_id');
+            if (/^\/(anime|ova|ona|pelicula|especial)\//i.test(window.location.pathname)) {
+                window.history.pushState({}, '', '/');
+            }
         }
 
+        async function openReviewsModal(animeId) {
+            const idClean = (typeof animeId === 'object' && animeId !== null) ? (animeId._id || animeId.id) : animeId;
+            if (!idClean) return;
 
-async function openReviewsModal(animeId) {
-    // Asegurar que si pasan un objeto o un ID inválido se extraiga el string correcto
-    const idClean = (typeof animeId === 'object' && animeId !== null) ? (animeId._id || animeId.id) : animeId;
-    if (!idClean) return;
-    
-    await fetchAnimeReviews(idClean);
-    document.getElementById('reviewsModal').classList.remove('hidden');
-    document.getElementById('reviewsModal').classList.add('flex');
-}
-
-
-async function fetchAnimeReviews(animeId) {
-    try {
-        const res = await fetch(`${BASE_URL}/api/animes/${animeId}/reviews`);
-        if (res.ok) {
-            const data = await res.json();
-            animeReviews[animeId] = data; 
-            renderReviewsModalContent(animeId);
+            await fetchAnimeReviews(idClean);
+            document.getElementById('reviewsModal').classList.remove('hidden');
+            document.getElementById('reviewsModal').classList.add('flex');
         }
-    } catch (e) {
-        console.error("Error al cargar reseñas:", e);
-        renderReviewsModalContent(animeId);
-    }
-}
+
+        async function fetchAnimeReviews(animeId) {
+            try {
+                const res = await fetch(`${BASE_URL}/api/animes/${animeId}/reviews`);
+                if (res.ok) {
+                    const data = await res.json();
+                    animeReviews[animeId] = data;
+                    renderReviewsModalContent(animeId);
+                }
+            } catch (e) {
+                console.error("Error al cargar reseñas:", e);
+                renderReviewsModalContent(animeId);
+            }
+        }
 
         function closeReviewsModal() {
             document.getElementById('reviewsModal').classList.remove('flex');
@@ -2285,149 +2344,143 @@ async function fetchAnimeReviews(animeId) {
         }
 
         function renderReviewsModalContent(animeId) {
-    const anime = allAnimes.find(a => a._id === animeId);
-    if (!anime) return;
+            const anime = allAnimes.find(a => a._id === animeId) || animeLookup[animeId];
+            if (!anime) return;
 
-    let reviews = animeReviews[anime._id] || [];
-    const sortOrder = document.getElementById('reviewSortOrderSelect') ? document.getElementById('reviewSortOrderSelect').value : 'recent';
+            let reviews = [...(animeReviews[anime._id] || [])];
+            const sortOrder = document.getElementById('reviewSortOrderSelect') ? document.getElementById('reviewSortOrderSelect').value : 'recent';
 
-    reviews.sort((a, b) => {
-        if (sortOrder === 'popular') {
-            return (b.likes || []).length - (a.likes || []).length;
-        } else {
-            return (b.timestamp || 0) - (a.timestamp || 0);
-        }
-    });
+            reviews.sort((a, b) => {
+                if (sortOrder === 'popular') {
+                    return (b.likes || []).length - (a.likes || []).length;
+                } else {
+                    return (b.timestamp || 0) - (a.timestamp || 0);
+                }
+            });
 
-    let currentUserName = '';
-    let canModerate = false;
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try { 
-            const u = JSON.parse(savedUser);
-            currentUserName = u.username || u.nombre || '';
-            if (u.email === 'jose.ips@hotmail.com' || u.role === 'admin' || u.role === 'moderador') {
-                canModerate = true;
+            let currentUserName = '';
+            let canModerate = false;
+            const u = getParsedUser();
+            if (u) {
+                currentUserName = u.username || u.nombre || '';
+                if (u.email === 'jose.ips@hotmail.com' || u.role === 'admin' || u.role === 'moderador') {
+                    canModerate = true;
+                }
             }
-        } catch(e){}
-    }
 
-    let reviewsHtml = reviews.length > 0 ? reviews.map((r, index) => {
-        const reviewId = r._id || r.id || `${animeId}-rev-${index}`;
-        const likesCount = (r.likes || []).length;
-        
-        const hasLiked = currentUserName && (r.likes || []).includes(currentUserName);
-        const likeBtnClass = hasLiked ? "text-rose-500 bg-rose-500/10 border-rose-500/30" : "text-gray-400 bg-darkbg border-gray-800 hover:text-white";
+            let reviewsHtml = reviews.length > 0 ? reviews.map((r, index) => {
+                const reviewId = r._id || r.id || `${animeId}-rev-${index}`;
+                const likesCount = (r.likes || []).length;
 
-        // Determinar si el usuario actual puede borrar (es admin o es el creador de la reseña)
-        const isAuthor = currentUserName && currentUserName.toLowerCase() === (r.user || '').toLowerCase();
-        
-        let actionBtnHtml = '';
-        if (isAuthor || canModerate) {
-            actionBtnHtml = `<button onclick="deleteAnimeReview('${animeId}', '${reviewId}')" class="w-7 h-7 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-danger/40 flex items-center justify-center text-xs transition cursor-pointer" title="Borrar reseña"><i class="fa-solid fa-trash-can"></i></button>`;
-        } else {
-            actionBtnHtml = `<button onclick="reportAnimeReview('${animeId}', '${reviewId}')" class="w-7 h-7 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 flex items-center justify-center text-xs transition cursor-pointer" title="Reportar reseña"><i class="fa-solid fa-flag"></i></button>`;
-        }
+                const hasLiked = currentUserName && (r.likes || []).includes(currentUserName);
+                const likeBtnClass = hasLiked ? "text-rose-500 bg-rose-500/10 border-rose-500/30" : "text-gray-400 bg-darkbg border-gray-800 hover:text-white";
 
-        let contentHtml = '';
-        if (r.hasSpoiler) {
-            contentHtml = `
-                <div id="spoiler-box-${reviewId}" class="relative rounded-xl overflow-hidden bg-black/60 p-3 border border-amber-500/30">
-                    <div id="spoiler-blur-${reviewId}" class="absolute inset-0 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-2 p-2 z-10 transition-all">
-                        <span class="text-xs font-bold text-amber-400"><i class="fa-solid fa-triangle-exclamation"></i> Esta reseña contiene spoilers</span>
-                        <button onclick="revealSpoiler('${reviewId}')" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-3 py-1 rounded-lg text-[11px] transition cursor-pointer">Revelar Spoiler</button>
+                const isAuthor = currentUserName && currentUserName.toLowerCase() === (r.user || '').toLowerCase();
+
+                let actionBtnHtml = '';
+                if (isAuthor || canModerate) {
+                    actionBtnHtml = `<button onclick="deleteAnimeReview('${animeId}', '${reviewId}')" class="w-7 h-7 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-danger/40 flex items-center justify-center text-xs transition cursor-pointer" title="Borrar reseña"><i class="fa-solid fa-trash-can"></i></button>`;
+                } else {
+                    actionBtnHtml = `<button onclick="reportAnimeReview('${animeId}', '${reviewId}')" class="w-7 h-7 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 flex items-center justify-center text-xs transition cursor-pointer" title="Reportar reseña"><i class="fa-solid fa-flag"></i></button>`;
+                }
+
+                let contentHtml = '';
+                if (r.hasSpoiler) {
+                    contentHtml = `
+                        <div id="spoiler-box-${reviewId}" class="relative rounded-xl overflow-hidden bg-black/60 p-3 border border-amber-500/30">
+                            <div id="spoiler-blur-${reviewId}" class="absolute inset-0 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-2 p-2 z-10 transition-all">
+                                <span class="text-xs font-bold text-amber-400"><i class="fa-solid fa-triangle-exclamation"></i> Esta reseña contiene spoilers</span>
+                                <button onclick="revealSpoiler('${reviewId}')" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-3 py-1 rounded-lg text-[11px] transition cursor-pointer">Revelar Spoiler</button>
+                            </div>
+                            <p class="text-gray-300 leading-relaxed select-none">${escapeHtml(r.text)}</p>
+                        </div>
+                    `;
+                } else {
+                    contentHtml = `<p class="text-gray-300 leading-relaxed">${escapeHtml(r.text)}</p>`;
+                }
+
+                let repliesHtml = (r.replies || []).map(rep => `
+                    <div class="bg-black/30 p-2.5 rounded-xl border border-gray-800/80 text-xs space-y-1 ml-6 mt-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-accent">${escapeHtml(rep.user)}</span>
+                            <span class="text-[10px] text-gray-500">${rep.time || 'Hace un momento'}</span>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed">${escapeHtml(rep.text)}</p>
                     </div>
-                    <p class="text-gray-300 leading-relaxed select-none">${escapeHtml(r.text)}</p>
+                `).join('');
+
+                return `
+                    <div class="bg-darkbg p-4 rounded-2xl border border-gray-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-accent/20 border border-accent/40 flex items-center justify-center font-bold text-accent text-xs">
+                                    ${escapeHtml((r.user || 'U').charAt(0).toUpperCase())}
+                                </div>
+                                <div>
+                                    <span class="font-bold text-white text-xs block">${escapeHtml(r.user)}</span>
+                                    <span class="text-[10px] text-gray-500">${r.timeAgo || 'Reciente'}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleReviewLike('${animeId}', '${reviewId}')" class="border px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${likeBtnClass}">
+                                    <i class="fa-solid fa-heart"></i> <span>${likesCount}</span>
+                                </button>
+                                ${actionBtnHtml}
+                            </div>
+                        </div>
+
+                        ${contentHtml}
+
+                        <div class="space-y-1 pt-2">
+                            ${repliesHtml}
+                            <div class="flex gap-2 pt-2 ml-6">
+                                <input type="text" id="reply-input-${reviewId}" placeholder="Responder a este debate..." class="w-full bg-cardbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent">
+                                <button onclick="addReviewReply('${animeId}', '${reviewId}')" class="bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">Responder</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p class="text-xs text-gray-500 italic text-center py-8">No hay reseñas ni debates aún. ¡Sé el primero en opinar sobre esta serie!</p>';
+
+            document.getElementById('reviewsModalContent').innerHTML = `
+                <div class="space-y-6 relative pt-6 sm:pt-0">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-800 pb-4 pr-10">
+                        <div>
+                            <span class="text-xs font-bold text-accent uppercase tracking-wider">Foro de Comunidad</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Debates y Reseñas: ${anime.titulo}</h3>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start bg-darkbg/50 sm:bg-transparent p-2 sm:p-0 rounded-xl border sm:border-0 border-gray-800">
+                            <label class="text-xs text-gray-400 font-semibold whitespace-nowrap">Ordenar:</label>
+                            <select id="reviewSortOrderSelect" onchange="renderReviewsModalContent('${animeId}')" class="bg-darkbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent w-full sm:w-auto">
+                                <option value="recent" ${sortOrder === 'recent' ? 'selected' : ''}>⏰ Más Recientes</option>
+                                <option value="popular" ${sortOrder === 'popular' ? 'selected' : ''}>❤️ Más Populares (Likes)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-darkbg/80 border border-gray-800 rounded-2xl p-4 space-y-3 shadow-inner">
+                        <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-accent"></i> Escribe tu opinión o reseña
+                        </h4>
+                        <textarea id="modalReviewText" rows="3" placeholder="¿Qué te pareció este anime? Comparte tu perspectiva..." class="w-full bg-cardbg border border-gray-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-accent transition resize-none"></textarea>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer select-none">
+                                <input type="checkbox" id="modalReviewSpoiler" class="w-4 h-4 rounded bg-cardbg border-gray-800 text-accent focus:ring-0">
+                                <span class="text-amber-400 font-semibold">⚠️ Contiene Spoilers</span>
+                            </label>
+                            <button onclick="submitAnimeReview('${animeId}')" class="bg-accent hover:bg-accenthover text-white px-5 py-2 rounded-xl text-xs font-bold transition shadow-lg shadow-accent/20 cursor-pointer">
+                                Publicar Reseña
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 max-h-[50vh] overflow-y-auto pr-2">
+                        ${reviewsHtml}
+                    </div>
                 </div>
             `;
-        } else {
-            contentHtml = `<p class="text-gray-300 leading-relaxed">${escapeHtml(r.text)}</p>`;
         }
-
-        let repliesHtml = (r.replies || []).map(rep => `
-            <div class="bg-black/30 p-2.5 rounded-xl border border-gray-800/80 text-xs space-y-1 ml-6 mt-2">
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-accent">${escapeHtml(rep.user)}</span>
-                    <span class="text-[10px] text-gray-500">${rep.time || 'Hace un momento'}</span>
-                </div>
-                <p class="text-gray-300 leading-relaxed">${escapeHtml(rep.text)}</p>
-            </div>
-        `).join('');
-
-        return `
-            <div class="bg-darkbg p-4 rounded-2xl border border-gray-800 space-y-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-accent/20 border border-accent/40 flex items-center justify-center font-bold text-accent text-xs">
-                            ${escapeHtml((r.user || 'U').charAt(0).toUpperCase())}
-                        </div>
-                        <div>
-                            <span class="font-bold text-white text-xs block">${escapeHtml(r.user)}</span>
-                            <span class="text-[10px] text-gray-500">${r.timeAgo || 'Reciente'}</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleReviewLike('${animeId}', '${reviewId}')" class="border px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${likeBtnClass}">
-                            <i class="fa-solid fa-heart"></i> <span>${likesCount}</span>
-                        </button>
-                        ${actionBtnHtml}
-                    </div>
-                </div>
-
-                ${contentHtml}
-
-                <div class="space-y-1 pt-2">
-                    ${repliesHtml}
-                    <div class="flex gap-2 pt-2 ml-6">
-                        <input type="text" id="reply-input-${reviewId}" placeholder="Responder a este debate..." class="w-full bg-cardbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent">
-                        <button onclick="addReviewReply('${animeId}', '${reviewId}')" class="bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">Responder</button>
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join('') : '<p class="text-xs text-gray-500 italic text-center py-8">No hay reseñas ni debates aún. ¡Sé el primero en opinar sobre esta serie!</p>';
-
-document.getElementById('reviewsModalContent').innerHTML = `
-        <div class="space-y-6 relative pt-6 sm:pt-0">
-
-            <!-- CABECERA ADAPTABLE PARA MÓVIL Y PC -->
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-800 pb-4 pr-10">
-                <div>
-                    <span class="text-xs font-bold text-accent uppercase tracking-wider">Foro de Comunidad</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Debates y Reseñas: ${anime.titulo}</h3>
-                </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start bg-darkbg/50 sm:bg-transparent p-2 sm:p-0 rounded-xl border sm:border-0 border-gray-800">
-                    <label class="text-xs text-gray-400 font-semibold whitespace-nowrap">Ordenar:</label>
-                    <select id="reviewSortOrderSelect" onchange="renderReviewsModalContent('${animeId}')" class="bg-darkbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent w-full sm:w-auto">
-                        <option value="recent" ${sortOrder === 'recent' ? 'selected' : ''}>⏰ Más Recientes</option>
-                        <option value="popular" ${sortOrder === 'popular' ? 'selected' : ''}>❤️ Más Populares (Likes)</option>
-                    </select>
-                </div>
-            </div>
-            
-            <div class="bg-darkbg/80 border border-gray-800 rounded-2xl p-4 space-y-3 shadow-inner">
-                <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-pen-nib text-accent"></i> Escribe tu opinión o reseña
-                </h4>
-                <textarea id="modalReviewText" rows="3" placeholder="¿Qué te pareció este anime? Comparte tu perspectiva..." class="w-full bg-cardbg border border-gray-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-accent transition resize-none"></textarea>
-                
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer select-none">
-                        <input type="checkbox" id="modalReviewSpoiler" class="w-4 h-4 rounded bg-cardbg border-gray-800 text-accent focus:ring-0"> 
-                        <span class="text-amber-400 font-semibold">⚠️ Contiene Spoilers</span>
-                    </label>
-                    <button onclick="submitAnimeReview('${animeId}')" class="bg-accent hover:bg-accenthover text-white px-5 py-2 rounded-xl text-xs font-bold transition shadow-lg shadow-accent/20 cursor-pointer">
-                        Publicar Reseña
-                    </button>
-                </div>
-            </div>
-
-            <div class="space-y-4 max-h-[50vh] overflow-y-auto pr-2">
-                ${reviewsHtml}
-            </div>
-        </div>
-    `;
-}
 
         function revealSpoiler(reviewId) {
             const blurBox = document.getElementById(`spoiler-blur-${reviewId}`);
@@ -2437,106 +2490,96 @@ document.getElementById('reviewsModalContent').innerHTML = `
             }
         }
 
+        async function toggleReviewLike(animeId, reviewId) {
+            const parsedUser = getParsedUser();
+            if (!parsedUser) {
+                showToast("Inicia sesión para dar 'Me gusta'", "error");
+                toggleAuthModal(true);
+                return;
+            }
 
-async function toggleReviewLike(animeId, reviewId) {
-    const savedUser = localStorage.getItem('anibase_user');
-    if (!savedUser) {
-        showToast("Inicia sesión para dar 'Me gusta'", "error");
-        toggleAuthModal(true);
-        return;
-    }
+            const userName = parsedUser.username || parsedUser.nombre || 'Usuario';
 
-    let userName = 'Usuario';
-    try { userName = JSON.parse(savedUser).username || 'Usuario'; } catch(e){}
-
-    try {
-        const res = await fetch(`${BASE_URL}/api/reviews/${reviewId}/like`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: userName })
-        });
-        if (res.ok) {
-            await fetchAnimeReviews(animeId); 
+            try {
+                const res = await fetch(`${BASE_URL}/api/reviews/${reviewId}/like`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userName })
+                });
+                if (res.ok) {
+                    await fetchAnimeReviews(animeId);
+                }
+            } catch (e) {
+                showToast("Error al actualizar like", "error");
+            }
         }
-    } catch (e) {
-        showToast("Error al actualizar like", "error");
-    }
-}
 
-async function addReviewReply(animeId, reviewId) {
-    const input = document.getElementById(`reply-input-${reviewId}`);
-    if (!input) return;
-    const text = input.value.trim();
-    if (!text) return;
+        async function addReviewReply(animeId, reviewId) {
+            const input = document.getElementById(`reply-input-${reviewId}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
 
-    let author = "OtakuAnónimo";
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try { author = JSON.parse(savedUser).username || author; } catch(e){}
-    }
+            let author = "OtakuAnónimo";
+            const u = getParsedUser();
+            if (u) author = u.username || u.nombre || author;
 
-    try {
-        const res = await fetch(`${BASE_URL}/api/reviews/${reviewId}/reply`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ user: author, text: text })
-        });
-        if (res.ok) {
-            input.value = '';
-            showToast("Respuesta publicada con éxito", "success");
-            await fetchAnimeReviews(animeId);
+            try {
+                const res = await fetch(`${BASE_URL}/api/reviews/${reviewId}/reply`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user: author, text: text })
+                });
+                if (res.ok) {
+                    input.value = '';
+                    showToast("Respuesta publicada con éxito", "success");
+                    await fetchAnimeReviews(animeId);
+                }
+            } catch (e) {
+                showToast("Error al enviar respuesta", "error");
+            }
         }
-    } catch (e) {
-        showToast("Error al enviar respuesta", "error");
-    }
-}
 
-async function submitAnimeReview(animeId) {
-    const text = document.getElementById('modalReviewText').value.trim();
-    const hasSpoiler = document.getElementById('modalReviewSpoiler').checked;
+        async function submitAnimeReview(animeId) {
+            const text = document.getElementById('modalReviewText').value.trim();
+            const hasSpoiler = document.getElementById('modalReviewSpoiler').checked;
 
-    if (!text) {
-        showToast("Escribe un comentario en tu reseña", "error");
-        return;
-    }
+            if (!text) {
+                showToast("Escribe un comentario en tu reseña", "error");
+                return;
+            }
 
-    let authorName = "OtakuAnónimo";
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try { 
-            const u = JSON.parse(savedUser);
-            authorName = u.username || u.nombre || authorName; 
-        } catch(e){}
-    }
+            let authorName = "OtakuAnónimo";
+            const u = getParsedUser();
+            if (u) authorName = u.username || u.nombre || authorName;
 
-    const newReview = {
-        user: authorName,
-        text: text,
-        hasSpoiler: hasSpoiler,
-        timestamp: Date.now(),
-        timeAgo: 'Hace un momento'
-    };
+            const newReview = {
+                user: authorName,
+                text: text,
+                hasSpoiler: hasSpoiler,
+                timestamp: Date.now(),
+                timeAgo: 'Hace un momento'
+            };
 
-    try {
-        const response = await fetch(`${BASE_URL}/api/animes/${animeId}/reviews`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newReview)
-        });
+            try {
+                const response = await fetch(`${BASE_URL}/api/animes/${animeId}/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newReview)
+                });
 
-        if (response.ok) {
-            showToast("¡Reseña publicada con éxito!", "success");
-            document.getElementById('modalReviewText').value = '';
-            document.getElementById('modalReviewSpoiler').checked = false;
-            await fetchAnimeReviews(animeId); 
-        } else {
-            showToast("Error al publicar la reseña", "error");
+                if (response.ok) {
+                    showToast("¡Reseña publicada con éxito!", "success");
+                    document.getElementById('modalReviewText').value = '';
+                    document.getElementById('modalReviewSpoiler').checked = false;
+                    await fetchAnimeReviews(animeId);
+                } else {
+                    showToast("Error al publicar la reseña", "error");
+                }
+            } catch (error) {
+                showToast("Error de conexión con el servidor", "error");
+            }
         }
-    } catch (error) {
-        showToast("Error de conexión con el servidor", "error");
-    }
-}
-
 
         function startSeriesOnQuiz() {
             quizCurrentStep = 0;
@@ -2594,7 +2637,7 @@ async function submitAnimeReview(animeId) {
 
                 document.getElementById('quizCargando').classList.add('hidden');
                 document.getElementById('quizResultView').classList.remove('hidden');
-                
+
                 const imageUrl = animeRecomendado.imagenUrl || `https://placehold.co/400x550/181a20/13C8D6?text=${encodeURIComponent(animeRecomendado.titulo || 'Anime')}`;
 
                 document.getElementById('quizResultContent').innerHTML = `
@@ -2648,19 +2691,26 @@ async function submitAnimeReview(animeId) {
                     body: JSON.stringify(nuevoAnime)
                 });
                 if (response.ok) {
+                    const createdPayload = await response.json().catch(() => null);
+                    const savedAnime = createdPayload?.anime || nuevoAnime;
+                    allAnimes.unshift(savedAnime);
+                    if (savedAnime._id) animeLookup[savedAnime._id] = savedAnime;
                     showToast("¡Anime guardado en servidor con éxito! 🌟", "success");
                 } else {
                     throw new Error();
                 }
             } catch (error) {
                 allAnimes.unshift(nuevoAnime);
+                animeLookup[nuevoAnime._id] = nuevoAnime;
                 showToast("¡Anime guardado localmente con éxito! 🌟", "success");
             } finally {
                 closeModal();
                 document.getElementById('animeForm').reset();
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Guardar Anime`;
+                populateTagSelector();
                 renderHomeSections();
+                await fetchAnimes(currentPage);
             }
         }
 
@@ -2671,7 +2721,9 @@ async function submitAnimeReview(animeId) {
             } catch (error) {
                 allAnimes = allAnimes.filter(a => a._id !== id);
             }
+            delete animeLookup[id];
             showToast("Anime eliminado", "success");
+            populateTagSelector();
             renderHomeSections();
             applyDirectoryFilters();
             cargarMiListaPersonal();
@@ -2715,15 +2767,13 @@ async function submitAnimeReview(animeId) {
         ];
 
         function initLevelSystem() {
-            const savedUser = localStorage.getItem('anibase_user');
-            if (savedUser) {
+            if (getParsedUser()) {
                 updateUserLevelUI();
             }
         }
 
         function calculateUserXP() {
-            const savedUser = localStorage.getItem('anibase_user');
-            if (!savedUser) return 0;
+            if (!getParsedUser()) return 0;
             return miListaUsuario.length * 5;
         }
 
@@ -2761,24 +2811,20 @@ async function submitAnimeReview(animeId) {
             const settingsForumCount = document.getElementById('settingsForumPostsCount');
             if (!settingsForumCount) return;
 
-            const savedUser = localStorage.getItem('anibase_user');
-            if (!savedUser) {
+            const u = getParsedUser();
+            if (!u) {
                 settingsForumCount.innerText = '0';
                 return;
             }
 
-            let currentUserName = '';
-            try {
-                const u = JSON.parse(savedUser);
-                currentUserName = u.username || u.nombre || '';
-            } catch(e) {}
-
-            const totalUserPosts = forumPosts.filter(p => p.user === currentUserName).length;
+            const currentUserName = u.username || u.nombre || '';
+            const totalUserPosts = forumPosts.filter(p => (p.user || '').toLowerCase() === currentUserName.toLowerCase()).length;
             settingsForumCount.innerText = totalUserPosts;
         }
 
         function handleLogout() {
             localStorage.removeItem('anibase_user');
+            currentUser = null;
             showToast("Has cerrado sesión correctamente", "success");
             setTimeout(() => {
                 location.reload();
@@ -2805,11 +2851,12 @@ async function submitAnimeReview(animeId) {
                 if (navAvatar) navAvatar.src = imageBase64;
                 if (forumAvatar) forumAvatar.src = imageBase64;
 
-                const savedUser = localStorage.getItem('anibase_user');
-                if (savedUser) {
-                    const user = JSON.parse(savedUser);
+                const user = getParsedUser();
+                if (user) {
                     user.avatar = imageBase64;
-                    localStorage.setItem('anibase_user', JSON.stringify(user));
+                    const serialized = JSON.stringify(user);
+                    localStorage.setItem('anibase_user', serialized);
+                    currentUser = serialized;
 
                     const userId = user._id || user.id || user.email || user.username;
                     if (userId) {
@@ -2855,18 +2902,15 @@ async function submitAnimeReview(animeId) {
         }
 
         function openUserProfile(username) {
-            const savedUser = localStorage.getItem('anibase_user');
+            const u = getParsedUser();
             let isOwnProfile = false;
             let currentUserName = '';
 
-            if (savedUser) {
-                try {
-                    const u = JSON.parse(savedUser);
-                    currentUserName = u.username || u.nombre || '';
-                    if (currentUserName.toLowerCase() === username.toLowerCase()) {
-                        isOwnProfile = true;
-                    }
-                } catch(e) {}
+            if (u) {
+                currentUserName = u.username || u.nombre || '';
+                if (currentUserName.toLowerCase() === username.toLowerCase()) {
+                    isOwnProfile = true;
+                }
             }
 
             const isPublicSetting = localStorage.getItem('nekoaoi_public_profile');
@@ -2875,7 +2919,7 @@ async function submitAnimeReview(animeId) {
                 return;
             }
 
-            const userPosts = forumPosts.filter(p => p.user.toLowerCase() === username.toLowerCase());
+            const userPosts = forumPosts.filter(p => (p.user || '').toLowerCase() === username.toLowerCase());
             const sampleUserPost = userPosts[0] || {};
             const userAvatar = sampleUserPost.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=13C8D6&color=fff`;
             const userRank = sampleUserPost.rank || "Novato del Anime";
@@ -2941,7 +2985,6 @@ async function submitAnimeReview(animeId) {
             document.getElementById('publicProfileModal').classList.add('flex');
         }
 
-        
         function closePublicProfileModal() {
             document.getElementById('publicProfileModal').classList.remove('flex');
             document.getElementById('publicProfileModal').classList.add('hidden');
@@ -2952,147 +2995,141 @@ async function submitAnimeReview(animeId) {
         let activePopularFilter = 'dia';
         let activeHashtagFilter = null;
         let currentForumMedia = null;
+        let pendingDeletePostId = null;
 
-// --- FUNCIONES DEL FORO CONECTADAS A MONGODB (POLLING) ---
-
- 
-
-// 1. Cargar posts desde el Servidor
-async function fetchForumPosts() {
-    try {
-        const res = await fetch(`${BASE_URL}/api/foro`);
-        if (res.ok) {
-            forumPosts = await res.json();
-            renderForumFeed();
-            updateForumSidebarDynamics();
-        }
-    } catch (e) {
-        console.error("Error sincronizando foro:", e);
-    }
-}
-
-// 2. Crear una nueva publicación en MongoDB
-
-async function createForumPost() {
-    const text = document.getElementById('forumPostText').value.trim();
-
-    if (!text && !currentForumMedia) {
-        showToast("Escribe algo o adjunta un archivo para publicar", "error");
-        return;
-    }
-
-    let userName = "UsuarioOtaku";
-    let userAvatar = "https://ui-avatars.com/api/?name=U&background=13C8D6&color=fff";
-    let userRank = "Novato del Anime";
-
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try {
-            const u = JSON.parse(savedUser);
-            userName = u.username || u.nombre || userName;
-            userAvatar = u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=13C8D6&color=fff`;
-        } catch(e){}
-    }
-
-    const newPostLocal = {
-        _id: 'temp-' + Date.now(),
-        user: userName,
-        avatar: userAvatar,
-        rank: userRank,
-        category: activeForumCategory || 'general',
-        content: text,
-        media: currentForumMedia || '',
-        reactions: { love: 0, god: 0, cry: 0, filler: 0 },
-        comments: [],
-        timestamp: new Date().toISOString()
-    };
-
-    // 1. Mostrar de inmediato en pantalla
-    forumPosts.unshift(newPostLocal);
-    renderForumFeed();
-
-    // Limpiar formulario al instante
-    document.getElementById('forumPostText').value = '';
-    removeForumMedia();
-    showToast("¡Publicación realizada!", "success");
-
-    // 2. Enviar al servidor en segundo plano sin bloquear la interfaz
-    fetch(`${BASE_URL}/api/foro`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newPostLocal)
-    }).catch(err => console.error("Error de red en segundo plano:", err));
-}
-
- activeForumCategory = 'general';
-
-function filterForumCategory(cat) {
-    activeForumCategory = cat;
-    document.querySelectorAll('.forum-cat-btn').forEach(btn => {
-        btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
-        btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-    });
-    const selectedBtn = document.getElementById(`cat-btn-${cat}`);
-    if (selectedBtn) {
-        selectedBtn.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-        selectedBtn.classList.add('bg-accent', 'text-white', 'shadow-md');
-    }
-    renderForumFeed();
-}
-
-// 3. Eliminar publicación de MongoDB
-function deleteForumPost(postId) {
-    pendingDeletePostId = postId;
-    const modal = document.getElementById('forumDeleteConfirmModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-
-    const confirmBtn = document.getElementById('confirmForumDeleteBtn');
-    confirmBtn.onclick = async function() {
-        if (pendingDeletePostId) {
+        async function fetchForumPosts() {
             try {
-                const res = await fetch(`${BASE_URL}/api/foro/${pendingDeletePostId}`, {
-                    method: 'DELETE'
-                });
+                const res = await fetch(`${BASE_URL}/api/foro`);
                 if (res.ok) {
-                    showToast("Publicación eliminada correctamente", "success");
-                    await fetchForumPosts();
+                    forumPosts = await res.json();
+                    renderForumFeed();
+                    updateForumSidebarDynamics();
                     updateUserForumPostsCount();
                 }
             } catch (e) {
-                showToast("Error al eliminar la publicación", "error");
+                console.error("Error sincronizando foro:", e);
             }
         }
-        closeForumDeleteModal();
-    };
-}
 
-// 4. Reaccionar a una publicación en MongoDB
-async function reactToPost(postId, reactionType) {
-    // 1. ACTUALIZACIÓN INSTANTÁNEA (OPTIMISTA) EN LA PANTALLA
-    // Buscamos el post en tu arreglo local 'forumPosts' y le sumamos 1 de inmediato
-    const post = forumPosts.find(p => p._id === postId);
-    if (post) {
-        if (!post.reactions) post.reactions = { love: 0, god: 0, cry: 0, filler: 0 };
-        post.reactions[reactionType] = (post.reactions[reactionType] || 0) + 1;
-        renderForumFeed(); // Pinta el cambio al instante sin esperar al servidor
-    }
+        async function createForumPost() {
+            const text = document.getElementById('forumPostText').value.trim();
 
-    // 2. PETICIÓN EN SEGUNDO PLANO A MONGODB
-    try {
-        await fetch(`${BASE_URL}/api/foro/${postId}/react`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ reaction: reactionType })
-        });
-        // Opcional: puedes llamar a fetchForumPosts() silenciosamente después si quieres sincronizar datos exactos
-    } catch (e) {
-        console.error("Error al sincronizar reacción:", e);
-        // Si hay error de red, recargamos para volver al estado real
-        await fetchForumPosts();
-    }
-}
+            if (!text && !currentForumMedia) {
+                showToast("Escribe algo o adjunta un archivo para publicar", "error");
+                return;
+            }
 
+            let userName = "UsuarioOtaku";
+            let userAvatar = "https://ui-avatars.com/api/?name=U&background=13C8D6&color=fff";
+            let userRank = "Novato del Anime";
+
+            const u = getParsedUser();
+            if (u) {
+                userName = u.username || u.nombre || userName;
+                userAvatar = u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=13C8D6&color=fff`;
+            }
+
+            const newPostLocal = {
+                _id: 'temp-' + Date.now(),
+                user: userName,
+                avatar: userAvatar,
+                rank: userRank,
+                category: activeForumCategory || 'general',
+                content: text,
+                media: currentForumMedia || '',
+                reactions: { love: 0, god: 0, cry: 0, filler: 0 },
+                comments: [],
+                timestamp: new Date().toISOString()
+            };
+
+            forumPosts.unshift(newPostLocal);
+            renderForumFeed();
+            updateForumSidebarDynamics();
+            updateUserForumPostsCount();
+
+            document.getElementById('forumPostText').value = '';
+            removeForumMedia();
+            showToast("¡Publicación realizada!", "success");
+
+            fetch(`${BASE_URL}/api/foro`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newPostLocal)
+            })
+            .then(res => res.ok ? res.json() : null)
+            .then(savedData => {
+                const savedPost = savedData?.post || savedData;
+                const realId = savedPost?._id || savedPost?.id;
+                if (realId) {
+                    const idx = forumPosts.findIndex(p => p._id === newPostLocal._id);
+                    if (idx !== -1) {
+                        forumPosts[idx]._id = realId;
+                        renderForumFeed();
+                    }
+                }
+            })
+            .catch(err => console.error("Error de red en segundo plano:", err));
+        }
+
+        function filterForumCategory(cat) {
+            activeForumCategory = cat;
+            document.querySelectorAll('.forum-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
+                btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+            });
+            const selectedBtn = document.getElementById(`cat-btn-${cat}`);
+            if (selectedBtn) {
+                selectedBtn.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+                selectedBtn.classList.add('bg-accent', 'text-white', 'shadow-md');
+            }
+            renderForumFeed();
+        }
+
+        function deleteForumPost(postId) {
+            pendingDeletePostId = postId;
+            const modal = document.getElementById('forumDeleteConfirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const confirmBtn = document.getElementById('confirmForumDeleteBtn');
+            confirmBtn.onclick = async function() {
+                if (pendingDeletePostId) {
+                    try {
+                        const res = await fetch(`${BASE_URL}/api/foro/${pendingDeletePostId}`, {
+                            method: 'DELETE'
+                        });
+                        if (res.ok) {
+                            showToast("Publicación eliminada correctamente", "success");
+                            await fetchForumPosts();
+                            updateUserForumPostsCount();
+                        }
+                    } catch (e) {
+                        showToast("Error al eliminar la publicación", "error");
+                    }
+                }
+                closeForumDeleteModal();
+            };
+        }
+
+        async function reactToPost(postId, reactionType) {
+            const post = forumPosts.find(p => p._id === postId);
+            if (post) {
+                if (!post.reactions) post.reactions = { love: 0, god: 0, cry: 0, filler: 0 };
+                post.reactions[reactionType] = (post.reactions[reactionType] || 0) + 1;
+                renderForumFeed();
+            }
+
+            try {
+                await fetch(`${BASE_URL}/api/foro/${postId}/react`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reaction: reactionType })
+                });
+            } catch (e) {
+                console.error("Error al sincronizar reacción:", e);
+                await fetchForumPosts();
+            }
+        }
 
         function handleForumMediaUpload(e) {
             const file = e.target.files[0];
@@ -3118,9 +3155,6 @@ async function reactToPost(postId, reactionType) {
             document.getElementById('forumMediaPreview').classList.add('hidden');
         }
 
-
-        
-
         function updateForumSidebarDynamics() {
             updateTrendingHashtagsSidebar();
         }
@@ -3133,7 +3167,7 @@ async function reactToPost(postId, reactionType) {
             const regex = /#[\wáéíóúñ]+/gi;
 
             forumPosts.forEach(p => {
-                const matches = p.content.match(regex);
+                const matches = p.content && p.content.match(regex);
                 if (matches) {
                     matches.forEach(tag => {
                         hashtagCounts[tag] = (hashtagCounts[tag] || 0) + 1;
@@ -3150,8 +3184,8 @@ async function reactToPost(postId, reactionType) {
             container.innerHTML = '';
             sortedTags.slice(0, 6).forEach(tag => {
                 const isSelected = activeHashtagFilter && activeHashtagFilter.toLowerCase() === tag.toLowerCase();
-                const btnClass = isSelected ? 
-                    "bg-accent text-white border-accent shadow-md text-[11px] font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition" : 
+                const btnClass = isSelected ?
+                    "bg-accent text-white border-accent shadow-md text-[11px] font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition" :
                     "bg-darkbg hover:bg-gray-800 border border-gray-800 text-gray-300 text-[11px] font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition";
 
                 container.innerHTML += `
@@ -3185,135 +3219,122 @@ async function reactToPost(postId, reactionType) {
         }
 
         function renderForumFeed() {
-    const container = document.getElementById('forumFeedContainer');
-    if (!container) return;
+            const container = document.getElementById('forumFeedContainer');
+            if (!container) return;
 
-    let postsToRender = [...forumPosts];
+            let postsToRender = [...forumPosts];
 
-    if (activeForumCategory) {
-        postsToRender = postsToRender.filter(p => (p.category || 'general') === activeForumCategory);
-    }
+            if (activeForumCategory) {
+                postsToRender = postsToRender.filter(p => (p.category || 'general') === activeForumCategory);
+            }
 
-    if (activeHashtagFilter) {
-        postsToRender = postsToRender.filter(p => p.content && p.content.toLowerCase().includes(activeHashtagFilter.toLowerCase()));
-    }
+            if (activeHashtagFilter) {
+                postsToRender = postsToRender.filter(p => p.content && p.content.toLowerCase().includes(activeHashtagFilter.toLowerCase()));
+            }
 
-    if (postsToRender.length === 0) {
-        container.innerHTML = `
-            <div class="bg-cardbg border border-gray-800 rounded-2xl p-8 text-center text-gray-500 text-xs">
-                No hay publicaciones con ${activeHashtagFilter || 'en esta categoría'}. ¡Sé el primero en publicar!
-            </div>
-        `;
-        return;
-    }
+            if (postsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-cardbg border border-gray-800 rounded-2xl p-8 text-center text-gray-500 text-xs">
+                        No hay publicaciones con ${activeHashtagFilter || 'en esta categoría'}. ¡Sé el primero en publicar!
+                    </div>
+                `;
+                return;
+            }
 
-    container.innerHTML = '';
+            container.innerHTML = '';
 
-    let currentLoggedInUser = '';
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try {
-            const u = JSON.parse(savedUser);
-            currentLoggedInUser = u.username || u.nombre || '';
-        } catch(e){}
-    }
-
-    postsToRender.forEach(post => {
-        const card = document.createElement('div');
-        card.className = "bg-cardbg border border-gray-800 rounded-2xl p-5 shadow-xl space-y-4";
-
-        const mediaHtml = post.media ? `<div class="relative rounded-xl overflow-hidden border border-gray-800/80 max-h-[450px] bg-black/40 flex items-center justify-center cursor-pointer group/img" onclick="openImageLightbox('${post.media}')"><img src="${post.media}" class="w-full h-full object-contain group-hover/img:scale-105 transition duration-300"><div class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition flex items-center justify-center text-white text-xs font-bold gap-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar imagen</div></div>` : '';
-
-        let authorActionHtml = '';
-        let canModerate = false;
-        const savedUserAuth = localStorage.getItem('anibase_user');
-        if (savedUserAuth) {
-            try {
-                const uObj = JSON.parse(savedUserAuth);
-                if (uObj && (uObj.email === 'jose.ips@hotmail.com' || uObj.role === 'admin' || uObj.role === 'moderador')) {
+            let currentLoggedInUser = '';
+            let canModerate = false;
+            const uObj = getParsedUser();
+            if (uObj) {
+                currentLoggedInUser = uObj.username || uObj.nombre || '';
+                if (uObj.email === 'jose.ips@hotmail.com' || uObj.role === 'admin' || uObj.role === 'moderador') {
                     canModerate = true;
                 }
-            } catch(e) {}
-        }
+            }
 
-        // 1. CAMBIO: deleteForumPost y reportPost usan post._id
-        if ((currentLoggedInUser && currentLoggedInUser.toLowerCase() === post.user.toLowerCase()) || canModerate) {
-            authorActionHtml = `<button onclick="deleteForumPost('${post._id}')" class="w-8 h-8 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-danger/40 flex items-center justify-center text-xs transition cursor-pointer" title="Borrar publicación (Mod)"><i class="fa-solid fa-trash-can"></i></button>`;
-        } else {
-            authorActionHtml = `<button onclick="reportPost('${post._id}')" class="w-8 h-8 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-gray-800 flex items-center justify-center text-xs transition cursor-pointer" title="Reportar publicación"><i class="fa-solid fa-flag"></i></button>`;
-        }
+            postsToRender.forEach(post => {
+                const card = document.createElement('div');
+                card.className = "bg-cardbg border border-gray-800 rounded-2xl p-5 shadow-xl space-y-4";
 
-        let commentsHtml = (post.comments || []).map(c => `
-            <div class="bg-darkbg/70 p-2.5 rounded-xl border border-gray-800/80 text-xs space-y-1">
-                <div class="flex items-center justify-between">
-                    <span onclick="openUserProfile('${escapeHtml(c.user)}')" class="font-bold text-gray-200 hover:text-accent transition cursor-pointer">${escapeHtml(c.user)}</span>
-                    <span class="text-[10px] text-gray-500">${c.time}</span>
-                </div>
-                <p class="text-gray-300 leading-relaxed">${escapeHtml(c.text)}</p>
-            </div>
-        `).join('');
+                const mediaHtml = post.media ? `<div class="relative rounded-xl overflow-hidden border border-gray-800/80 max-h-[450px] bg-black/40 flex items-center justify-center cursor-pointer group/img" onclick="openImageLightbox('${post.media}')"><img src="${post.media}" class="w-full h-full object-contain group-hover/img:scale-105 transition duration-300"><div class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition flex items-center justify-center text-white text-xs font-bold gap-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar imagen</div></div>` : '';
 
-        card.innerHTML = `
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <img src="${post.avatar}" onclick="openUserProfile('${escapeHtml(post.user)}')" class="w-10 h-10 rounded-xl object-cover border border-accent/40 cursor-pointer hover:opacity-80 transition">
-                    <div>
-                        <h4 onclick="openUserProfile('${escapeHtml(post.user)}')" class="text-xs font-bold text-white leading-tight hover:text-accent transition cursor-pointer flex items-center gap-1.5">
-                            ${escapeHtml(post.user)}
-                            <i class="fa-solid fa-circle-check text-[10px] text-accent" title="Ver perfil público"></i>
-                        </h4>
-                        <span class="text-[10px] text-accent font-semibold">${post.rank} &bull; ${formatearFechaForo(post.timestamp)}</span>s
+                let authorActionHtml = '';
+                if ((currentLoggedInUser && currentLoggedInUser.toLowerCase() === (post.user || '').toLowerCase()) || canModerate) {
+                    authorActionHtml = `<button onclick="deleteForumPost('${post._id}')" class="w-8 h-8 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-danger/40 flex items-center justify-center text-xs transition cursor-pointer" title="Borrar publicación (Mod)"><i class="fa-solid fa-trash-can"></i></button>`;
+                } else {
+                    authorActionHtml = `<button onclick="reportPost('${post._id}')" class="w-8 h-8 rounded-lg bg-darkbg hover:bg-danger/20 text-gray-400 hover:text-danger border border-gray-800 hover:border-gray-800 flex items-center justify-center text-xs transition cursor-pointer" title="Reportar publicación"><i class="fa-solid fa-flag"></i></button>`;
+                }
+
+                let commentsHtml = (post.comments || []).map(c => `
+                    <div class="bg-darkbg/70 p-2.5 rounded-xl border border-gray-800/80 text-xs space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span onclick="openUserProfile('${escapeHtml(c.user)}')" class="font-bold text-gray-200 hover:text-accent transition cursor-pointer">${escapeHtml(c.user)}</span>
+                            <span class="text-[10px] text-gray-500">${c.time}</span>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed">${escapeHtml(c.text)}</p>
                     </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    ${authorActionHtml}
-                </div>
-            </div>
+                `).join('');
 
-            <p class="text-xs text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="${post.avatar}" onclick="openUserProfile('${escapeHtml(post.user)}')" class="w-10 h-10 rounded-xl object-cover border border-accent/40 cursor-pointer hover:opacity-80 transition">
+                            <div>
+                                <h4 onclick="openUserProfile('${escapeHtml(post.user)}')" class="text-xs font-bold text-white leading-tight hover:text-accent transition cursor-pointer flex items-center gap-1.5">
+                                    ${escapeHtml(post.user)}
+                                    <i class="fa-solid fa-circle-check text-[10px] text-accent" title="Ver perfil público"></i>
+                                </h4>
+                                <span class="text-[10px] text-accent font-semibold">${post.rank} &bull; ${formatearFechaForo(post.timestamp)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${authorActionHtml}
+                        </div>
+                    </div>
 
-            ${mediaHtml}
+                    <p class="text-xs text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
-                <!-- 2. CAMBIO: reactToPost usa post._id -->
-                <div class="flex items-center gap-1.5">
-                    <button onclick="reactToPost('${post._id}', 'love')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
-                        ❤️ <span class="text-[11px]">${post.reactions?.love || 0}</span>
-                    </button>
-                    <button onclick="reactToPost('${post._id}', 'god')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
-                        🍜 God <span class="text-[11px]">${post.reactions?.god || 0}</span>
-                    </button>
-                    <button onclick="reactToPost('${post._id}', 'cry')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
-                        😭 <span class="text-[11px]">${post.reactions?.cry || 0}</span>
-                    </button>
-                    <button onclick="reactToPost('${post._id}', 'filler')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
-                        😡 Relleno <span class="text-[11px]">${post.reactions?.filler || 0}</span>
-                    </button>
-                </div>
+                    ${mediaHtml}
 
-                <span class="text-xs text-gray-400 font-medium">
-                    <i class="fa-solid fa-comment mr-1 text-accent"></i> ${(post.comments || []).length} Comentarios
-                </span>
-            </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="reactToPost('${post._id}', 'love')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
+                                ❤️ <span class="text-[11px]">${post.reactions?.love || 0}</span>
+                            </button>
+                            <button onclick="reactToPost('${post._id}', 'god')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
+                                🍜 God <span class="text-[11px]">${post.reactions?.god || 0}</span>
+                            </button>
+                            <button onclick="reactToPost('${post._id}', 'cry')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
+                                😭 <span class="text-[11px]">${post.reactions?.cry || 0}</span>
+                            </button>
+                            <button onclick="reactToPost('${post._id}', 'filler')" class="bg-darkbg hover:bg-gray-800 border border-gray-800 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-300 transition flex items-center gap-1 cursor-pointer">
+                                😡 Relleno <span class="text-[11px]">${post.reactions?.filler || 0}</span>
+                            </button>
+                        </div>
 
-            <div class="space-y-2 pt-2">
-                <div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                    ${commentsHtml}
-                </div>
+                        <span class="text-xs text-gray-400 font-medium">
+                            <i class="fa-solid fa-comment mr-1 text-accent"></i> ${(post.comments || []).length} Comentarios
+                        </span>
+                    </div>
 
-                <!-- 3. CAMBIO: comment-input- y addPostComment usan post._id -->
-                <div class="flex gap-2 pt-2">
-                    <input type="text" id="comment-input-${post._id}" placeholder="Escribe un comentario..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent">
-                    <button onclick="addPostComment('${post._id}')" class="bg-accent hover:bg-accenthover text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
-                        Responder
-                    </button>
-                </div>
-            </div>
-        `;
+                    <div class="space-y-2 pt-2">
+                        <div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                            ${commentsHtml}
+                        </div>
 
-        container.appendChild(card);
-    });
-}
+                        <div class="flex gap-2 pt-2">
+                            <input type="text" id="comment-input-${post._id}" placeholder="Escribe un comentario..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent">
+                            <button onclick="addPostComment('${post._id}')" class="bg-accent hover:bg-accenthover text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+                                Responder
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
 
         function openImageLightbox(imgUrl) {
             const modal = document.getElementById('imageLightboxModal');
@@ -3329,9 +3350,6 @@ async function reactToPost(postId, reactionType) {
             modal.classList.add('hidden');
         }
 
-        let pendingDeletePostId = null;
-
-
         function closeForumDeleteModal() {
             pendingDeletePostId = null;
             const modal = document.getElementById('forumDeleteConfirmModal');
@@ -3340,46 +3358,39 @@ async function reactToPost(postId, reactionType) {
         }
 
         async function addPostComment(postId) {
-    const input = document.getElementById(`comment-input-${postId}`);
-    if (!input) return;
-    const text = input.value.trim();
-    if (!text) return;
+            const input = document.getElementById(`comment-input-${postId}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
 
-    let author = "OtakuAnónimo";
-    const savedUser = localStorage.getItem('anibase_user');
-    if (savedUser) {
-        try { 
-            const u = JSON.parse(savedUser);
-            author = u.username || u.nombre || author; 
-        } catch(e){}
-    }
+            let author = "OtakuAnónimo";
+            const u = getParsedUser();
+            if (u) author = u.username || u.nombre || author;
 
-    const nuevoComentarioLocal = {
-        user: author,
-        text: text,
-        time: 'Hace un momento'
-    };
+            const nuevoComentarioLocal = {
+                user: author,
+                text: text,
+                time: 'Hace un momento'
+            };
 
-    // 1. Insertar en la vista al instante
-    const post = forumPosts.find(p => p._id === postId);
-    if (post) {
-        if (!post.comments) post.comments = [];
-        post.comments.push(nuevoComentarioLocal);
-        renderForumFeed();
-    }
+            const post = forumPosts.find(p => p._id === postId);
+            if (post) {
+                if (!post.comments) post.comments = [];
+                post.comments.push(nuevoComentarioLocal);
+                renderForumFeed();
+            }
 
-    input.value = '';
+            input.value = '';
 
-    // 2. Enviar a MongoDB en segundo plano sin esperar respuesta pesada
-    fetch(`${BASE_URL}/api/foro/${postId}/comment`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user: author, text: text })
-    }).catch(err => console.error("Error al guardar comentario:", err));
-}
+            fetch(`${BASE_URL}/api/foro/${postId}/comment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user: author, text: text })
+            }).catch(err => console.error("Error al guardar comentario:", err));
+        }
 
         function reportPost(postId) {
-            const postIndex = forumPosts.findIndex(p => p.id === postId);
+            const postIndex = forumPosts.findIndex(p => (p._id || p.id) === postId);
             if (postIndex === -1) return;
 
             if (!forumPosts[postIndex].reportsCount) {
@@ -3433,13 +3444,12 @@ async function reactToPost(postId, reactionType) {
             }
         }
 
-function openFranchiseModal(animeId) {
-            const anime = allAnimes.find(a => a._id === animeId);
+        function openFranchiseModal(animeId) {
+            const anime = allAnimes.find(a => a._id === animeId) || animeLookup[animeId];
             if (!anime) return;
 
             const rels = anime.relaciones || [];
 
-            // Clasificar por categorías
             const cronologia = rels.filter(r => ['PREQUEL', 'SEQUEL', 'PARENT', 'CHILD'].includes(r.tipoRelacion));
             const peliculas = rels.filter(r => ['SUMMARY'].includes(r.tipoRelacion));
             const spinoffs = rels.filter(r => ['SPIN_OFF', 'SIDE_STORY'].includes(r.tipoRelacion));
@@ -3483,7 +3493,7 @@ function openFranchiseModal(animeId) {
                         ${renderSeccionCard(peliculas, 'Películas y Resúmenes', 'fa-solid fa-film')}
                         ${renderSeccionCard(spinoffs, 'Spin-Offs e Historias Secundarias', 'fa-solid fa-bolt')}
                         ${renderSeccionCard(alternativos, 'Universos Alternativos y Adaptaciones', 'fa-solid fa-shapes')}
-                        
+
                         ${rels.length === 0 ? '<p class="text-xs text-gray-500 italic text-center py-12">No hay relaciones registradas para este título.</p>' : ''}
                     </div>
                 </div>
@@ -3499,7 +3509,6 @@ function openFranchiseModal(animeId) {
             document.getElementById('franchiseModal').classList.add('hidden');
         }
 
-        // Diccionario de traducción de tags comunes del inglés al español
         const tagTranslations = {
             "magic": "Magia",
             "school": "Escuela",
@@ -3547,7 +3556,7 @@ function openFranchiseModal(animeId) {
 
         function populateTagSelector() {
             const tagSelects = [document.getElementById('dirTagFilter'), document.getElementById('listTagFilter')];
-            
+
             const allTagsSet = new Set();
             allAnimes.forEach(anime => {
                 if (anime.tags && Array.isArray(anime.tags)) {
@@ -3565,74 +3574,72 @@ function openFranchiseModal(animeId) {
                 sortedTags.forEach(tag => {
                     const opt = document.createElement('option');
                     opt.value = tag;
-                    opt.textContent = translateTag(tag); // <--- Aquí usamos la función de traducción
+                    opt.textContent = translateTag(tag);
                     tagSelect.appendChild(opt);
                 });
             });
         }
 
-async function deleteAnimeReview(animeId, reviewId) {
-    if (!confirm("¿Estás seguro de eliminar esta reseña?")) return;
+        async function deleteAnimeReview(animeId, reviewId) {
+            if (!confirm("¿Estás seguro de eliminar esta reseña?")) return;
 
-    const idClean = (typeof reviewId === 'object' && reviewId !== null) ? (reviewId._id || reviewId.id) : reviewId;
+            const idClean = (typeof reviewId === 'object' && reviewId !== null) ? (reviewId._id || reviewId.id) : reviewId;
 
-    try {
-        const res = await fetch(`${BASE_URL}/api/reviews/${idClean}`, {
-            method: 'DELETE'
-        });
-        if (res.ok) {
-            showToast("Reseña eliminada", "success");
-            await fetchAnimeReviews(animeId);
-        } else {
-            showToast("Error al eliminar reseña en el servidor", "error");
+            try {
+                const res = await fetch(`${BASE_URL}/api/reviews/${idClean}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    showToast("Reseña eliminada", "success");
+                    await fetchAnimeReviews(animeId);
+                } else {
+                    showToast("Error al eliminar reseña en el servidor", "error");
+                }
+            } catch (e) {
+                showToast("Error de conexión", "error");
+            }
         }
-    } catch (e) {
-        showToast("Error de conexión", "error");
-    }
-}
 
-function reportAnimeReview(animeId, reviewId) {
-    if (!animeReviews[animeId]) return;
+        function reportAnimeReview(animeId, reviewId) {
+            if (!animeReviews[animeId]) return;
 
-    const review = animeReviews[animeId].find((r, idx) => (r.id || `${animeId}-rev-${idx}`) === reviewId);
-    if (!review) return;
+            const review = animeReviews[animeId].find((r, idx) => (r.id || `${animeId}-rev-${idx}`) === reviewId);
+            if (!review) return;
 
-    review.reportsCount = (review.reportsCount || 0) + 1;
+            review.reportsCount = (review.reportsCount || 0) + 1;
 
-    if (review.reportsCount >= 30) {
-        animeReviews[animeId] = animeReviews[animeId].filter((r, idx) => (r.id || `${animeId}-rev-${idx}`) !== reviewId);
-        localStorage.setItem('anibase_reviews', JSON.stringify(animeReviews));
-        showToast("⚠️ La reseña ha sido eliminada automáticamente por acumular 30 reportes.", "error");
-    } else {
-        localStorage.setItem('anibase_reviews', JSON.stringify(animeReviews));
-        showToast("Gracias por avisar. La reseña ha sido enviada a moderación.", "success");
-    }
+            if (review.reportsCount >= 30) {
+                animeReviews[animeId] = animeReviews[animeId].filter((r, idx) => (r.id || `${animeId}-rev-${idx}`) !== reviewId);
+                localStorage.setItem('anibase_reviews', JSON.stringify(animeReviews));
+                showToast("⚠️ La reseña ha sido eliminada automáticamente por acumular 30 reportes.", "error");
+            } else {
+                localStorage.setItem('anibase_reviews', JSON.stringify(animeReviews));
+                showToast("Gracias por avisar. La reseña ha sido enviada a moderación.", "success");
+            }
 
-    renderReviewsModalContent(animeId);
-}
+            renderReviewsModalContent(animeId);
+        }
 
-function formatearFechaForo(fechaIso) {
-    if (!fechaIso) return 'Reciente';
-    try {
-        const fecha = new Date(fechaIso);
-        if (isNaN(fecha.getTime())) return fechaIso;
-        
-        const opciones = { 
-            day: 'numeric', 
-            month: 'short', 
-            hour: '2-digit', 
-            minute: '2-digit',
-            hour12: true 
-        };
-        
-        // Formateamos y eliminamos cualquier letra "S" o sobrante al final
-        let resultado = fecha.toLocaleDateString('es-ES', opciones);
-        return resultado.replace(/\s+s$/i, '').replace(/s$/, '').trim();
-    } catch (e) {
-        return 'Hace un momento';
-    }
-}
+        function formatearFechaForo(fechaIso) {
+            if (!fechaIso) return 'Reciente';
+            try {
+                const fecha = new Date(fechaIso);
+                if (isNaN(fecha.getTime())) return fechaIso;
 
+                const opciones = {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                };
+
+                let resultado = fecha.toLocaleDateString('es-ES', opciones);
+                return resultado.replace(/\s+s$/i, '').replace(/s$/, '').trim();
+            } catch (e) {
+                return 'Hace un momento';
+            }
+        }
     </script>
 </body>
 </html>
