@@ -1818,12 +1818,15 @@ let backupDirectoryAnimes = [];
                 const tipo = document.getElementById('dirTipoFilter') ? document.getElementById('dirTipoFilter').value : '';
                 const anio = document.getElementById('dirAnioFilter') ? document.getElementById('dirAnioFilter').value : '';
                 const ordenar = document.getElementById('dirSortOrder') ? document.getElementById('dirSortOrder').value : 'popular_desc';
+const eqGenero = MAPA_GENERO_A_EN[genero];
+const generoFinal = Array.isArray(eqGenero) && eqGenero.length > 0 ? eqGenero[0] : genero;
+
 
 const params = new URLSearchParams({
                     page: page,
                     limit: 24,
                     titulo: query,
-                    genero: genero,
+                    genero: generoFinal,
                     tag: tag,
                     estado: estado,
                     tipo: tipo,
@@ -1910,6 +1913,61 @@ function applyDirectoryFilters() {
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
 }
 
+const MAPA_GENERO_A_EN = {
+  "Acción": ["Action"],
+  "Aventura": ["Adventure"],
+  "Comedia": ["Comedy"],
+  "Drama": ["Drama"],
+  "Fantasía": ["Fantasy"],
+  "Terror": ["Horror"],
+  "Misterio": ["Mystery"],
+  "Romance": ["Romance"],
+  "Ciencia ficción": ["Sci-Fi"],
+  "Sci-Fi": ["Sci-Fi"],
+  "Recuentos de la vida": ["Slice of Life"],
+  "Slice of Life": ["Slice of Life"],
+  "Deportes": ["Sports"],
+  "Sobrenatural": ["Supernatural"],
+  "Suspenso": ["Thriller"],
+  "Suspense": ["Thriller"],
+  "Psicológico": ["Psychological"],
+  "Mecha": ["Mecha"],
+  "Ecchi": ["Ecchi"],
+  "Música": ["Music"],
+  "Shounen": ["Shounen"],
+  "Seinen": ["Seinen"],
+  "Isekai": ["Isekai"],
+  "Gore": ["Gore"],
+  "Magia": ["Magic"],
+  "Artes Marciales": ["Martial Arts"],
+  "Fantasía Oscura": ["Dark Fantasy"],
+  "Parodia": ["Parody"],
+  "Historical": ["Historical"],
+  "Military": ["Military"]
+};
+
+function animeCoincideGenero(anime, seleccion) {
+  if (!seleccion || seleccion === "Todos los géneros" || seleccion === "ALL") {
+    return true;
+  }
+
+  const generosAnime = Array.isArray(anime?.generos) ? anime.generos : [];
+  const tagsAnime = Array.isArray(anime?.tags)
+    ? anime.tags.map((t) => (typeof t === "string" ? t : t?.name || ""))
+    : [];
+
+  const todosCampos = [...generosAnime, ...tagsAnime]
+    .map((x) => String(x).trim().toLowerCase())
+    .filter(Boolean);
+
+  const equivalentes = MAPA_GENERO_A_EN[seleccion] || [seleccion];
+  const objetivos = [seleccion, ...equivalentes].map((x) =>
+    String(x).trim().toLowerCase()
+  );
+
+  return objetivos.some((obj) => todosCampos.includes(obj));
+}
+
 const DAILY_GENRE_SECTIONS = [
     { genre: 'Acción', containerId: 'genreAccionGrid' },
     { genre: 'Aventura', containerId: 'genreAventuraGrid' },
@@ -1934,6 +1992,7 @@ async function fetchHomeAnimesPool() {
             const data = await res.json();
             if (Array.isArray(data.animes) && data.animes.length > 0) {
                 homeAnimesPool = getUniqueAnimes(data.animes, 100);
+                renderDailyGenreSections();
                 localStorage.setItem(cacheKey, JSON.stringify(homeAnimesPool));
                 return;
             }
@@ -1948,6 +2007,7 @@ async function fetchHomeAnimesPool() {
             const parsed = JSON.parse(cached);
             if (Array.isArray(parsed) && parsed.length > 0) {
                 homeAnimesPool = parsed;
+                renderDailyGenreSections();
             }
         } catch (_) {}
     }
@@ -2335,26 +2395,34 @@ function seededShuffleArray(list, seedStr) {
     return arr;
 }
 
+function getTodayDatekey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+
 function renderDailyGenreSections() {
-    const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
-    if (!Array.isArray(sourceList) || sourceList.length === 0) return;
+  const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+  if (!Array.isArray(sourceList) || sourceList.length === 0) return;
 
-    const dateKey = getTodayDateKey();
+  const datekey = getTodayDatekey();
 
-    DAILY_GENRE_SECTIONS.forEach(({ genre, containerId }) => {
-        const grid = document.getElementById(containerId);
-        if (!grid) return;
+  DAILY_GENRE_SECTIONS.forEach(({ genre, containerId }) => {
+    const grid = document.getElementById(containerId);
+    if (!grid) return;
 
-        const targetLower = genre.toLowerCase();
-        const matching = sourceList.filter(anime => {
-            if (!anime || !Array.isArray(anime.generos)) return false;
-            return anime.generos.some(g => String(g).trim().toLowerCase() === targetLower);
-        });
-
-        const uniqueMatches = getUniqueAnimes(matching, 999);
-        const dailyShuffled = seededShuffleArray(uniqueMatches, `${dateKey}:${genre}`);
-        renderAnimes(dailyShuffled.slice(0, 25), containerId);
+    const matching = sourceList.filter((anime) => {
+      if (!anime) return false;
+      return animeCoincideGenero(anime, genre);
     });
+
+    const uniqueMatches = getUniqueAnimes(matching, 999);
+    const dailyShuffled = seededShuffleArray(uniqueMatches, `${datekey}:${genre}`);
+    renderAnimes(dailyShuffled.slice(0, 25), containerId);
+  });
 }
 
 function renderRandomSection() {
@@ -2558,12 +2626,14 @@ function onListFilterChange() {
                 if (!a || typeof a !== 'object') return false;
                 const matchName = !query || (a.titulo && a.titulo.toLowerCase().includes(query));
                 const matchAnio = !anio || String(a.anio) === String(anio);
-                const matchGenero = !genero || (a.generos && a.generos.some(g => g.toLowerCase().includes(genero.toLowerCase())));
+                const matchGenero = !genero || animeCoincideGenero(a, genero);
                 const matchTag = !tagSeleccionado || (a.tags && a.tags.some(t => t.toLowerCase().includes(tagSeleccionado)));
                 const matchEstado = !estado || a.estado === estado;
                 const matchTipo = !tipo || a.tipo === tipo;
                 return matchName && matchAnio && matchGenero && matchTag && matchEstado && matchTipo;
             });
+
+
 
             animesFiltrados.sort((itemA, itemB) => {
                 const a = itemA.anime || {};
