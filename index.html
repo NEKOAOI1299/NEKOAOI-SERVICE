@@ -2825,7 +2825,7 @@ const generos = Array.isArray(anime.generos) && anime.generos.length
   ? anime.generos.slice(0, 3).join(', ')
   : '';
 const text = `${anime.titulo}${generos ? ` (${generos})` : ''} - NEKOAOI\n${url}`;
-openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigos", text, cleanUrl);
+openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigos", text, url);
 
         }
 
