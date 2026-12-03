@@ -30,6 +30,12 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+
+.carousel-track::-webkit-scrollbar { height: 6px; }
+.carousel-track::-webkit-scrollbar-track { background: transparent; }
+.carousel-track::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+.carousel-track::-webkit-scrollbar-thumb:hover { background: rgba(19, 200, 214, 0.45); }
+
         body { font-family: 'Inter', sans-serif; }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0f1015; }
@@ -269,79 +275,160 @@
                     <div class="bg-cardbg border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl">
                         <div class="border-b border-white/10 pb-3">
                             <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-sliders text-accent"></i> Preferencias de Perfil y Catálogo
+                                <i class="fa-solid fa-sliders text-accent"></i> Diccionario y Guías de NEKOAOI
                             </h3>
-                            <p class="text-xs text-gray-400 mt-0.5">Personaliza la privacidad y visualización de tu cuenta.</p>
+                            <p class="text-xs text-gray-400 mt-0.5">Resuelve dudas sobre demografías, formatos de emisión y vocabulario.</p>
                         </div>
 
                         <div class="space-y-4">
-                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/5">
-                                <div>
-                                    <h4 class="text-xs font-bold text-white">Perfil Público</h4>
-                                    <p class="text-[11px] text-gray-400">Permitir que otros usuarios vean tus animes guardados y favoritos.</p>
-                                </div>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" id="publicProfileToggle" checked onchange="togglePublicProfilePrivacy()" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
-                                </label>
-                            </div>
-
-                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/5">
-                                <div>
-                                    <h4 class="text-xs font-bold text-white">Diseño de Tarjetas en Catálogo</h4>
-                                    <p class="text-[11px] text-gray-400">Selecciona cómo prefieres ver las tarjetas de animes.</p>
-                                </div>
-                                <select id="catalogViewSelect" class="bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent">
-                                    <option value="grid">Cuadrícula Normal</option>
-                                    <option value="compact">Modo Compacto</option>
-                                </select>
-                            </div>
-                        </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/5 gap-3">
+    <div>
+        <h4 class="text-xs font-bold text-white">Enciclopedia & Guía</h4>
+        <p class="text-[11px] text-gray-400">Consulta qué significan Isekai, OVA, ONA, Ecchi, demografías y más.</p>
+    </div>
+    <button type="button" onclick="openEncyclopediaModal()" class="bg-accent hover:bg-accenthover text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md flex items-center gap-1.5 flex-shrink-0 cursor-pointer">
+        <i class="fa-solid fa-book-open"></i> Abrir Guía
+    </button>
+</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PESTAÑA 1: INICIO -->
-        <section id="section-inicio" class="tab-section hidden space-y-12">
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-accent/20 via-gray-900/80 to-cardbg border border-gray-800 p-6 sm:p-10 shadow-2xl">
-                <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="max-w-2xl relative z-10">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">Explora tus historias favoritas</h2>
-                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Descubre recomendaciones personalizadas, sinopsis automáticas, comparte con tus amigos.</p>
+<!-- PESTAÑA 1: INICIO (CARRUSELES HORIZONTALES) -->
+        <section id="section-inicio" class="tab-section hidden space-y-10">
+<div id="heroAiringBanner"></div>
+
+            <!-- Fila 2: Más populares (hasta 6 animes, scroll horizontal) -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-accent"></i> Más Populares
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="scrollCarousel('popularesGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="scrollCarousel('popularesGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="popularesGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
+            </div>
+
+            <!-- Filas Diarias por Género (cambian 1 vez al día) -->
+            <div id="dailyGenreSectionsContainer" class="space-y-10 pt-2">
+                <!-- Acción -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-accent"></i> Acción <span class="text-[11px] font-medium text-gray-400">(Selección diaria)</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('genreAccionGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('genreAccionGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="genreAccionGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
+                </div>
+
+                <!-- Aventura -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-accent"></i> Aventura <span class="text-[11px] font-medium text-gray-400">(Selección diaria)</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('genreAventuraGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('genreAventuraGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="genreAventuraGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
+                </div>
+
+                <!-- Comedia -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-face-laugh-beam text-accent"></i> Comedia <span class="text-[11px] font-medium text-gray-400">(Selección diaria)</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('genreComediaGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('genreComediaGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="genreComediaGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
+                </div>
+
+                <!-- Drama -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-masks-theater text-accent"></i> Drama <span class="text-[11px] font-medium text-gray-400">(Selección diaria)</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('genreDramaGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('genreDramaGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="genreDramaGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
+                </div>
+
+                <!-- Fantasía -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wand-sparkles text-accent"></i> Fantasía <span class="text-[11px] font-medium text-gray-400">(Selección diaria)</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('genreFantasiaGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('genreFantasiaGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="genreFantasiaGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
                 </div>
             </div>
 
-            <div class="space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-fire text-accent"></i> Animes Más Populares
+            <!-- Fila 3: Aleatorios (hasta 6 animes, scroll horizontal) -->
+            <div class="space-y-3 pt-2">
+                <div class="flex items-center justify-between border-b border-gray-800/80 pb-2.5">
+                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-dice text-accent"></i> Descubre Aleatorios
                     </h3>
-                    <span class="text-xs text-gray-400">Mayor puntuación y favoritos</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="renderRandomSection()" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold transition border border-gray-700 flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-rotate-right"></i> Renovar
+                        </button>
+                        <button type="button" onclick="scrollCarousel('aleatorioGrid', -1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la izquierda">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="scrollCarousel('aleatorioGrid', 1)" class="w-8 h-8 rounded-xl bg-cardbg hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Mover a la derecha">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
                 </div>
-                <div id="popularesGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
-            </div>
-
-            <div class="space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-tv text-accent"></i> Animes en Emisión
-                    </h3>
-                    <span class="text-xs text-gray-400">En emisión semanal</span>
-                </div>
-                <div id="emisionGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
-            </div>
-
-            <div class="space-y-4 pt-6 border-t border-gray-800/60">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-dice text-accent"></i> Animes Aleatorios
-                    </h3>
-                    <button onclick="renderRandomSection()" class="bg-gray-800 hover:bg-gray-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border border-gray-700 flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-rotate-right"></i> Otro Aleatorio
-                    </button>
-                </div>
-                <div id="aleatorioGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+                <div id="aleatorioGrid" class="carousel-track flex gap-3 sm:gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory"></div>
             </div>
         </section>
 
@@ -420,7 +507,7 @@
                 </div>
             </div>
 
-            <div id="directoryGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+            <div id="directoryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"></div>
         </section>
 
         <!-- PESTAÑA 3: TEMPORADAS -->
@@ -470,7 +557,7 @@
                 </div>
             </div>
 
-            <div id="temporadasGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+            <div id="temporadasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"></div>
         </section>
 
         <!-- PESTAÑA 4: MI LISTA & COMPARTIR -->
@@ -501,29 +588,29 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
-                        <input type="text" id="listSearchInput" oninput="renderMiListaUI()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <input type="text" id="listSearchInput" oninput="onListFilterChange()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
-                        <select id="listAnioFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listAnioFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="">Todos los años</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
-                        <select id="listGeneroFilter" onchange="renderMiListaUI()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listGeneroFilter" onchange="onListFilterChange()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="">Todos los géneros</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
-                        <select id="listTagFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listTagFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="">Todas las etiquetas</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
-                        <select id="listEstadoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listEstadoFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="">Todos los estados</option>
                             <option value="En emisión">En emisión</option>
                             <option value="Finalizado">Finalizado</option>
@@ -532,7 +619,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
-                        <select id="listTipoFilter" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listTipoFilter" onchange="onListFilterChange()"  class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="">Todos los tipos</option>
                             <option value="Serie">Serie</option>
                             <option value="Película">Película</option>
@@ -543,7 +630,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
-                        <select id="listSortOrder" onchange="renderMiListaUI()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        <select id="listSortOrder" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
                             <option value="popular_desc">🔥 Más populares</option>
                             <option value="popular_asc">📉 Menos populares</option>
                             <option value="recent">⏰ Recién agregados</option>
@@ -552,7 +639,7 @@
                     </div>
                 </div>
 
-                <div id="miListaGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+                <div id="miListaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"></div>
             </div>
         </section>
 
@@ -967,6 +1054,203 @@
         </div>
     </div>
 
+
+    <!-- Modal Enciclopedia & Guía Otaku -->
+<div id="encyclopediaModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-gray-900 border border-gray-800 rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+        <button type="button" onclick="closeEncyclopediaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="border-b border-gray-800 pb-4 mb-6 pr-10 text-center">
+            <span class="text-xs font-extrabold text-accent uppercase tracking-wider">NEKOAOI</span>
+            <h3 class="text-2xl font-extrabold text-white mt-0.5">Enciclopedia &amp; Guía Otaku</h3>
+            <p class="text-xs text-gray-400 mt-1">Demografías, géneros, formatos y términos clave con su equivalente en español.</p>
+        </div>
+
+        <div class="space-y-6 max-h-[65vh] overflow-y-auto pr-1 text-xs">
+
+            <!-- Sección 1: Demografías (Cyan / Azul) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 bg-cyan-950/40 border border-cyan-500/40 px-3.5 py-2 rounded-xl">
+                    <span class="bg-cyan-500 text-gray-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg">01</span>
+                    <h4 class="font-extrabold text-cyan-300 text-sm">Demografías</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="bg-gray-800/50 border border-cyan-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-cyan-300 block">Shounen (Chicos jóvenes)</span>
+                        <p class="text-gray-300 leading-relaxed">Orientado a chicos jóvenes; suele destacar por acción, amistad, superación y metas grandes.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-cyan-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-cyan-300 block">Shoujo (Chicas jóvenes)</span>
+                        <p class="text-gray-300 leading-relaxed">Orientado a chicas jóvenes; suele centrarse en relaciones, romance, drama emocional o fantasía.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-cyan-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-cyan-300 block">Seinen (Hombres adultos / jóvenes adultos)</span>
+                        <p class="text-gray-300 leading-relaxed">Orientado a hombres jóvenes y adultos; aborda tramas más crudas, maduras, psicológicas o complejas.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-cyan-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-cyan-300 block">Josei (Mujeres adultas / jóvenes adultas)</span>
+                        <p class="text-gray-300 leading-relaxed">Orientado a mujeres jóvenes y adultas; trata conflictos cotidianos, laborales, románticos o dramáticos con enfoque realista.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-cyan-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-cyan-300 block">Kodomo (Infantil)</span>
+                        <p class="text-gray-300 leading-relaxed">Pensado para público infantil, con historias sencillas, educativas o de aventuras ligeras.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 2: Géneros y temáticas (Violeta / Púrpura) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 bg-purple-950/40 border border-purple-500/40 px-3.5 py-2 rounded-xl">
+                    <span class="bg-purple-500 text-white font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg">02</span>
+                    <h4 class="font-extrabold text-purple-300 text-sm">Géneros y temáticas</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Shounen (Acción / Aventura juvenil)</span>
+                        <p class="text-gray-300 leading-relaxed">Historias cargadas de ritmo, combates, crecimiento personal y lazos entre compañeros.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Shoujo (Romance / Drama juvenil)</span>
+                        <p class="text-gray-300 leading-relaxed">Enfoque en vínculos emocionales, romance, crecimiento personal y relaciones humanas.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Seinen (Maduro / Psicológico)</span>
+                        <p class="text-gray-300 leading-relaxed">Tramas con mayor peso dramático, violencia, dilemas éticos o profundidad psicológica.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Kodomo (Infantil)</span>
+                        <p class="text-gray-300 leading-relaxed">Aventuras y relatos accesibles pensados para los más pequeños.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Isekai (Otro mundo / Reencarnación)</span>
+                        <p class="text-gray-300 leading-relaxed">El protagonista viaja, es invocado o reencarna en otro mundo, muchas veces con fantasía o reglas tipo RPG.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Mecha (Robots tripulados / Armaduras gigantes)</span>
+                        <p class="text-gray-300 leading-relaxed">Historias protagonizadas por robots tripulados o armaduras gigantes, ya sea en batallas o conflictos políticos.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Spokon / Shonen deportivo (Anime de deportes)</span>
+                        <p class="text-gray-300 leading-relaxed">Enfoque en deportes, entrenamientos, trabajo en equipo, rivalidades y torneos.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Psicológico</span>
+                        <p class="text-gray-300 leading-relaxed">Obras centradas en la mente de los personajes, paranoia, manipulaciones, traumas o dilemas internos.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-purple-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-purple-300 block">Harem / Harem inverso</span>
+                        <p class="text-gray-300 leading-relaxed">Un protagonista rodeado de varios pretendientes o personajes con interés romántico hacia él o ella.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3: Formatos (Esmeralda / Verde) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/40 px-3.5 py-2 rounded-xl">
+                    <span class="bg-emerald-500 text-gray-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg">03</span>
+                    <h4 class="font-extrabold text-emerald-300 text-sm">Formatos</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">TV / Serie de temporada (Televisión)</span>
+                        <p class="text-gray-300 leading-relaxed">Episodios emitidos semana a semana en televisión y plataformas.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">Película</span>
+                        <p class="text-gray-300 leading-relaxed">Largometraje estrenado en cines; puede ser original, continuación o resumen/adaptación.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">OVA — Original Video Animation (Animación original en video)</span>
+                        <p class="text-gray-300 leading-relaxed">Episodios especiales lanzados directamente para formato doméstico o eventos.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">ONA — Original Net Animation (Animación original en red / streaming)</span>
+                        <p class="text-gray-300 leading-relaxed">Producciones estrenadas primero en internet o plataformas digitales.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">Especial</span>
+                        <p class="text-gray-300 leading-relaxed">Capítulo extra, bonus o episodio distinto al formato regular de la serie.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">Temporada / Season (Temporada de emisión)</span>
+                        <p class="text-gray-300 leading-relaxed">Etapa de emisión de una serie, a veces dividida en partes o lanzada años después.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-emerald-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-emerald-300 block">Simulcast (Estreno simultáneo)</span>
+                        <p class="text-gray-300 leading-relaxed">Estreno de un episodio en plataformas de streaming poco después de emitirse en Japón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4: Origen y narrativa (Ámbar / Naranja) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 bg-amber-950/40 border border-amber-500/40 px-3.5 py-2 rounded-xl">
+                    <span class="bg-amber-500 text-gray-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg">04</span>
+                    <h4 class="font-extrabold text-amber-300 text-sm">Origen y narrativa</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="bg-gray-800/50 border border-amber-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-amber-300 block">Plot twist (Giro argumental)</span>
+                        <p class="text-gray-300 leading-relaxed">Giro argumental inesperado que cambia la forma de entender la trama o a un personaje.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-amber-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-amber-300 block">Cliffhanger (Final en suspenso)</span>
+                        <p class="text-gray-300 leading-relaxed">Final de episodio o temporada en un momento de máxima tensión para dejar con la intriga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 5: Producción y comunidad (Rosa / Fucsia) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 bg-pink-950/40 border border-pink-500/40 px-3.5 py-2 rounded-xl">
+                    <span class="bg-pink-500 text-white font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg">05</span>
+                    <h4 class="font-extrabold text-pink-300 text-sm">Producción y comunidad</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Seiyuu (Actor o actriz de voz japonés)</span>
+                        <p class="text-gray-300 leading-relaxed">Actor o actriz de voz japonés que da vida a los personajes.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Opening / OP (Tema de apertura)</span>
+                        <p class="text-gray-300 leading-relaxed">Tema musical y secuencia de inicio de un episodio.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Ending / ED (Tema de cierre)</span>
+                        <p class="text-gray-300 leading-relaxed">Tema musical y secuencia de cierre de un episodio.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">OST — Original Soundtrack (Banda sonora original)</span>
+                        <p class="text-gray-300 leading-relaxed">Banda sonora original de la obra.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Spoiler (Adelanto de trama)</span>
+                        <p class="text-gray-300 leading-relaxed">Adelanto de una trama o giro importante que arruina la sorpresa a quien no lo ha visto.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Rewatch (Volver a ver)</span>
+                        <p class="text-gray-300 leading-relaxed">Volver a ver un anime que ya habías terminado.</p>
+                    </div>
+                    <div class="bg-gray-800/50 border border-pink-500/25 rounded-2xl p-4 space-y-1">
+                        <span class="font-extrabold text-pink-300 block">Droppear (Abandonar una serie)</span>
+                        <p class="text-gray-300 leading-relaxed">Abandonar un anime sin terminarlo porque dejó de gustar o interesar.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-gray-800 text-center">
+            <button type="button" onclick="closeEncyclopediaModal()" class="bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold px-6 py-2 rounded-xl transition cursor-pointer">
+                Entendido
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+
     <!-- Modal de Autenticación -->
     <div id="authModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
         <div class="bg-cardbg border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
@@ -1209,31 +1493,35 @@
             return null;
         }
 
-        window.onload = async function() {
-            currentUser = localStorage.getItem('anibase_user') || null;
-            populateYearSelectors();
-            populateGenreSelectors();
-            checkAuthUI();
-            checkUserSession();
-            initLevelSystem();
+window.onload = async function() {
+    currentUser = localStorage.getItem('anibase_user') || null;
+    populateYearSelectors();
+    populateGenreSelectors();
+    checkAuthUI();
+    checkUserSession();
+    initLevelSystem();
 
-            cargarMiListaPersonal();
-            await fetchAnimes();
-            populateTagSelector();
+    cargarMiListaPersonal();
+    await fetchHomeAnimesPool();
+    await fetchAnimes();
+    populateTagSelector();
 
-            await fetchForumPosts();
-            setInterval(fetchForumPosts, 30000);
+    await fetchForumPosts();
+    setInterval(fetchForumPosts, 30000);
 
-            initPrivacySettings();
-            const savedTab = localStorage.getItem('anibase_current_tab');
-            if (savedTab) {
-                switchTab(savedTab);
-            } else {
-                switchTab('inicio');
-            }
+    initPrivacySettings();
+    const savedTab = localStorage.getItem('anibase_current_tab') || 'inicio';
+    await switchTab(savedTab);
 
-            await openAnimeFromUrlIfPresent();
-        };
+setInterval(async () => {
+    await fetchHomeAnimesPool();
+    if (!document.getElementById('section-inicio')?.classList.contains('hidden')) {
+        renderHomeSections();
+    }
+}, 180000);
+
+    await openAnimeFromUrlIfPresent();
+};
 
         function initPrivacySettings() {
             const savedPrivacy = localStorage.getItem('nekoaoi_public_profile');
@@ -1469,7 +1757,7 @@
             }
         }
 
-        function switchTab(tabId) {
+async function switchTab(tabId) {
             localStorage.setItem('anibase_current_tab', tabId);
 
             document.querySelectorAll('.tab-section').forEach(section => {
@@ -1498,7 +1786,13 @@
                 activeBtnMob.classList.add('bg-accent', 'text-white', 'shadow-md');
             }
 
-            if (tabId === 'inicio') renderHomeSections();
+if (tabId === 'inicio') {
+    if (homeAnimesPool.length === 0) {
+        await fetchHomeAnimesPool();
+    }
+    renderHomeSections();
+}
+
             if (tabId === 'directorio') applyDirectoryFilters();
             if (tabId === 'temporadas') renderTemporadas();
             if (tabId === 'milista') cargarMiListaPersonal();
@@ -1507,8 +1801,14 @@
         }
 
         let currentPage = 1;
-        let totalPages = 1;
+let totalPages = 1;
 
+let listCurrentPage = 1;
+let listTotalPages = 1;
+const LIST_PER_PAGE = 24; // 6 horizontal x 4 filas
+
+
+let backupDirectoryAnimes = [];
         async function fetchAnimes(page = 1) {
             try {
                 const query = document.getElementById('dirSearchInput') ? document.getElementById('dirSearchInput').value : '';
@@ -1519,8 +1819,9 @@
                 const anio = document.getElementById('dirAnioFilter') ? document.getElementById('dirAnioFilter').value : '';
                 const ordenar = document.getElementById('dirSortOrder') ? document.getElementById('dirSortOrder').value : 'popular_desc';
 
-                const params = new URLSearchParams({
+const params = new URLSearchParams({
                     page: page,
+                    limit: 24,
                     titulo: query,
                     genero: genero,
                     tag: tag,
@@ -1532,10 +1833,27 @@
 
                 const response = await fetch(`${API_URL}?${params.toString()}`);
 
+                if (!response.ok) {
+    const fallbackList = backupDirectoryAnimes.length > 0
+        ? backupDirectoryAnimes
+        : (homeAnimesPool.length > 0 ? homeAnimesPool : JSON.parse(localStorage.getItem('nekoaoi_home_pool_cache') || '[]'));
+
+    if (fallbackList.length > 0) {
+        allAnimes = fallbackList.slice(0, 24);
+        renderAnimes(allAnimes, 'directoryGrid');
+        showToast("Mostrando lista guardada por límite de peticiones", "error");
+    }
+    return;
+}
+
                 const data = await response.json();
-                allAnimes = data.animes || [];
+                allAnimes = (data.animes || []).slice(0, 24);
+
+                if (allAnimes.length > 0) {
+    backupDirectoryAnimes = [...allAnimes];
+}
                 currentPage = data.currentPage || 1;
-                totalPages = data.totalPages || 1;
+                totalPages = data.totalPages || Math.max(1, Math.ceil((data.totalAnimes || allAnimes.length) / 24));
 
                 document.getElementById('animeCount').textContent = `${data.totalAnimes || allAnimes.length} animes registrados (Página ${currentPage} de ${totalPages})`;
 
@@ -1576,25 +1894,476 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function applyDirectoryFilters() {
-            fetchAnimes(1);
+let filterDebounceTimer = null;
+
+function applyDirectoryFilters() {
+    clearTimeout(filterDebounceTimer);
+    filterDebounceTimer = setTimeout(() => {
+        fetchAnimes(1);
+    }, 300);
+}
+
+        function scrollCarousel(containerId, direction) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const step = Math.max(240, Math.round(el.clientWidth * 0.75));
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+}
+
+const DAILY_GENRE_SECTIONS = [
+    { genre: 'Acción', containerId: 'genreAccionGrid' },
+    { genre: 'Aventura', containerId: 'genreAventuraGrid' },
+    { genre: 'Comedia', containerId: 'genreComediaGrid' },
+    { genre: 'Drama', containerId: 'genreDramaGrid' },
+    { genre: 'Fantasía', containerId: 'genreFantasiaGrid' }
+];
+
+let homeAnimesPool = [];
+
+
+async function fetchHomeAnimesPool() {
+    const cacheKey = 'nekoaoi_home_pool_cache';
+
+    if (homeAnimesPool.length > 0) {
+    return;
+}
+
+    try {
+        const res = await fetch(`${API_URL}?page=1&limit=50&ordenar=popular_desc`);
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.animes) && data.animes.length > 0) {
+                homeAnimesPool = getUniqueAnimes(data.animes, 100);
+                localStorage.setItem(cacheKey, JSON.stringify(homeAnimesPool));
+                return;
+            }
         }
+    } catch (e) {
+        console.error("Error cargando pool de inicio:", e);
+    }
 
-        function renderHomeSections() {
-            const populares = [...allAnimes].sort((a, b) => (b.puntuacion || 8) - (a.puntuacion || 8)).slice(0, 4);
-            renderAnimes(populares, 'popularesGrid');
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+        try {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                homeAnimesPool = parsed;
+            }
+        } catch (_) {}
+    }
+}
 
-            const emision = allAnimes.filter(a => a.estado === 'En emisión');
-            renderAnimes(emision.length > 0 ? emision : allAnimes.slice(0, 4), 'emisionGrid');
+function getUniqueAnimes(list, limit = 10) {
+    const seen = new Set();
+    const result = [];
 
-            renderRandomSection();
+    for (const item of list) {
+        if (!item || typeof item !== 'object') continue;
+        const key = String(item._id || item.titulo || '').trim().toLowerCase();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        result.push(item);
+        if (result.length >= limit) break;
+    }
+
+    return result;
+}
+
+function isCurrentlyAiring(anime) {
+    if (!anime) return false;
+    const estado = String(anime.estado || '').trim().toLowerCase();
+    if (estado !== 'en emisión' && estado !== 'en emision') return false;
+
+    const endRaw = anime.fechaFin || anime.endDate || anime.airedTo;
+    if (endRaw) {
+        const endDate = new Date(endRaw);
+        if (!isNaN(endDate.getTime()) && endDate < new Date()) {
+            return false;
         }
+    }
 
-        function renderRandomSection() {
-            if (allAnimes.length === 0) return;
-            const shuffled = [...allAnimes].sort(() => 0.5 - Math.random()).slice(0, 4);
-            renderAnimes(shuffled, 'aleatorioGrid');
+    return true;
+}
+
+
+
+function renderHomeSections() {
+    const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+    if (!Array.isArray(sourceList) || sourceList.length === 0) return;
+
+    const popularesRaw = [...sourceList].sort((a, b) => (Number(b.puntuacion) || 0) - (Number(a.puntuacion) || 0));
+    renderAnimes(getUniqueAnimes(popularesRaw, 25), 'popularesGrid');
+
+
+refreshAiringBanner(false);
+
+    const shuffled = [...sourceList].sort(() => 0.5 - Math.random());
+    renderAnimes(getUniqueAnimes(shuffled, 25), 'aleatorioGrid');
+
+    renderDailyGenreSections();
+}
+
+
+
+
+
+const BANNER_CACHE_KEY = 'nekoaoi_horizontal_banners_v1';
+const BANNER_BATCH_KEY = 'nekoaoi_banner_3h_batch_v1';
+const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+
+let horizontalBannerCache = {};
+try {
+    horizontalBannerCache = JSON.parse(localStorage.getItem(BANNER_CACHE_KEY) || '{}') || {};
+} catch (_) {
+    horizontalBannerCache = {};
+}
+
+function saveHorizontalBannerCache() {
+    try {
+        localStorage.setItem(BANNER_CACHE_KEY, JSON.stringify(horizontalBannerCache));
+    } catch (_) {}
+}
+
+function isSeriesOrMovie(anime) {
+    if (!anime || typeof anime !== 'object') return false;
+    const tipo = String(anime.tipo || '').trim().toLowerCase();
+    return ['serie', 'película', 'pelicula', 'tv', 'movie'].includes(tipo);
+}
+
+function getKnownHorizontalBanner(anime) {
+    if (!anime || typeof anime !== 'object') return '';
+    if (anime.imagenBanner && String(anime.imagenBanner).startsWith('http')) {
+        return anime.imagenBanner;
+    }
+    const keys = [
+        anime._id ? `id:${String(anime._id).toLowerCase()}` : '',
+        anime.titulo ? `title:${String(anime.titulo).trim().toLowerCase()}` : '',
+        anime.titulosAlternativos?.romaji ? `romaji:${String(anime.titulosAlternativos.romaji).trim().toLowerCase()}` : '',
+        anime.titulosAlternativos?.ingles ? `en:${String(anime.titulosAlternativos.ingles).trim().toLowerCase()}` : ''
+    ].filter(Boolean);
+
+    for (const k of keys) {
+        if (horizontalBannerCache[k]) return horizontalBannerCache[k];
+    }
+    return '';
+}
+
+function storeHorizontalBanner(anime, url) {
+    if (!anime || !url || !String(url).startsWith('http')) return;
+    anime.imagenBanner = url;
+    const keys = [
+        anime._id ? `id:${String(anime._id).toLowerCase()}` : '',
+        anime.titulo ? `title:${String(anime.titulo).trim().toLowerCase()}` : '',
+        anime.titulosAlternativos?.romaji ? `romaji:${String(anime.titulosAlternativos.romaji).trim().toLowerCase()}` : '',
+        anime.titulosAlternativos?.ingles ? `en:${String(anime.titulosAlternativos.ingles).trim().toLowerCase()}` : ''
+    ].filter(Boolean);
+
+    keys.forEach(k => {
+        horizontalBannerCache[k] = url;
+    });
+    saveHorizontalBannerCache();
+}
+
+async function fetchAniListHorizontalBanner(anime) {
+    const existing = getKnownHorizontalBanner(anime);
+    if (existing) return existing;
+
+    const candidates = [
+        anime.titulo,
+        anime.titulosAlternativos?.romaji,
+        anime.titulosAlternativos?.ingles
+    ].filter(Boolean);
+
+    for (const searchTerm of candidates) {
+        try {
+            const query = `
+                query ($search: String) {
+                    Media(search: $search, type: ANIME) {
+                        bannerImage
+                    }
+                }
+            `;
+            const res = await fetch('https://graphql.anilist.co', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query, variables: { search: searchTerm } })
+            });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const bannerUrl = json?.data?.Media?.bannerImage || '';
+            if (bannerUrl && bannerUrl.startsWith('http')) {
+                storeHorizontalBanner(anime, bannerUrl);
+                return bannerUrl;
+            }
+        } catch (_) {}
+    }
+    return '';
+}
+
+async function buildHorizontalBannerList(sourceList, targetCount = 12) {
+    if (!Array.isArray(sourceList)) return [];
+    const pool = getUniqueAnimes(
+        sourceList.filter(a => isSeriesOrMovie(a)),
+        999
+    ).sort(() => 0.5 - Math.random());
+
+    const withHorizontal = [];
+    for (const anime of pool) {
+        const cached = getKnownHorizontalBanner(anime);
+        if (cached) {
+            withHorizontal.push(anime);
+            if (withHorizontal.length >= targetCount) break;
+            continue;
         }
+        const fetched = await fetchAniListHorizontalBanner(anime);
+        if (fetched) {
+            withHorizontal.push(anime);
+            if (withHorizontal.length >= targetCount) break;
+        }
+    }
+    return withHorizontal;
+}
+
+function readSaved3hBannerBatch(sourceList) {
+    try {
+        const raw = localStorage.getItem(BANNER_BATCH_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.updatedAt !== 'number') return null;
+        if ((Date.now() - parsed.updatedAt) >= THREE_HOURS_MS) return null;
+        if (!Array.isArray(parsed.ids) || !parsed.ids.length) return null;
+
+        const mapById = new Map();
+        (sourceList || []).forEach(a => {
+            if (a && a._id) mapById.set(String(a._id), a);
+        });
+
+        const resolved = parsed.ids
+            .map(id => mapById.get(String(id)))
+            .filter(a => a && isSeriesOrMovie(a) && getKnownHorizontalBanner(a));
+
+        return resolved.length ? resolved : null;
+    } catch (_) {
+        return null;
+    }
+}
+
+function save3hBannerBatch(list) {
+    try {
+        const ids = (list || []).map(a => a && a._id).filter(Boolean);
+        localStorage.setItem(BANNER_BATCH_KEY, JSON.stringify({
+            updatedAt: Date.now(),
+            ids
+        }));
+    } catch (_) {}
+}
+
+let bannerBuildToken = 0;
+
+let currentAiringBannerList = [];
+let currentAiringBannerIndex = 0;
+let airingAutoplayTimer = null;
+
+async function refreshAiringBanner(forceNewBatch = false) {
+    const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+    const token = ++bannerBuildToken;
+
+    if (!forceNewBatch) {
+        const saved = readSaved3hBannerBatch(sourceList);
+        if (saved && saved.length) {
+            currentAiringBannerList = saved;
+            currentAiringBannerIndex = Math.min(currentAiringBannerIndex, currentAiringBannerList.length - 1);
+            drawActiveAiringBanner();
+            return;
+        }
+    }
+
+    if (forceNewBatch || !currentAiringBannerList.length) {
+        const list = await buildHorizontalBannerList(sourceList, 12);
+        if (token !== bannerBuildToken) return;
+        currentAiringBannerList = list;
+        currentAiringBannerIndex = 0;
+        if (list.length) {
+            save3hBannerBatch(list);
+        }
+    }
+
+    drawActiveAiringBanner();
+}
+
+function startAiringBannerAutoplay() {
+    stopAiringBannerAutoplay();
+    airingAutoplayTimer = setInterval(() => {
+        if (!currentAiringBannerList.length) return;
+        const isLast = currentAiringBannerIndex >= currentAiringBannerList.length - 1;
+        if (isLast) {
+            currentAiringBannerIndex = 0;
+            drawActiveAiringBanner();
+        } else {
+            cycleAiringBanner(1, false);
+        }
+    }, 7000);
+}
+
+function stopAiringBannerAutoplay() {
+    if (airingAutoplayTimer) {
+        clearInterval(airingAutoplayTimer);
+        airingAutoplayTimer = null;
+    }
+}
+
+function cycleAiringBanner(step = 1, resetTimer = true) {
+    if (!currentAiringBannerList.length) return;
+    currentAiringBannerIndex = (currentAiringBannerIndex + step + currentAiringBannerList.length) % currentAiringBannerList.length;
+    drawActiveAiringBanner();
+    if (resetTimer) startAiringBannerAutoplay();
+}
+
+function drawActiveAiringBanner() {
+    const heroEl = document.getElementById('heroAiringBanner');
+    if (!heroEl) return;
+
+    if (!currentAiringBannerList.length) {
+        heroEl.innerHTML = '';
+        return;
+    }
+
+    const picked = currentAiringBannerList[currentAiringBannerIndex] || currentAiringBannerList[0];
+    const bannerImg = getKnownHorizontalBanner(picked);
+    if (!bannerImg) {
+        heroEl.innerHTML = '';
+        return;
+    }
+
+    if (picked && picked._id) animeLookup[picked._id] = picked;
+    const scoreVal = picked.puntuacion !== undefined && picked.puntuacion !== null ? Number(picked.puntuacion).toFixed(1) : '8.5';
+    const safeId = escapeHtml(String(picked._id || ''));
+
+    const genresHtml = Array.isArray(picked.generos) && picked.generos.length > 0
+        ? picked.generos.slice(0, 3).map(g => `<span class="bg-black/55 backdrop-blur-sm border border-white/15 text-gray-100 text-[11px] font-bold px-3 py-1 rounded-full">${escapeHtml(g)}</span>`).join('')
+        : '';
+
+    const dotsHtml = currentAiringBannerList.map((item, idx) => `
+        <button type="button" onclick="currentAiringBannerIndex = ${idx}; drawActiveAiringBanner(); startAiringBannerAutoplay();"
+            class="h-2.5 rounded-full transition-all cursor-pointer ${idx === currentAiringBannerIndex ? 'w-7 bg-accent' : 'w-2.5 bg-white/40 hover:bg-white/75'}"
+            title="${escapeHtml(item.titulo || `Destacado ${idx + 1}`)}"></button>
+    `).join('');
+
+    heroEl.innerHTML = `
+        <div onmouseenter="stopAiringBannerAutoplay()" onmouseleave="startAiringBannerAutoplay()"
+             class="relative rounded-3xl overflow-hidden bg-cardbg border border-gray-800/90 shadow-2xl min-h-[300px] sm:min-h-[440px] lg:min-h-[500px] w-full flex items-end">
+            <img src="${escapeHtml(bannerImg)}" alt="${escapeHtml(picked.titulo || 'Anime')}"
+                 onerror="if (currentAiringBannerList.length > 1) { cycleAiringBanner(1, false); } else { this.closest('#heroAiringBanner').innerHTML = ''; }"
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-95 transition-all duration-500">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+
+            <button type="button" onclick="cycleAiringBanner(-1)"
+                    class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white border border-white/15 items-center justify-center transition cursor-pointer"
+                    title="Anterior">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+
+            <button type="button" onclick="cycleAiringBanner(1)"
+                    class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white border border-white/15 items-center justify-center transition cursor-pointer"
+                    title="Siguiente">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+            </button>
+
+            <div class="relative z-10 p-5 sm:p-10 lg:p-12 sm:px-14 max-w-2xl space-y-3 sm:space-y-4 w-full">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+                    <span class="bg-accent/20 text-accent border border-accent/40 px-2.5 py-1 rounded-lg backdrop-blur-sm">${escapeHtml(picked.tipo || 'Serie')}</span>
+                    ${picked.anio ? `<span class="bg-black/55 text-gray-100 border border-white/15 px-2.5 py-1 rounded-lg backdrop-blur-sm">${escapeHtml(String(picked.anio))}</span>` : ''}
+                    <span class="bg-black/60 text-amber-300 border border-amber-400/35 px-2.5 py-1 rounded-lg backdrop-blur-sm">★ ${scoreVal}</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-5xl font-black tracking-tight text-white leading-[1.08] drop-shadow-md">
+                    ${escapeHtml(picked.titulo || 'Anime')}
+                </h2>
+
+                ${genresHtml ? `<div class="flex flex-wrap items-center gap-2">${genresHtml}</div>` : ''}
+
+                <p class="text-gray-100 text-xs sm:text-sm max-w-xl line-clamp-3 leading-relaxed drop-shadow">
+                    ${escapeHtml(picked.sinopsis || 'Serie o película en NEKOAOI.')}
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button type="button" onclick="openAnimeDetail('${safeId}')"
+                            class="bg-accent hover:bg-accenthover text-gray-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-accent/25 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-play"></i> Ver ficha
+                    </button>
+
+                    <div class="flex items-center gap-1.5">
+                        ${dotsHtml}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    if (!airingAutoplayTimer) {
+        startAiringBannerAutoplay();
+    }
+}
+
+function getTodayDateKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function hashStringSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+}
+
+function seededShuffleArray(list, seedStr) {
+    const arr = [...list];
+    let seed = hashStringSeed(seedStr) || 1;
+    for (let i = arr.length - 1; i > 0; i--) {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function renderDailyGenreSections() {
+    const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+    if (!Array.isArray(sourceList) || sourceList.length === 0) return;
+
+    const dateKey = getTodayDateKey();
+
+    DAILY_GENRE_SECTIONS.forEach(({ genre, containerId }) => {
+        const grid = document.getElementById(containerId);
+        if (!grid) return;
+
+        const targetLower = genre.toLowerCase();
+        const matching = sourceList.filter(anime => {
+            if (!anime || !Array.isArray(anime.generos)) return false;
+            return anime.generos.some(g => String(g).trim().toLowerCase() === targetLower);
+        });
+
+        const uniqueMatches = getUniqueAnimes(matching, 999);
+        const dailyShuffled = seededShuffleArray(uniqueMatches, `${dateKey}:${genre}`);
+        renderAnimes(dailyShuffled.slice(0, 25), containerId);
+    });
+}
+
+function renderRandomSection() {
+    const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+    if (!Array.isArray(sourceList) || sourceList.length === 0) return;
+    const shuffled = [...sourceList].sort(() => 0.5 - Math.random());
+    renderAnimes(getUniqueAnimes(shuffled, 25), 'aleatorioGrid');
+}
+
 
         function resetDirectoryFilters() {
             document.getElementById('dirSearchInput').value = '';
@@ -1697,18 +2466,19 @@ async function renderTemporadas() {
         }
 
         function switchListCategory(cat) {
-            document.querySelectorAll('.list-subtab').forEach(btn => {
-                btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
-                btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-            });
-            const btnActivo = document.getElementById(`subtab-${cat}`);
-            if (btnActivo) {
-                btnActivo.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
-                btnActivo.classList.add('bg-accent', 'text-white', 'shadow-md');
-            }
-            activeListCat = cat;
-            renderMiListaUI();
-        }
+    document.querySelectorAll('.list-subtab').forEach(btn => {
+        btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
+        btn.classList.add('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+    });
+    const btnActivo = document.getElementById(`subtab-${cat}`);
+    if (btnActivo) {
+        btnActivo.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
+        btnActivo.classList.add('bg-accent', 'text-white', 'shadow-md');
+    }
+    activeListCat = cat;
+    listCurrentPage = 1;
+    renderMiListaUI();
+}
 
         function actualizarContadoresYVista() {
             if (!Array.isArray(miListaUsuario)) return;
@@ -1749,6 +2519,10 @@ async function renderTemporadas() {
             renderMiListaUI();
             updateUserLevelUI();
         }
+function onListFilterChange() {
+    listCurrentPage = 1;
+    renderMiListaUI();
+}
 
         function renderMiListaUI() {
             const container = document.getElementById('miListaGrid');
@@ -1816,8 +2590,47 @@ async function renderTemporadas() {
                 return allAnimes.find(a => a._id === idRef) || animeLookup[idRef];
             }).filter(a => a && typeof a === 'object');
 
-            renderAnimes(animesAmostrar, 'miListaGrid', true);
+
+            listTotalPages = Math.max(1, Math.ceil(animesAmostrar.length / LIST_PER_PAGE));
+
+if (listCurrentPage > listTotalPages) listCurrentPage = listTotalPages;
+
+const startIndex = (listCurrentPage - 1) * LIST_PER_PAGE;
+const paginatedAnimes = animesAmostrar.slice(startIndex, startIndex + LIST_PER_PAGE);
+
+renderAnimes(paginatedAnimes, 'miListaGrid', true);
+renderMiListaPagination();
         }
+
+        function renderMiListaPagination() {
+    let pagContainer = document.getElementById('miListaPaginationContainer');
+    if (!pagContainer) {
+        pagContainer = document.createElement('div');
+        pagContainer.id = 'miListaPaginationContainer';
+        pagContainer.className = "flex items-center justify-center gap-3 py-6 col-span-full";
+        const grid = document.getElementById('miListaGrid');
+        if (grid && grid.parentNode) {
+            grid.parentNode.insertBefore(pagContainer, grid.nextSibling);
+        }
+    }
+
+    pagContainer.innerHTML = `
+        <button onclick="cambiarPaginaMiLista(${listCurrentPage - 1})" ${listCurrentPage <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-darkbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
+            <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
+        </button>
+        <span class="text-xs text-gray-300 font-semibold">Página ${listCurrentPage} de ${listTotalPages || 1}</span>
+        <button onclick="cambiarPaginaMiLista(${listCurrentPage + 1})" ${listCurrentPage >= listTotalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-darkbg border border-gray-800 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-800 transition cursor-pointer">
+            Siguiente <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+    `;
+}
+
+function cambiarPaginaMiLista(nuevaPagina) {
+    if (nuevaPagina < 1 || nuevaPagina > listTotalPages) return;
+    listCurrentPage = nuevaPagina;
+    renderMiListaUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
         async function toggleListStatus(id, category) {
             try {
@@ -1883,7 +2696,8 @@ async function renderTemporadas() {
             }
         }
 
-        function renderAnimes(animes, containerId, isListTab = false) {
+
+function renderAnimes(animes, containerId, isListTab = false) {
             const container = document.getElementById(containerId);
             if (!container) return;
             container.innerHTML = '';
@@ -1903,58 +2717,101 @@ async function renderTemporadas() {
                 if (anime && anime._id) {
                     animeLookup[anime._id] = anime;
                 }
+
+                // AQUÍ VA: dentro de renderAnimes, antes de crear `card`
+                const isCarousel = [
+                    'popularesGrid',
+                    'emisionGrid',
+                    'aleatorioGrid',
+                    'genreAccionGrid',
+                    'genreAventuraGrid',
+                    'genreComediaGrid',
+                    'genreDramaGrid',
+                    'genreFantasiaGrid'
+                ].includes(containerId);
+
                 const card = document.createElement('div');
-                card.className = "bg-cardbg border border-gray-800/80 rounded-2xl overflow-hidden shadow-lg hover:border-accent/50 transition-all duration-300 flex flex-col group cursor-pointer";
+                card.className = isCarousel
+                    ? "group flex flex-col cursor-pointer select-none w-36 sm:w-44 md:w-48 flex-shrink-0 snap-start"
+                    : "group flex flex-col cursor-pointer select-none";
                 card.onclick = () => openAnimeDetail(anime._id);
 
-                let imageUrl = anime.imagenUrl || anime.imagenPortada;
-                if (!imageUrl || imageUrl.startsWith('http') === false || imageUrl.length < 10) {
-                    imageUrl = `https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=60`;
-                }
+let imageUrl = anime.imagenUrl || anime.imagenPortada;
+if (!imageUrl || !imageUrl.startsWith('http') || imageUrl.length < 10) {
+    imageUrl = `https://placehold.co/320x460/13151c/13C8D6?text=${encodeURIComponent(anime.titulo || 'Anime')}`;
+}
 
-                let generosHtml = '';
-                if (anime.generos && Array.isArray(anime.generos)) {
-                    generosHtml = anime.generos.slice(0, 2).map(g => `<span class="bg-darkbg text-gray-400 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-md border border-gray-800">${g}</span>`).join('');
-                }
+const itemGuardado = miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id));
+const estadoActual = itemGuardado ? itemGuardado.estadoLista : null;
 
-                const itemGuardado = miListaUsuario.find(m => m.anime && (m.anime._id === anime._id || m.anime === anime._id));
-                const estadoActual = itemGuardado ? itemGuardado.estadoLista : null;
+const inPlaneo = estadoActual === 'planeo_ver';
+const inSigo = estadoActual === 'sigo_viendo';
+const inVi = estadoActual === 'ya_vi';
 
-                const inPlaneo = estadoActual === 'planeo_ver';
-                const inSigo = estadoActual === 'sigo_viendo';
-                const inVi = estadoActual === 'ya_vi';
+const scoreVal = anime.puntuacion !== undefined && anime.puntuacion !== null ? Number(anime.puntuacion).toFixed(1) : '0.0';
+const statusDot = anime.estado === 'En emisión'
+    ? 'bg-emerald-400'
+    : anime.estado === 'Próximamente'
+        ? 'bg-amber-400'
+        : 'bg-gray-500';
 
-                card.innerHTML = `
-                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-900 flex items-center justify-center">
-                        <img src="${imageUrl}" alt="${anime.titulo}" onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=60'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-cardbg via-transparent to-transparent opacity-80 pointer-events-none"></div>
-                        <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-lg border border-white/10">
-                            ${anime.tipo || 'Serie'}
-                        </span>
-                    </div>
-                    <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-2.5">
-                        <div>
-                            <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-1 group-hover:text-accent transition mb-0.5">${anime.titulo}</h3>
-                            <div class="flex flex-wrap gap-1 mb-1">
-                                ${generosHtml}
-                            </div>
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-gray-800/80">
-                            <div class="flex items-center justify-between text-[11px] text-gray-400">
-                                <span class="text-amber-400 font-bold"><i class="fa-solid fa-star mr-1"></i> ${anime.puntuacion !== undefined && anime.puntuacion !== null ? anime.puntuacion : '0.0'}</span>
-                                <div class="flex items-center gap-2">
-                                    <button onclick="event.stopPropagation(); shareAnime('${anime._id}')" class="text-gray-400 hover:text-emerald-400 transition cursor-pointer" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
-                                    ${canDelete ? `<button onclick="event.stopPropagation(); deleteAnime('${anime._id}')" class="text-gray-500 hover:text-danger transition cursor-pointer" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-1 pt-0.5">
-                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'planeo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inPlaneo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Planeo</button>
-                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'sigo')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inSigo ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Sigo</button>
-                                <button onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'vi')" class="text-[9px] sm:text-[10px] py-1 px-0.5 rounded border ${inVi ? 'bg-accent border-accent text-white font-bold' : 'bg-darkbg border-gray-800 text-gray-400 hover:text-white'} transition cursor-pointer">Ya vi</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
+card.innerHTML = `
+    <!-- Póster Vertical Compacto Estilo AniList -->
+    <div class="relative aspect-[2/3] w-full rounded-lg overflow-hidden bg-cardbg border border-white/[0.06] group-hover:border-accent/50 transition-all duration-300">
+        <img src="${imageUrl}" alt="${escapeHtml(anime.titulo)}"
+             onerror="this.src='https://placehold.co/320x460/13151c/13C8D6?text=Anime'"
+             class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+
+        <!-- Sombra inferior muy sutil para controles rápidos -->
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"></div>
+
+        <!-- Etiqueta superior discreta -->
+        <div class="absolute top-1.5 left-1.5 flex items-center gap-1 bg-black/70 backdrop-blur-sm text-gray-200 text-[9px] font-bold px-1.5 py-0.5 rounded">
+            <span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span>
+            <span>${escapeHtml(anime.tipo || 'Serie')}</span>
+        </div>
+
+        <!-- Puntuación discreta arriba a la derecha -->
+        <div class="absolute top-1.5 right-1.5 bg-black/70 backdrop-blur-sm text-amber-400 text-[9px] font-extrabold px-1.5 py-0.5 rounded">
+            ★ ${scoreVal}
+        </div>
+
+        <!-- Botones rápidos de lista al pasar el cursor (sin ensuciar la portada) -->
+        <div class="absolute inset-x-1.5 bottom-1.5 grid grid-cols-3 gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
+            <button type="button" onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'planeo')"
+                    class="text-[9px] py-1 rounded font-bold backdrop-blur-md transition cursor-pointer ${inPlaneo ? 'bg-accent text-gray-950' : 'bg-black/75 text-gray-200 hover:bg-black'}">
+                Planeo
+            </button>
+            <button type="button" onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'sigo')"
+                    class="text-[9px] py-1 rounded font-bold backdrop-blur-md transition cursor-pointer ${inSigo ? 'bg-accent text-gray-950' : 'bg-black/75 text-gray-200 hover:bg-black'}">
+                Sigo
+            </button>
+            <button type="button" onclick="event.stopPropagation(); toggleListStatus('${anime._id}', 'vi')"
+                    class="text-[9px] py-1 rounded font-bold backdrop-blur-md transition cursor-pointer ${inVi ? 'bg-accent text-gray-950' : 'bg-black/75 text-gray-200 hover:bg-black'}">
+                Ya vi
+            </button>
+        </div>
+    </div>
+
+    <!-- Título limpio debajo del póster (AniList style) -->
+    <div class="pt-2 flex items-start justify-between gap-1.5">
+        <div class="min-w-0 flex-1">
+            <h3 class="text-xs font-semibold text-gray-200 group-hover:text-accent transition line-clamp-2 leading-snug" title="${escapeHtml(anime.titulo)}">
+                ${escapeHtml(anime.titulo)}
+            </h3>
+            <p class="text-[10px] text-gray-500 mt-0.5 truncate">
+                ${anime.anio || ''}${anime.generos && anime.generos[0] ? ' • ' + escapeHtml(anime.generos[0]) : ''}
+            </p>
+        </div>
+        <div class="flex items-center gap-1.5 pt-0.5 flex-shrink-0 opacity-60 group-hover:opacity-100 transition">
+            <button type="button" onclick="event.stopPropagation(); shareAnime('${anime._id}')" class="text-gray-400 hover:text-accent text-[11px] cursor-pointer" title="Compartir">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+            ${canDelete ? `<button type="button" onclick="event.stopPropagation(); deleteAnime('${anime._id}')" class="text-gray-400 hover:text-danger text-[11px] cursor-pointer" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+        </div>
+    </div>
+`;
+
                 container.appendChild(card);
             });
         }
@@ -1963,10 +2820,13 @@ async function renderTemporadas() {
             const anime = allAnimes.find(a => a._id === id) || animeLookup[id];
             if (!anime) return;
 
-            const cleanUrl = `${BASE_URL}${buildAnimePath(anime)}`;
-            const text = `🍿 Te recomiendo ver este anime en NEKOAOI: *${anime.titulo}* (${anime.puntuacion !== undefined && anime.puntuacion !== null ? anime.puntuacion : '0.0'}★).\n${anime.sinopsis || ''}`;
+const url = `${BASE_URL}${buildAnimePath(anime)}`;
+const generos = Array.isArray(anime.generos) && anime.generos.length
+  ? anime.generos.slice(0, 3).join(', ')
+  : '';
+const text = `${anime.titulo}${generos ? ` (${generos})` : ''} - NEKOAOI\n${url}`;
+openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigos", text, cleanUrl);
 
-            openShareModal(`Compartir "${anime.titulo}"`, "¡Recomienda este anime a tus amigos!", text, cleanUrl);
         }
 
         async function openAnimeDetailByName(title) {
@@ -2916,6 +3776,22 @@ async function renderTemporadas() {
             document.getElementById('levelsModal').classList.remove('hidden');
         }
 
+        function openEncyclopediaModal() {
+    const modal = document.getElementById('encyclopediaModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+}
+
+function closeEncyclopediaModal() {
+    const modal = document.getElementById('encyclopediaModal');
+    if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }
+}
+
         function closeLevelsModal() {
             document.getElementById('levelsModal').classList.add('hidden');
         }
@@ -3016,79 +3892,95 @@ async function renderTemporadas() {
         let currentForumMedia = null;
         let pendingDeletePostId = null;
 
-        async function fetchForumPosts() {
-            try {
-                const res = await fetch(`${BASE_URL}/api/foro`);
-                if (res.ok) {
-                    forumPosts = await res.json();
-                    renderForumFeed();
-                    updateForumSidebarDynamics();
-                    updateUserForumPostsCount();
-                }
-            } catch (e) {
-                console.error("Error sincronizando foro:", e);
+async function fetchForumPosts() {
+    try {
+        const res = await fetch(`${BASE_URL}/api/foro`);
+        if (res.ok) {
+            const serverPosts = await res.json();
+            if (Array.isArray(serverPosts)) {
+                forumPosts = serverPosts;
+                localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
             }
-        }
-
-        async function createForumPost() {
-            const text = document.getElementById('forumPostText').value.trim();
-
-            if (!text && !currentForumMedia) {
-                showToast("Escribe algo o adjunta un archivo para publicar", "error");
-                return;
-            }
-
-            let userName = "UsuarioOtaku";
-            let userAvatar = "https://ui-avatars.com/api/?name=U&background=13C8D6&color=fff";
-            let userRank = "Novato del Anime";
-
-            const u = getParsedUser();
-            if (u) {
-                userName = u.username || u.nombre || userName;
-                userAvatar = u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=13C8D6&color=fff`;
-            }
-
-            const newPostLocal = {
-                _id: 'temp-' + Date.now(),
-                user: userName,
-                avatar: userAvatar,
-                rank: userRank,
-                category: activeForumCategory || 'general',
-                content: text,
-                media: currentForumMedia || '',
-                reactions: { love: 0, god: 0, cry: 0, filler: 0 },
-                comments: [],
-                timestamp: new Date().toISOString()
-            };
-
-            forumPosts.unshift(newPostLocal);
             renderForumFeed();
             updateForumSidebarDynamics();
             updateUserForumPostsCount();
-
-            document.getElementById('forumPostText').value = '';
-            removeForumMedia();
-            showToast("¡Publicación realizada!", "success");
-
-            fetch(`${BASE_URL}/api/foro`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(newPostLocal)
-            })
-            .then(res => res.ok ? res.json() : null)
-            .then(savedData => {
-                const savedPost = savedData?.post || savedData;
-                const realId = savedPost?._id || savedPost?.id;
-                if (realId) {
-                    const idx = forumPosts.findIndex(p => p._id === newPostLocal._id);
-                    if (idx !== -1) {
-                        forumPosts[idx]._id = realId;
-                        renderForumFeed();
-                    }
-                }
-            })
-            .catch(err => console.error("Error de red en segundo plano:", err));
         }
+    } catch (e) {
+        console.error("Error sincronizando foro:", e);
+        const cached = localStorage.getItem('nekoaoi_forum_posts');
+        if (cached && (!forumPosts || forumPosts.length === 0)) {
+            try {
+                forumPosts = JSON.parse(cached);
+                renderForumFeed();
+                updateForumSidebarDynamics();
+                updateUserForumPostsCount();
+            } catch (_) {}
+        }
+    }
+}
+
+
+async function createForumPost() {
+    const text = document.getElementById('forumPostText').value.trim();
+
+    if (!text && !currentForumMedia) {
+        showToast("Escribe algo o adjunta un archivo para publicar", "error");
+        return;
+    }
+
+    let userName = "UsuarioOtaku";
+    let userAvatar = "https://ui-avatars.com/api/?name=U&background=13C8D6&color=fff";
+    let userRank = "Novato del Anime";
+
+    const u = getParsedUser();
+    if (u) {
+        userName = u.username || u.nombre || userName;
+        userAvatar = u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=13C8D6&color=fff`;
+    }
+
+    const payloadPost = {
+        user: userName,
+        avatar: userAvatar,
+        rank: userRank,
+        category: activeForumCategory || 'general',
+        content: text,
+        media: currentForumMedia || '',
+        reactions: { love: 0, god: 0, cry: 0, filler: 0 },
+        comments: [],
+        timestamp: new Date().toISOString()
+    };
+
+    try {
+        const res = await fetch(`${BASE_URL}/api/foro`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadPost)
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            showToast(errData.error || "No se pudo guardar la publicación en el servidor", "error");
+            return;
+        }
+
+        const savedData = await res.json().catch(() => null);
+        const savedPost = savedData?.post || savedData || { ...payloadPost, _id: 'local-' + Date.now() };
+
+        forumPosts.unshift(savedPost);
+        localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
+
+        renderForumFeed();
+        updateForumSidebarDynamics();
+        updateUserForumPostsCount();
+
+        document.getElementById('forumPostText').value = '';
+        removeForumMedia();
+        showToast("¡Publicación realizada!", "success");
+    } catch (err) {
+        console.error("Error al crear publicación:", err);
+        showToast("Error de conexión al guardar la publicación", "error");
+    }
+}
 
         function filterForumCategory(cat) {
             activeForumCategory = cat;
@@ -3376,60 +4268,104 @@ async function renderTemporadas() {
             modal.classList.add('hidden');
         }
 
-        async function addPostComment(postId) {
-            const input = document.getElementById(`comment-input-${postId}`);
-            if (!input) return;
-            const text = input.value.trim();
-            if (!text) return;
+async function addPostComment(postId) {
+    const input = document.getElementById(`comment-input-${postId}`);
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
 
-            let author = "OtakuAnónimo";
-            const u = getParsedUser();
-            if (u) author = u.username || u.nombre || author;
+    let author = "OtakuAnónimo";
+    const u = getParsedUser();
+    if (u) author = u.username || u.nombre || author;
 
-            const nuevoComentarioLocal = {
-                user: author,
-                text: text,
-                time: 'Hace un momento'
-            };
+    try {
+        const res = await fetch(`${BASE_URL}/api/foro/${postId}/comment`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user: author, text })
+        });
 
-            const post = forumPosts.find(p => p._id === postId);
-            if (post) {
-                if (!post.comments) post.comments = [];
-                post.comments.push(nuevoComentarioLocal);
-                renderForumFeed();
-            }
-
-            input.value = '';
-
-            fetch(`${BASE_URL}/api/foro/${postId}/comment`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ user: author, text: text })
-            }).catch(err => console.error("Error al guardar comentario:", err));
+        if (!res.ok) {
+            showToast("No se pudo guardar el comentario", "error");
+            return;
         }
 
-        function reportPost(postId) {
-            const postIndex = forumPosts.findIndex(p => (p._id || p.id) === postId);
-            if (postIndex === -1) return;
+        const updatedPost = await res.json().catch(() => null);
+        const postIndex = forumPosts.findIndex(p => String(p._id || p.id) === String(postId));
 
-            if (!forumPosts[postIndex].reportsCount) {
-                forumPosts[postIndex].reportsCount = 0;
-            }
-
-            forumPosts[postIndex].reportsCount++;
-
-            if (forumPosts[postIndex].reportsCount >= 30) {
-                forumPosts.splice(postIndex, 1);
-                localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
-                showToast("⚠️ Esta publicación ha sido eliminada automáticamente debido a que acumuló 30 reportes.", "error");
+        if (postIndex !== -1) {
+            if (updatedPost && Array.isArray(updatedPost.comments)) {
+                forumPosts[postIndex] = updatedPost;
             } else {
-                localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
-                showToast("Gracias por avisar. La publicación ha sido enviada a moderación.", "success");
+                if (!forumPosts[postIndex].comments) forumPosts[postIndex].comments = [];
+                forumPosts[postIndex].comments.push({
+                    user: author,
+                    text,
+                    time: 'Hace un momento'
+                });
             }
-
-            renderForumFeed();
-            updateForumSidebarDynamics();
+            localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
         }
+
+        input.value = '';
+        renderForumFeed();
+        showToast("Comentario publicado", "success");
+    } catch (err) {
+        console.error("Error al guardar comentario:", err);
+        showToast("Error de conexión al comentar", "error");
+    }
+}
+
+async function reportPost(postId) {
+  const postIndex = forumPosts.findIndex(p => String(p._id || p.id) === String(postId));
+  if (postIndex === -1) return;
+
+  const u = getParsedUser();
+  const reporterId = u
+    ? (u._id || u.id || u.email || u.username)
+    : `anon-${localStorage.getItem('nekoaoi_anon_id') || (() => {
+        const id = 'id_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('nekoaoi_anon_id', id);
+        return id;
+      })()}`;
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/foro/${postId}/report`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reporterId })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 409) {
+      showToast(data.error || "Ya reportaste esta publicación.", "error");
+      return;
+    }
+
+    if (!res.ok) {
+      showToast(data.error || "No se pudo enviar el reporte.", "error");
+      return;
+    }
+
+    if (data.deleted) {
+      forumPosts.splice(postIndex, 1);
+      localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
+      renderForumFeed();
+      updateForumSidebarDynamics();
+      showToast("⚠️ Publicación eliminada tras alcanzar 30 reportes.", "error");
+      return;
+    }
+
+    forumPosts[postIndex].reportsCount = data.reportsCount;
+    localStorage.setItem('nekoaoi_forum_posts', JSON.stringify(forumPosts));
+    showToast(`Reporte enviado (${data.reportsCount}/30).`, "success");
+  } catch (err) {
+    console.error("Error al reportar publicación:", err);
+    showToast("Error de conexión al reportar.", "error");
+  }
+}
+
     </script>
 
     <!-- BLOQUE DE ACCESO PRIVADO TEMPORAL -->
@@ -3445,23 +4381,6 @@ async function renderTemporadas() {
     </div>
 
     <script>
-        const CLAVE_SECRETA = "CORAZONdecalamar12";
-
-        if (localStorage.getItem('nekoai_unlocked') === 'true') {
-            document.getElementById('privateGate').style.display = 'none';
-        }
-
-        function checkPrivatePassword() {
-            const inputVal = document.getElementById('gatePassword').value;
-            if (inputVal === CLAVE_SECRETA) {
-                localStorage.setItem('nekoai_unlocked', 'true');
-                document.getElementById('privateGate').style.display = 'none';
-            } else {
-                const err = document.getElementById('gateError');
-                err.style.display = 'block';
-                setTimeout(() => err.style.display = 'none', 3000);
-            }
-        }
 
         function openFranchiseModal(animeId) {
             const anime = allAnimes.find(a => a._id === animeId) || animeLookup[animeId];

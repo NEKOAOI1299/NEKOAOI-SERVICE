@@ -18,7 +18,11 @@ const foroPostSchema = new mongoose.Schema({
         text: String,
         time: String
     }],
-    timestamp: { type: Date, default: Date.now }
+    
+timestamp: { type: Date, default: Date.now },
+    reportsCount: { type: Number, default: 0 },
+    reportedBy: [{ type: String }]
+    
 });
 
 // Esto permite que el frontend use post.id sin problemas mapeándolo al _id de MongoDB

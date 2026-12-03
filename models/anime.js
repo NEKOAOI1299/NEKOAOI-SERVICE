@@ -16,6 +16,7 @@ const animeSchema = new mongoose.Schema({
     temporada: { type: String },
     generos: [String],
     tags: [String],
+    imagenBanner: { type: String, default: '' },
     
     // Relaciones (Precuelas, Secuelas, Spin-offs, etc.)
     relaciones: [{

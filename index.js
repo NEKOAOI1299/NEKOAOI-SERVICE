@@ -49,7 +49,7 @@ app.use(
 // Limitador general
 const generalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 100,
+    max: 1000,
     message: { error: 'Demasiadas peticiones desde esta IP. Inténtalo más tarde.' }
 });
 app.use(generalLimiter);
@@ -57,7 +57,7 @@ app.use(generalLimiter);
 // Limitador estricto para Login/Registro
 const authLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
-    max: 10,
+    max: 30,
     message: { error: 'Demasiados intentos de acceso. Por favor espera.' }
 });
 
@@ -381,9 +381,10 @@ app.get('/api/animes/:id', async (req, res) => {
 // API DE ANIMES (OBTENER CON PAGINACIÓN Y FILTROS)
 app.get('/api/animes', async (req, res) => {
     try {
-        const page = parseInt(req.query.page) || 1;
+const page = parseInt(req.query.page) || 1;
         const allItems = req.query.all === 'true';
-        const limit = allItems ? 0 : 20;
+        const requestedLimit = parseInt(req.query.limit) || 24;
+        const limit = allItems ? 0 : Math.min(Math.max(requestedLimit, 1), 100);
         const skip = allItems ? 0 : (page - 1) * limit;
 
         const { titulo, genero, estado, tipo, temporada, anio, ordenar, tag } = req.query;
@@ -671,10 +672,14 @@ app.get('/api/foro', async (req, res) => {
 // CREAR POST EN EL FORO
 app.post('/api/foro', async (req, res) => {
     try {
-        const nuevoPost = new ForoPost(req.body);
+        const datosPost = { ...req.body };
+        delete datosPost._id;
+
+        const nuevoPost = new ForoPost(datosPost);
         const guardado = await nuevoPost.save();
         res.status(201).json(guardado);
     } catch (error) {
+        console.error('Error al crear post en /api/foro:', error);
         res.status(500).json({ error: 'Error al crear el post', detalle: error.message });
     }
 });
@@ -723,6 +728,45 @@ app.post('/api/foro/:id/comment', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: 'Error al guardar el comentario' });
     }
+});
+
+app.post('/api/foro/:id/report', async (req, res) => {
+  try {
+    const { reporterId } = req.body;
+    const post = await ForoPost.findById(req.params.id);
+    if (!post) {
+      return res.status(404).json({ error: 'Publicación no encontrada' });
+    }
+
+    const actor = String(reporterId || req.ip || 'anonimo').trim().toLowerCase();
+    if (!Array.isArray(post.reportedBy)) post.reportedBy = [];
+
+    if (post.reportedBy.includes(actor)) {
+      return res.status(409).json({ error: 'Ya reportaste esta publicación.' });
+    }
+
+    post.reportedBy.push(actor);
+    post.reportsCount = (post.reportsCount || 0) + 1;
+
+    if (post.reportsCount >= 30) {
+      await ForoPost.findByIdAndDelete(post._id);
+      return res.status(200).json({
+        deleted: true,
+        reportsCount: post.reportsCount,
+        mensaje: 'Publicación eliminada por acumular 30 reportes.'
+      });
+    }
+
+    await post.save();
+    return res.status(200).json({
+      deleted: false,
+      reportsCount: post.reportsCount,
+      mensaje: 'Reporte registrado en la base de datos.'
+    });
+  } catch (err) {
+    console.error('Error en /api/foro/:id/report:', err);
+    return res.status(500).json({ error: 'Error al procesar el reporte' });
+  }
 });
 
 // RUTAS DE RESEÑAS DE ANIMES
@@ -795,8 +839,78 @@ app.delete('/api/reviews/:reviewId', async (req, res) => {
 });
 
 // SOPORTE DE URLs LIMPIAS PARA FICHAS DE ANIME / FORMATOS
-app.get(/^\/(anime|ova|ona|pelicula|especial)\/.+$/i, (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+const fs = require('fs');
+const indexHtmlTemplate = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+
+function escapeHtmlAttr(str = '') {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function slugifyTitle(str = '') {
+    return String(str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+// SOPORTE DE URLs LIMPIAS PARA FICHAS DE ANIME / FORMATOS + OPEN GRAPH DINÁMICO
+app.get(/^\/(anime|ova|ona|pelicula|especial)\/(.+)$/i, async (req, res) => {
+    try {
+        const slugPart = decodeURIComponent(req.params[1] || '').trim();
+        const idMatch = slugPart.match(/([a-f0-9]{24})$/i);
+
+        let anime = null;
+        if (idMatch && mongoose.Types.ObjectId.isValid(idMatch[1])) {
+            anime = await Anime.findById(idMatch[1]).lean();
+        }
+
+        if (!anime) {
+            const cleanSlug = slugPart.replace(/-[a-f0-9]{24}$/i, '');
+            const candidates = await Anime.find({})
+                .select('titulo titulosAlternativos imagenUrl')
+                .lean();
+
+            anime = candidates.find((a) => {
+                const titles = [
+                    a.titulo,
+                    a.titulosAlternativos?.romaji,
+                    a.titulosAlternativos?.ingles,
+                    a.titulosAlternativos?.japones
+                ].filter(Boolean);
+                return titles.some((t) => slugifyTitle(t) === cleanSlug);
+            });
+        }
+
+        if (!anime || !anime.imagenUrl) {
+            return res.sendFile(path.join(__dirname, 'index.html'));
+        }
+
+        const ogTitle = escapeHtmlAttr(`${anime.titulo} - NEKOAOI`);
+        const ogImage = escapeHtmlAttr(anime.imagenUrl);
+
+        const ogTags = [
+            `<meta property="og:type" content="website">`,
+            `<meta property="og:site_name" content="NEKOAOI">`,
+            `<meta property="og:title" content="${ogTitle}">`,
+            `<meta property="og:image" content="${ogImage}">`
+        ].join('\n    ');
+
+        const htmlWithOg = indexHtmlTemplate.replace(
+            '</head>',
+            `    ${ogTags}\n</head>`
+        );
+
+        return res.status(200).type('html').send(htmlWithOg);
+    } catch (err) {
+        console.error('Error generando Open Graph de anime:', err);
+        return res.sendFile(path.join(__dirname, 'index.html'));
+    }
 });
 
 module.exports = app;
