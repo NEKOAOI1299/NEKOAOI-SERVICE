@@ -398,6 +398,7 @@
                             <option value="Serie">Serie</option>
                             <option value="Película">Película</option>
                             <option value="OVA">OVA</option>
+                            <option value="ONA">ONA</option>
                             <option value="Especial">Especial</option>
                         </select>
                     </div>
@@ -439,12 +440,24 @@
                         <button onclick="filterSeasonTab('Verano', event)" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">☀️ Verano</button>
                         <button onclick="filterSeasonTab('Otoño', event)" class="season-btn bg-darkbg border border-gray-800 text-gray-300 hover:bg-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🍁 Otoño</button>
                     </div>
+                    
 
                     <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
                         <div class="w-full sm:w-48">
                             <select id="seasonYearFilter" onchange="renderTemporadas()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-200 focus:outline-none focus:border-accent transition">
                             </select>
                         </div>
+
+                        <div class="w-full sm:w-44">
+    <select id="seasonTypeFilter" onchange="renderTemporadas()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-200 focus:outline-none focus:border-accent transition">
+        <option value="">Todos los tipos</option>
+        <option value="Serie">Serie</option>
+        <option value="Película">Película</option>
+        <option value="OVA">OVA</option>
+        <option value="ONA">ONA</option>
+        <option value="Especial">Especial</option>
+    </select>
+</div>
                         <div class="w-full sm:w-48">
                             <select id="seasonSortOrder" onchange="renderTemporadas()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-200 focus:outline-none focus:border-accent transition">
                                 <option value="popular_desc">🔥 Más populares</option>
@@ -514,6 +527,7 @@
                             <option value="">Todos los estados</option>
                             <option value="En emisión">En emisión</option>
                             <option value="Finalizado">Finalizado</option>
+                            <option value="Próximamente">Próximamente</option>
                         </select>
                     </div>
                     <div>
@@ -523,6 +537,7 @@
                             <option value="Serie">Serie</option>
                             <option value="Película">Película</option>
                             <option value="OVA">OVA</option>
+                            <option value="ONA">ONA</option>
                             <option value="Especial">Especial</option>
                         </select>
                     </div>
@@ -890,6 +905,7 @@
                             <option value="Serie">Serie</option>
                             <option value="Película">Película</option>
                             <option value="OVA">OVA</option>
+                            <option value="ONA">ONA</option>
                             <option value="Especial">Especial</option>
                         </select>
                     </div>
@@ -1607,30 +1623,33 @@
             renderTemporadas();
         }
 
-        async function renderTemporadas() {
-            const yearEl = document.getElementById('seasonYearFilter');
-            const year = yearEl ? yearEl.value : new Date().getFullYear();
-            const sortOrder = document.getElementById('seasonSortOrder') ? document.getElementById('seasonSortOrder').value : 'popular_desc';
+async function renderTemporadas() {
+    const yearEl = document.getElementById('seasonYearFilter');
+    const typeEl = document.getElementById('seasonTypeFilter');
+    const year = yearEl ? yearEl.value : new Date().getFullYear();
+    const tipo = typeEl ? typeEl.value : '';
+    const sortOrder = document.getElementById('seasonSortOrder') ? document.getElementById('seasonSortOrder').value : 'popular_desc';
 
-            try {
-                const params = new URLSearchParams({
-                    temporada: activeSeason || '',
-                    anio: year || '',
-                    ordenar: sortOrder,
-                    all: 'true'
-                });
+    try {
+        const params = new URLSearchParams({
+            temporada: activeSeason || '',
+            anio: year || '',
+            tipo: tipo || '',
+            ordenar: sortOrder,
+            all: 'true'
+        });
 
-                const response = await fetch(`${API_URL}?${params.toString()}`);
-                if (!response.ok) throw new Error("Error al cargar temporada");
+        const response = await fetch(`${API_URL}?${params.toString()}`);
+        if (!response.ok) throw new Error("Error al cargar temporada");
 
-                const data = await response.json();
-                const filtered = data.animes || [];
-                renderAnimes(filtered, 'temporadasGrid');
-            } catch (error) {
-                console.error("Error en renderTemporadas:", error);
-                renderAnimes([], 'temporadasGrid');
-            }
-        }
+        const data = await response.json();
+        const filtered = data.animes || [];
+        renderAnimes(filtered, 'temporadasGrid');
+    } catch (error) {
+        console.error("Error en renderTemporadas:", error);
+        renderAnimes([], 'temporadasGrid');
+    }
+}
 
         async function cargarMiListaPersonal() {
             try {
@@ -2173,13 +2192,13 @@
                             </div>
                         </div>
 
-                        <div class="bg-darkbg p-2.5 rounded-xl border border-gray-800 text-center col-span-2 my-2">
-                            <span class="block text-[10px] text-gray-400 uppercase font-bold">Periodo de Emisión</span>
-                            <span class="font-semibold text-gray-200 text-xs">
-                                ${anime.fechaEstreno || 'N/A'} &rarr; ${anime.fechaFinalizacion || 'En emisión'}
-                            </span>
-                        </div>
-
+                    <div class="bg-darkbg p-2.5 rounded-xl border border-gray-800 text-center col-span-2 my-2">
+    <span class="block text-[10px] text-gray-400 uppercase font-bold">Periodo de Emisión</span>
+    <span class="font-semibold text-gray-200 text-xs">
+        ${escapeHtml(getStartDateOnly(anime.fechaEstreno, anime.anio))}
+    </span>
+</div>
+                        
                         <div class="my-3">
                             <button onclick="openFranchiseModal('${anime._id}')" class="w-full bg-darkbg hover:bg-gray-800 border border-gray-800 hover:border-accent text-white py-3 rounded-xl text-xs font-bold transition flex items-center justify-between px-4 cursor-pointer group shadow-lg">
                                 <div class="flex items-center gap-2.5">
@@ -3553,6 +3572,14 @@
             }
             return tag.charAt(0).toUpperCase() + tag.slice(1);
         }
+
+        function getStartDateOnly(fechaEstreno, anio) {
+    if (fechaEstreno && typeof fechaEstreno === 'string') {
+        const cleaned = fechaEstreno.split('→')[0].trim();
+        if (cleaned) return cleaned;
+    }
+    return anio ? String(anio) : 'N/A';
+}
 
         function populateTagSelector() {
             const tagSelects = [document.getElementById('dirTagFilter'), document.getElementById('listTagFilter')];

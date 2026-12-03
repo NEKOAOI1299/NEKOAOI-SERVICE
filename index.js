@@ -255,8 +255,8 @@ async function sincronizarCatalogoCompletoAniList() {
                                 anio: item.seasonYear || anio,
                                 temporada: temporadaEspanol,
                                 estudio: estudioNombre,
-                                fechaEstreno: periodoEmision,
-                                fechaFinalizacion: fechaFinStr,
+fechaEstreno: fechaInicioStr || (item.seasonYear ? String(item.seasonYear) : String(anio)),
+fechaFinalizacion: fechaFinStr,
                                 esAdulto: false
                             },
                             { upsert: true, new: true }
