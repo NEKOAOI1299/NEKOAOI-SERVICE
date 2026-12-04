@@ -46,9 +46,139 @@
             50% { box-shadow: 0 0 25px rgba(19, 200, 214, 0.6); }
         }
         .ai-glow { animation: pulseGlow 3s infinite; }
+
+#neko-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #0d1d26 0%, #05080c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+#neko-splash.splash-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.neko-stage {
+  position: relative;
+  width: 320px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fase 1: Texto NEKOAOI */
+.neko-text-group {
+  position: absolute;
+  text-align: center;
+  animation: textEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.55s cubic-bezier(0.6, -0.28, 0.74, 0.05), opacity 0.45s ease, filter 0.45s ease;
+}
+
+.neko-text-group.morph-out {
+  opacity: 0;
+  transform: scale(0.35);
+  filter: blur(10px);
+}
+
+.neko-title {
+  display: block;
+  font-size: 2.9rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #13C8D6;
+  text-shadow: 0 0 24px rgba(19, 200, 214, 0.65);
+}
+
+.neko-jp {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.35em;
+  color: #dff9fb;
+  opacity: 0.85;
+}
+
+/* Fase 2: Gato azul */
+.neko-cat-group {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.3) rotate(-12deg);
+  filter: blur(8px);
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease, filter 0.5s ease;
+}
+
+.neko-cat-group.morph-in {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0);
+}
+
+/* Fase 3: El gato hace zoom hacia la cámara tipo Netflix y se va */
+.neko-cat-group.cat-leave {
+  opacity: 0;
+  transform: scale(2.4);
+  filter: blur(6px);
+  transition: transform 0.6s ease-in, opacity 0.5s ease-in, filter 0.5s ease-in;
+}
+
+.neko-cat-svg {
+  width: 130px;
+  height: 130px;
+  filter: drop-shadow(0 0 18px rgba(19, 200, 214, 0.75));
+}
+
+@keyframes textEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
     </style>
 </head>
 <body class="bg-darkbg text-gray-100 min-h-screen flex flex-col selection:bg-accent selection:text-white">
+
+    <div id="neko-splash" aria-hidden="true">
+  <div class="neko-stage">
+    <!-- Fase 1: Nombre y subtítulo -->
+    <div class="neko-text-group" id="neko-text">
+      <span class="neko-title">NEKOAOI</span>
+      <span class="neko-jp">青い猫</span>
+    </div>
+
+    <!-- Fase 2: Gato azul minimalista (SVG vectorial) -->
+    <div class="neko-cat-group" id="neko-cat">
+      <svg viewBox="0 0 120 120" class="neko-cat-svg" aria-hidden="true">
+        <!-- Orejas y cabeza de gato -->
+        <path d="M26 52 L22 18 L48 36 Q60 32 72 36 L98 18 L94 52 Q104 68 96 86 Q84 104 60 104 Q36 104 24 86 Q16 68 26 52 Z"
+              fill="none" stroke="#13C8D6" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Ojos estilo anime -->
+        <path d="M38 64 Q45 57 52 64" fill="none" stroke="#13C8D6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M68 64 Q75 57 82 64" fill="none" stroke="#13C8D6" stroke-width="4" stroke-linecap="round"/>
+        <!-- Nariz y boca -->
+        <polygon points="56,73 64,73 60,78" fill="#13C8D6"/>
+        <path d="M51 83 Q56 88 60 82 Q64 88 69 83" fill="none" stroke="#13C8D6" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Bigotes -->
+        <line x1="12" y1="68" x2="29" y2="71" stroke="#13C8D6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="78" x2="28" y2="78" stroke="#13C8D6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="91" y1="71" x2="108" y2="68" stroke="#13C8D6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="92" y1="78" x2="110" y2="78" stroke="#13C8D6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
 
     <header class="sticky top-0 z-50 bg-darkbg/95 backdrop-blur-md border-b border-gray-800/80 px-4 lg:px-6 py-3.5">
         <div class="max-w-7xl mx-auto flex flex-col gap-2.5">
@@ -4582,6 +4712,41 @@ async function reportPost(postId) {
     <a href="/privacidad" style="color: #13C8D6; text-decoration: none;">Política de privacidad</a>
   </nav>
 </footer>
+
+
+<script>
+  (function () {
+    const splash = document.getElementById('neko-splash');
+    const text = document.getElementById('neko-text');
+    const cat = document.getElementById('neko-cat');
+    if (!splash || !text || !cat) return;
+
+    // Mostrar una vez por sesión (comenta este bloque si quieres verlo cada vez que recargas)
+    if (sessionStorage.getItem('nekoaoi_splash_seen') === 'true') {
+      splash.style.display = 'none';
+      return;
+    }
+    sessionStorage.setItem('nekoaoi_splash_seen', 'true');
+
+    // 1. A los 1.0s el nombre se encoge/difumina y aparece el gato azul con rebote
+    setTimeout(() => {
+      text.classList.add('morph-out');
+      cat.classList.add('morph-in');
+    }, 1000);
+
+    // 2. A los 2.1s el gato crece hacia adelante y desaparece
+    setTimeout(() => {
+      cat.classList.remove('morph-in');
+      cat.classList.add('cat-leave');
+      splash.classList.add('splash-exit');
+    }, 2100);
+
+    // 3. A los 2.8s se borra del DOM para no estorbar nunca
+    setTimeout(() => {
+      splash.remove();
+    }, 2800);
+  })();
+</script>
 
 </body>
 </html>
