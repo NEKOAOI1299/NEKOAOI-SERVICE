@@ -8,6 +8,7 @@ const path = require('path');
 const axios = require('axios');
 const cron = require('node-cron');
 const ForoPost = require('./models/foroPost');
+const { revisarFaltantesRapido } = require('./importarTodos');
 
 // --- MÓDULOS DE SEGURIDAD ---
 const helmet = require('helmet');
@@ -61,231 +62,17 @@ const authLimiter = rateLimit({
     message: { error: 'Demasiados intentos de acceso. Por favor espera.' }
 });
 
-// --- BOT AUTÓNOMO MASIVO (HISTÓRICO COMPLETO + ACTUALIZACIÓN DIARIA) ---
-let isSyncingAniList = false;
-
-async function sincronizarCatalogoCompletoAniList() {
-    if (isSyncingAniList) {
-        console.log('⏳ [BOT MASIVO] Ya hay una sincronización en curso, omitiendo llamada duplicada.');
-        return;
-    }
-
-    isSyncingAniList = true;
-    console.log('🤖 [BOT MASIVO] Iniciando sincronización del catálogo histórico completo (1980 - Actualidad)...');
-
-    const estaciones = {
-        'WINTER': 'Invierno',
-        'SPRING': 'Primavera',
-        'SUMMER': 'Verano',
-        'FALL': 'Otoño'
-    };
-
-    const anioActual = new Date().getFullYear();
-
-    try {
-        for (let anio = 1980; anio <= anioActual; anio++) {
-            let paginaActual = 1;
-            let hayMasPaginas = true;
-
-            console.log(`📅 [BOT MASIVO] Procesando animes del año ${anio}...`);
-
-            const queryString = `
-                query ($page: Int, $perPage: Int, $seasonYear: Int) {
-                  Page(page: $page, perPage: $perPage) {
-                    pageInfo {
-                      hasNextPage
-                    }
-                    media(type: ANIME, seasonYear: $seasonYear, sort: [POPULARITY_DESC]) {
-                      id
-                      title {
-                        romaji
-                        english
-                        native
-                      }
-                      status
-                      seasonYear
-                      season
-                      episodes
-                      averageScore
-                      isAdult
-                      coverImage {
-                        large
-                      }
-                      description
-                      genres
-                      tags {
-                        name
-                        rank
-                      }
-                      format
-                      relations {
-                        edges {
-                          relationType
-                          node {
-                            id
-                            title {
-                              romaji
-                              english
-                            }
-                            coverImage {
-                              large
-                            }
-                            format
-                          }
-                        }
-                      }
-                      studios(isMain: true) {
-                        nodes {
-                          name
-                        }
-                      }
-                      startDate {
-                        year
-                        month
-                        day
-                      }
-                      endDate {
-                        year
-                        month
-                        day
-                      }
-                    }
-                  }
-                }
-            `;
-
-            while (hayMasPaginas) {
-                try {
-                    const response = await axios({
-                        url: 'https://graphql.anilist.co',
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json',
-                        },
-                        data: {
-                            query: queryString,
-                            variables: {
-                                page: paginaActual,
-                                perPage: 50,
-                                seasonYear: anio
-                            }
-                        }
-                    });
-
-                    const pageData = response.data?.data?.Page;
-                    const animesApi = pageData?.media;
-
-                    if (!animesApi || animesApi.length === 0) break;
-
-                    for (let item of animesApi) {
-                        const esHentai = item.isAdult || (item.genres && item.genres.some(g => g.toLowerCase().includes('hentai')));
-                        if (esHentai) continue;
-
-                        let formatoMapeado = 'Serie';
-                        switch (item.format) {
-                            case 'TV': formatoMapeado = 'Serie'; break;
-                            case 'MOVIE': formatoMapeado = 'Película'; break;
-                            case 'OVA': formatoMapeado = 'OVA'; break;
-                            case 'ONA': formatoMapeado = 'ONA'; break;
-                            case 'SPECIAL': formatoMapeado = 'Especial'; break;
-                            case 'MUSIC': formatoMapeado = 'Música'; break;
-                            default: formatoMapeado = item.format || 'Serie';
-                        }
-
-                        let estadoMapeado = 'En emisión';
-                        if (item.status === 'NOT_YET_RELEASED') estadoMapeado = 'Próximamente';
-                        if (item.status === 'FINISHED') estadoMapeado = 'Finalizado';
-
-                        const tituloAnime = item.title?.romaji || item.title?.english || 'Sin título';
-                        const estudioNombre = item.studios && item.studios.nodes[0] ? item.studios.nodes[0].name : 'Desconocido';
-                        const puntuacionReal = item.averageScore ? Number((item.averageScore / 10).toFixed(1)) : 0.0;
-
-                        const formatAniDate = (d) => {
-                            if (!d || !d.year) return '';
-                            return `${d.year}-${String(d.month || 1).padStart(2, '0')}-${String(d.day || 1).padStart(2, '0')}`;
-                        };
-
-                        const fechaInicioStr = formatAniDate(item.startDate);
-                        let fechaFinStr = '';
-
-                        if (item.status === 'FINISHED') {
-                            fechaFinStr = formatAniDate(item.endDate) || (item.startDate?.year ? String(item.startDate.year) : 'Finalizado');
-                        } else if (item.status === 'NOT_YET_RELEASED') {
-                            fechaFinStr = 'Próximamente';
-                        } else {
-                            fechaFinStr = 'En emisión';
-                        }
-
-                        let periodoEmision = fechaInicioStr ? `${fechaInicioStr} → ${fechaFinStr}` : 'N/A';
-                        if (formatoMapeado === 'Película' && item.startDate?.year) {
-                            periodoEmision = `${item.startDate.year}`;
-                        } else if (fechaInicioStr === fechaFinStr || !fechaFinStr || fechaFinStr === 'Finalizado') {
-                            periodoEmision = fechaInicioStr || `${anio}`;
-                        }
-
-                        const temporadaEspanol = estaciones[item.season] || 'Invierno';
-                        const tagsExtraidos = item.tags ? [...item.tags].sort((a, b) => b.rank - a.rank).map(t => t.name) : [];
-
-                        const relacionesMapeadas = item.relations?.edges ? item.relations.edges.map(edge => ({
-                            titulo: edge.node?.title?.romaji || edge.node?.title?.english || '',
-                            tipoRelacion: edge.relationType,
-                            imagenUrl: edge.node?.coverImage?.large || '',
-                            idAnilist: edge.node?.id
-                        })) : [];
-
-                        await Anime.findOneAndUpdate(
-                            { titulo: tituloAnime },
-                            {
-                                titulo: tituloAnime,
-                                titulosAlternativos: {
-                                    ingles: item.title?.english || '',
-                                    romaji: item.title?.romaji || '',
-                                    japones: item.title?.native || ''
-                                },
-                                sinopsis: item.description ? item.description.replace(/<[^>]*>?/gm, '') : 'Sin descripción',
-                                imagenUrl: item.coverImage ? item.coverImage.large : '',
-                                estado: estadoMapeado,
-                                tipo: formatoMapeado,
-                                puntuacion: puntuacionReal,
-                                episodios: item.episodes || 0,
-                                generos: item.genres || [],
-                                tags: tagsExtraidos,
-                                relaciones: relacionesMapeadas,
-                                anio: item.seasonYear || anio,
-                                temporada: temporadaEspanol,
-                                estudio: estudioNombre,
-fechaEstreno: fechaInicioStr || (item.seasonYear ? String(item.seasonYear) : String(anio)),
-fechaFinalizacion: fechaFinStr,
-                                esAdulto: false
-                            },
-                            { upsert: true, new: true }
-                        );
-                    }
-
-                    hayMasPaginas = Boolean(pageData.pageInfo?.hasNextPage);
-                    paginaActual++;
-                    await new Promise(resolve => setTimeout(resolve, 900));
-
-                } catch (error) {
-                    const status = error.response?.status;
-                    console.error(`⚠️ Error en año ${anio} (página ${paginaActual}):`, error.response?.data || error.message);
-                    await new Promise(resolve => setTimeout(resolve, status === 429 ? 10000 : 5000));
-                }
-            }
-        }
-
-        console.log('🎉 [BOT MASIVO] ¡Sincronización histórica completa finalizada con éxito!');
-    } catch (error) {
-        console.error('❌ Error general en el bot masivo:', error.message);
-    } finally {
-        isSyncingAniList = false;
-    }
-}
-
-// Conexión a MongoDB Atlas y arranque del Servidor con el Bot integrado
+// Conexión a MongoDB Atlas y arranque del Servidor con revisión ligera a las 3:00 AM
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
+
+app.get('/terminos', (req, res) => {
+  res.sendFile(path.join(__dirname, 'terminos.html'));
+});
+
+app.get('/privacidad', (req, res) => {
+  res.sendFile(path.join(__dirname, 'privacidad.html'));
+});
 
 mongoose.connect(MONGO_URI)
   .then(() => {
@@ -293,13 +80,14 @@ mongoose.connect(MONGO_URI)
     app.listen(PORT, () => {
       console.log(`🔒 Servidor seguro corriendo en el puerto ${PORT}`);
 
-      // Al encender el servidor, arranca la sincronización masiva automática
-      sincronizarCatalogoCompletoAniList();
-
       // Programar tarea automática: Se ejecutará todos los días a las 3:00 AM solita
-      cron.schedule('0 3 * * *', () => {
-        console.log('⏰ [CRON] Ejecutando sincronización diaria programada...');
-        sincronizarCatalogoCompletoAniList();
+      cron.schedule('0 3 * * *', async () => {
+        console.log('⏰ [CRON 3:00 AM] Revisando faltantes recientes/próximos...');
+        try {
+          await revisarFaltantesRapido(2);
+        } catch (err) {
+          console.error('❌ Error en revisión de las 3:00 AM:', err.message);
+        }
       });
     });
   })
@@ -381,7 +169,7 @@ app.get('/api/animes/:id', async (req, res) => {
 // API DE ANIMES (OBTENER CON PAGINACIÓN Y FILTROS)
 app.get('/api/animes', async (req, res) => {
     try {
-const page = parseInt(req.query.page) || 1;
+        const page = parseInt(req.query.page) || 1;
         const allItems = req.query.all === 'true';
         const requestedLimit = parseInt(req.query.limit) || 24;
         const limit = allItems ? 0 : Math.min(Math.max(requestedLimit, 1), 100);
@@ -891,8 +679,6 @@ app.get(/^\/(anime|ova|ona|pelicula|especial)\/(.+)$/i, async (req, res) => {
             return res.sendFile(path.join(__dirname, 'index.html'));
         }
 
-
-
         const ogTitle = escapeHtmlAttr(`${anime.titulo} - NEKOAOI`);
         const ogImage = escapeHtmlAttr(anime.imagenUrl);
 
@@ -1177,4 +963,3 @@ app.post('/api/serieson/recomendar', async (req, res) => {
     }
 });
 
-module.exports = app;
