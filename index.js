@@ -891,6 +891,8 @@ app.get(/^\/(anime|ova|ona|pelicula|especial)\/(.+)$/i, async (req, res) => {
             return res.sendFile(path.join(__dirname, 'index.html'));
         }
 
+
+
         const ogTitle = escapeHtmlAttr(`${anime.titulo} - NEKOAOI`);
         const ogImage = escapeHtmlAttr(anime.imagenUrl);
 
@@ -910,6 +912,268 @@ app.get(/^\/(anime|ova|ona|pelicula|especial)\/(.+)$/i, async (req, res) => {
     } catch (err) {
         console.error('Error generando Open Graph de anime:', err);
         return res.sendFile(path.join(__dirname, 'index.html'));
+    }
+});
+
+// --- SERIESON: MOTOR LOCAL SIN IA (MONGODB + ANILIST + EXCLUSIÓN DE MI LISTA) ---
+const MAPA_GENERO_ANILIST = {
+    'Acción': 'Action',
+    'Aventura': 'Adventure',
+    'Comedia': 'Comedy',
+    'Drama': 'Drama',
+    'Fantasía': 'Fantasy',
+    'Romance': 'Romance',
+    'Misterio': 'Mystery',
+    'Slice of Life': 'Slice of Life'
+};
+
+function planificarBusquedaLocal(answers = []) {
+    const listaRespuestas = Array.isArray(answers) ? answers : [];
+    const generosEn = [
+        ...new Set(
+            listaRespuestas
+                .map((a) => MAPA_GENERO_ANILIST[a?.genero] || a?.generoEn || null)
+                .filter(Boolean)
+        )
+    ];
+
+    const tagsEn = [
+        ...new Set(
+            listaRespuestas.flatMap((a) => (Array.isArray(a?.tags) ? a.tags : []))
+        )
+    ];
+
+    const minCaps = listaRespuestas.find((a) => typeof a?.minCaps === 'number')?.minCaps ?? null;
+    const maxCaps = listaRespuestas.find((a) => typeof a?.maxCaps === 'number')?.maxCaps ?? null;
+    const minAnio = listaRespuestas.find((a) => typeof a?.minAnio === 'number')?.minAnio ?? null;
+    const maxAnio = listaRespuestas.find((a) => typeof a?.maxAnio === 'number')?.maxAnio ?? null;
+
+    return {
+        genresEn: generosEn,
+        tagsEn,
+        minCaps,
+        maxCaps,
+        minAnio,
+        maxAnio
+    };
+}
+
+async function buscarCandidatosAniList(plan) {
+    const query = `
+        query ($genre: String, $tag: String, $page: Int) {
+            Page(page: $page, perPage: 25) {
+                media(
+                    type: ANIME,
+                    genre: $genre,
+                    tag: $tag,
+                    isAdult: false,
+                    sort: [SCORE_DESC, ID_DESC]
+                ) {
+                    id
+                    title { romaji english }
+                    seasonYear
+                    episodes
+                    averageScore
+                    format
+                    genres
+                    description(asHtml: false)
+                    coverImage { large }
+                }
+            }
+        }
+    `;
+
+    try {
+        const res = await axios.post(
+            'https://graphql.anilist.co',
+            {
+                query,
+                variables: {
+                    genre: plan.genresEn[0] || null,
+                    tag: plan.tagsEn[0] || null,
+                    page: Math.floor(Math.random() * 4) + 1
+                }
+            },
+            { timeout: 8000 }
+        );
+
+        const mediaList = res.data?.data?.Page?.media || [];
+        return mediaList
+            .filter((m) => !m.genres?.some((g) => String(g).toLowerCase().includes('hentai')))
+            .map((m) => ({
+                idAnilist: m.id,
+                titulo: m.title?.romaji || m.title?.english || 'Sin título',
+                anio: m.seasonYear || null,
+                episodios: m.episodes || null,
+                puntuacion: m.averageScore ? Number((m.averageScore / 10).toFixed(1)) : 7.5,
+                tipo: m.format === 'MOVIE' ? 'Película' : 'Serie',
+                generos: m.genres || [],
+                sinopsis: (m.description || '').replace(/<[^>]*>?/gm, '').slice(0, 220),
+                imagenUrl: m.coverImage?.large || '',
+                fuente: 'anilist'
+            }));
+    } catch (_) {
+        return [];
+    }
+}
+
+function construirMotivoLocal(anime, plan) {
+    const razones = [];
+
+    if (Array.isArray(anime.generos) && anime.generos.length > 0) {
+        razones.push(`géneros ${anime.generos.slice(0, 2).join(', ')}`);
+    }
+    if (anime.anio) {
+        razones.push(`estrenado en ${anime.anio}`);
+    }
+    if (typeof anime.episodios === 'number' && anime.episodios > 0) {
+        razones.push(`${anime.episodios} cap.`);
+    }
+    if (anime.fuente === 'catalogo') {
+        razones.push('selección de tu catálogo');
+    } else if (anime.fuente === 'anilist') {
+        razones.push('descubrimiento de AniList');
+    }
+
+    if (plan.minCaps || plan.maxCaps) {
+        razones.push('ajustado a tu duración preferida');
+    }
+
+    return razones.length > 0
+        ? `Encaja con tus filtros: ${razones.join(' · ')}.`
+        : 'Coincide con tus respuestas del quiz y evita títulos repetidos.';
+}
+
+function seleccionarSinIA(plan, candidatos, count = 5) {
+    const generosBuscados = new Set((plan.genresEn || []).map((g) => String(g).toLowerCase()));
+
+    const puntuados = candidatos.map((item) => {
+        let score = (Number(item.puntuacion) || 7) + Math.random() * 2.5;
+
+        const generosItem = Array.isArray(item.generos)
+            ? item.generos.map((g) => String(g).toLowerCase())
+            : [];
+
+        const coincidenciasGenero = generosItem.filter((g) => generosBuscados.has(g)).length;
+        score += coincidenciasGenero * 2;
+
+        if (plan.minAnio && item.anio && Number(item.anio) < Number(plan.minAnio)) score -= 2;
+        if (plan.maxAnio && item.anio && Number(item.anio) > Number(plan.maxAnio)) score -= 2;
+
+        if (typeof item.episodios === 'number' && item.episodios > 0) {
+            if (plan.minCaps && item.episodios < Number(plan.minCaps)) score -= 1.5;
+            if (plan.maxCaps && item.episodios > Number(plan.maxCaps)) score -= 1.5;
+        }
+
+        return { item, score };
+    });
+
+    puntuados.sort((a, b) => b.score - a.score);
+
+    const resultado = [];
+    const usados = new Set();
+
+    for (const { item } of puntuados) {
+        const key = String(item._id || item.idAnilist || item.titulo).trim().toLowerCase();
+        if (!key || usados.has(key)) continue;
+        usados.add(key);
+
+        resultado.push({
+            ...item,
+            motivoIA: construirMotivoLocal(item, plan)
+        });
+
+        if (resultado.length >= count) break;
+    }
+
+    return resultado;
+}
+
+app.post('/api/serieson/recomendar', async (req, res) => {
+    try {
+        const answers = Array.isArray(req.body?.answers) ? req.body.answers : [];
+        const usuarioId = req.body?.usuarioId;
+        const excludeKeys = new Set(
+            (Array.isArray(req.body?.excludeKeys) ? req.body.excludeKeys : [])
+                .map((k) => String(k || '').trim().toLowerCase())
+                .filter(Boolean)
+        );
+
+        const excluidosIds = new Set();
+        const excluidosTitulos = new Set();
+
+        if (usuarioId) {
+            let userDocId = null;
+            if (mongoose.Types.ObjectId.isValid(usuarioId)) {
+                userDocId = usuarioId;
+            } else {
+                const uFound = await User.findOne({
+                    $or: [{ email: usuarioId }, { username: usuarioId }]
+                })
+                    .select('_id')
+                    .lean();
+                if (uFound) userDocId = uFound._id;
+            }
+
+            if (userDocId) {
+                const listaDocs = await UserAnime.find({ usuario: userDocId })
+                    .populate('anime', 'titulo')
+                    .lean();
+                for (const item of listaDocs) {
+                    if (item?.anime?._id) excluidosIds.add(String(item.anime._id));
+                    if (item?.anime?.titulo) {
+                        excluidosTitulos.add(String(item.anime.titulo).trim().toLowerCase());
+                    }
+                }
+            }
+        }
+
+        const plan = planificarBusquedaLocal(answers);
+
+        const filtroMongo = { esAdulto: { $ne: true } };
+        if (plan.genresEn.length > 0) {
+            filtroMongo.generos = {
+                $in: plan.genresEn.map((g) => new RegExp(`^${g}$`, 'i'))
+            };
+        }
+        if (plan.minAnio || plan.maxAnio) {
+            filtroMongo.anio = {};
+            if (plan.minAnio) filtroMongo.anio.$gte = Number(plan.minAnio);
+            if (plan.maxAnio) filtroMongo.anio.$lte = Number(plan.maxAnio);
+        }
+
+        const mongoDocs = await Anime.find(filtroMongo)
+            .sort({ puntuacion: -1, _id: -1 })
+            .limit(80)
+            .lean();
+
+        const joyasMongo = mongoDocs
+            .slice(Math.floor(mongoDocs.length * 0.25))
+            .map((doc) => ({
+                ...doc,
+                fuente: 'catalogo'
+            }));
+
+        const candidatosAniList = await buscarCandidatosAniList(plan);
+
+        const combinados = [...joyasMongo, ...candidatosAniList].filter((item) => {
+            if (!item || !item.titulo) return false;
+            const idStr = item._id ? String(item._id) : '';
+            const titleLower = String(item.titulo).trim().toLowerCase();
+            const key = idStr || (item.idAnilist ? String(item.idAnilist) : titleLower);
+
+            if (idStr && excluidosIds.has(idStr)) return false;
+            if (excluidosTitulos.has(titleLower)) return false;
+            if (excludeKeys.has(key.toLowerCase()) || excludeKeys.has(titleLower)) return false;
+            return true;
+        });
+
+        const recomendaciones = seleccionarSinIA(plan, combinados, 5);
+
+        return res.status(200).json({ recomendaciones });
+    } catch (error) {
+        console.error('Error en POST /api/serieson/recomendar:', error);
+        return res.status(500).json({ error: 'Error al generar recomendaciones de SeriesOn' });
     }
 });
 

@@ -644,77 +644,78 @@
         </section>
 
         <!-- PESTAÑA 5: SERIESON -->
-        <section id="section-serieson" class="tab-section hidden space-y-6">
-            <div class="bg-cardbg border border-accent/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-                <div class="absolute -right-20 -top-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+<section id="section-serieson" class="tab-section hidden space-y-6">
+    <div class="bg-cardbg border border-accent/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                <div class="max-w-3xl mx-auto">
-                    <div class="text-center mb-8">
-                        <div class="inline-flex items-center gap-2 bg-accent/20 text-accent border border-accent/30 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider mb-3">
-                            <i class="fa-solid fa-circle-question"></i> SERIESON QUIZ INTERACTIVO 🐱
-                        </div>
-                        <h3 class="text-3xl font-extrabold text-white mb-2">Encuentra tu próximo anime ideal</h3>
-                        <p class="text-gray-400 text-sm">Responde este test de 10 preguntas y Neko consultará para recomendarte una serie única.</p>
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-accent/20 text-accent border border-accent/30 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider mb-3">
+                    <i class="fa-solid fa-circle-question"></i> SERIESON QUIZ INTERACTIVO 🐱
+                </div>
+                <h3 class="text-3xl font-extrabold text-white mb-2">Encuentra tu próximo anime ideal</h3>
+                <p class="text-gray-400 text-sm">Responde este test de 6 preguntas y Neko consultará para armarte un Top 5 sin repetidos.</p>
+            </div>
+
+            <div id="quizContainer" class="bg-darkbg border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+
+                <!-- Pantalla Inicial -->
+                <div id="quizWelcomeView" class="text-center py-6 space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center text-accent text-3xl shadow-lg">
+                        <span class="text-4xl">🐱</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="text-xl font-bold text-white">¿Listo para el test otaku?</h4>
+                        <p class="text-xs text-gray-400 max-w-md mx-auto">Te haremos 6 preguntas clave para encontrar joyas ocultas y recomendaciones nuevas para ti.</p>
+                    </div>
+                    <button type="button" onclick="startSeriesOnQuiz()" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:scale-105 text-white px-8 py-3 rounded-xl font-bold text-sm transition shadow-lg shadow-pink-500/30 cursor-pointer">
+                        <i class="fa-solid fa-play mr-2"></i> Comenzar Quiz SeriesOn
+                    </button>
+                </div>
+
+                <!-- Pantalla de Preguntas -->
+                <div id="quizQuestionsView" class="hidden space-y-6">
+                    <div class="flex items-center justify-between text-xs text-gray-400 border-b border-gray-800 pb-3">
+                        <span id="quizProgressText" class="font-bold text-accent">Pregunta 1 de 6</span>
+                        <span id="quizCategoryBadge" class="bg-gray-800 px-2.5 py-1 rounded-lg text-pink-400 font-bold">Preferencias</span>
                     </div>
 
-                    <div id="quizContainer" class="bg-darkbg border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="space-y-4">
+                        <h4 id="quizQuestionTitle" class="text-lg sm:text-xl font-bold text-white"></h4>
+                        <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3 pt-2"></div>
+                    </div>
+                </div>
 
-                        <!-- Pantalla Inicial -->
-                        <div id="quizWelcomeView" class="text-center py-6 space-y-6">
-                            <div class="w-20 h-20 mx-auto rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center text-accent text-3xl shadow-lg">
-                                <span class="text-4xl">🐱</span>
-                            </div>
-                            <div class="space-y-2">
-                                <h4 class="text-xl font-bold text-white">¿Listo para el test otaku?</h4>
-                                <p class="text-xs text-gray-400 max-w-md mx-auto">Te haremos 10 preguntas clave para dar en el blanco con tu siguiente gran maratón.</p>
-                            </div>
-                            <button onclick="startSeriesOnQuiz()" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:scale-105 text-white px-8 py-3 rounded-xl font-bold text-sm transition shadow-lg shadow-pink-500/30 cursor-pointer">
-                                <i class="fa-solid fa-play mr-2"></i> Comenzar Quiz SeriesOn
-                            </button>
-                        </div>
+                <!-- Pantalla de Carga Animada con el Gato -->
+                <div id="quizCargando" class="hidden text-center py-16 space-y-4">
+                    <div class="inline-block animate-bounce text-6xl">🐱💤</div>
+                    <h3 class="text-2xl font-bold text-pink-400">Neko está consultando el archivo otaku...</h3>
+                    <p class="text-gray-400 text-xs">Comparando catálogo y AniList, excluyendo tu lista y buscando joyas ocultas...</p>
+                </div>
 
-                        <!-- Pantalla de Preguntas -->
-                        <div id="quizQuestionsView" class="hidden space-y-6">
-                            <div class="flex items-center justify-between text-xs text-gray-400 border-b border-gray-800 pb-3">
-                                <span id="quizProgressText" class="font-bold text-accent">Pregunta 1 de 10</span>
-                                <span id="quizCategoryBadge" class="bg-gray-800 px-2.5 py-1 rounded-lg text-pink-400 font-bold">Preferencias</span>
-                            </div>
+                <!-- Pantalla de Resultado -->
+                <div id="quizResultView" class="hidden space-y-6 text-center py-4">
+                    <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold mb-2">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> ¡Top 5 Encontrado!
+                    </div>
+                    <h4 class="text-2xl font-extrabold text-white">Tu Top 5 recomendado por Neko es:</h4>
 
-                            <div class="space-y-4">
-                                <h4 id="quizQuestionTitle" class="text-lg sm:text-xl font-bold text-white"></h4>
-                                <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3 pt-2"></div>
-                            </div>
-                        </div>
+                    <div id="quizResultContent" class="bg-cardbg border border-pink-500/40 rounded-2xl p-6 text-left max-w-xl mx-auto shadow-xl text-gray-200 space-y-3"></div>
 
-                        <!-- Pantalla de Carga Animada con el Gato -->
-                        <div id="quizCargando" class="hidden text-center py-16 space-y-4">
-                            <div class="inline-block animate-bounce text-6xl">🐱💤</div>
-                            <h3 class="text-2xl font-bold text-pink-400">Neko está consultando el archivo otaku...</h3>
-                            <p class="text-gray-400 text-xs">Analizando tus respuestas para traerte una recomendación única y fresca (cero repetidos 🔮)...</p>
-                        </div>
-
-                        <!-- Pantalla de Resultado -->
-                        <div id="quizResultView" class="hidden space-y-6 text-center py-4">
-                            <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold mb-2">
-                                <i class="fa-solid fa-circle-check mr-1.5"></i> ¡Match Perfecto Encontrado!
-                            </div>
-                            <h4 class="text-2xl font-extrabold text-white">Tu anime recomendado por Neko es:</h4>
-
-                            <div id="quizResultContent" class="bg-cardbg border border-pink-500/40 rounded-2xl p-6 text-left max-w-xl mx-auto shadow-xl text-gray-200 space-y-3"></div>
-
-                            <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
-                                <button onclick="startSeriesOnQuiz()" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition border border-gray-700 cursor-pointer">
-                                    <i class="fa-solid fa-rotate-right mr-1"></i> Repetir Quiz
-                                </button>
-                                <button onclick="switchTab('inicio')" class="bg-accent hover:bg-accenthover text-white px-6 py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-accent/20 cursor-pointer">
-                                    Ver en la Plataforma
-                                </button>
-                            </div>
-                        </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                        <button type="button" onclick="startSeriesOnQuiz()" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition border border-gray-700 cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Repetir Quiz
+                        </button>
+                        <button type="button" onclick="switchTab('inicio')" class="bg-accent hover:bg-accenthover text-white px-6 py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-accent/20 cursor-pointer">
+                            Ver en la Plataforma
+                        </button>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
+
 
         <!-- PESTAÑA 6: FORO COMUNITARIO NEKOAOI -->
         <section id="section-foro" class="tab-section hidden space-y-6 max-w-7xl mx-auto">
@@ -1468,20 +1469,7 @@
         let currentShareData = { title: '', url: '' };
         let isLoginMode = true;
 
-        let quizCurrentStep = 0;
-        let quizAnswers = [];
-        const seriesOnQuestions = [
-            { texto: "¿Qué género principal te apetece más hoy?", opciones: ["Shounen de acción épica", "Seinen maduro y psicológico", "Romance / Shoujo o Josei", "Isekai / Fantasía con mundos nuevos", "Slice of Life / Comedia relajada"] },
-            { texto: "¿Cómo prefieres que sea el protagonista?", opciones: ["Un héroe optimista que nunca se rinde", "Un anti-héroe oscuro o misterioso", "Un genio calculador", "Un personaje ordinario atrapado en situaciones locas", "Una protagonista fuerte e independiente"] },
-            { texto: "¿Qué nivel de oscuridad o seriedad buscas?", opciones: ["Totalmente alegre y divertido", "Balanceado (acción con momentos ligeros)", "Oscuro, con giros trágicos y maduros", "Terror, misterio y thriller psicológico"] },
-            { texto: "¿Qué ritmo de historia prefieres?", opciones: ["Acción frenética desde el capítulo 1", "Construcción de mundo lenta y detallada (Slow burn)", "Misterios que se resuelven poco a poco", "Capítulos independientes y relajados"] },
-            { texto: "¿Qué época o ambientación te llama más la atención?", opciones: ["Japón feudal / Samuráis / Mitología", "Futuro cyberpunk / Ciencia ficción espacial", "Escuela preparatoria moderna de la vida real", "Mundo de fantasía medieval clásico con magia"] },
-            { texto: "¿Qué tan largo te gustaría que fuera?", opciones: ["Cortito (12 a 24 episodios, historia cerrada)", "Mediano (dos o tres temporadas, 50+ episodios)", "Largo / Legendario (más de 100 episodios)", "Una película anime de alta calidad"] },
-            { texto: "¿Qué tan importante es la animación y la banda sonora?", opciones: ["Vital: Exijo peleas fluidas y música épica", "Importante, pero me importa más la trama", "Me da igual, con que la historia sea buena basta"] },
-            { texto: "¿Buscas algún elemento en específico?", opciones: ["Magia y poderes rotos", "Estrategia mental y batallas de intelecto", "Comedia romántica con tensión", "Viajes en el tiempo o paradojas temporales"] },
-            { texto: "¿Prefieres animes populares o joyas ocultas?", opciones: ["Joyas ocultas poco conocidas que sorprendan", "Clásicos modernos imperdibles", "Me da igual, sorpréndeme con algo único"] },
-            { texto: "Para terminar: ¿Alguna condición extra que te encante?", opciones: ["Que tenga un plot-twist brutal al final", "Que los personajes secundarios tengan gran desarrollo", "Que trate sobre superación personal o arte", "Ninguna, confío plenamente en Neko"] }
-        ];
+
 
         function getParsedUser(rawValue = null) {
             const source = rawValue !== null ? rawValue : localStorage.getItem('anibase_user');
@@ -2405,7 +2393,7 @@ function getTodayDatekey() {
 
 
 function renderDailyGenreSections() {
-  const sourceList = homeAnimesPool.length > 0 ? homeAnimesPool : allAnimes;
+    const sourceList = (Array.isArray(allAnimes) && allAnimes.length > 0) ? allAnimes : homeAnimesPool;
   if (!Array.isArray(sourceList) || sourceList.length === 0) return;
 
   const datekey = getTodayDatekey();
@@ -3530,79 +3518,13 @@ openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigo
             }
         }
 
-        function startSeriesOnQuiz() {
-            quizCurrentStep = 0;
-            quizAnswers = [];
-            document.getElementById('quizWelcomeView').classList.add('hidden');
-            document.getElementById('quizResultView').classList.add('hidden');
-            document.getElementById('quizQuestionsView').classList.remove('hidden');
-            renderSeriesOnQuestion();
-        }
 
-        function renderSeriesOnQuestion() {
-            if (quizCurrentStep >= seriesOnQuestions.length) {
-                evaluarSeriesOnQuizLocal();
-                return;
-            }
-            const q = seriesOnQuestions[quizCurrentStep];
-            document.getElementById('quizProgressText').textContent = `Pregunta ${quizCurrentStep + 1} de 10`;
-            document.getElementById('quizQuestionTitle').textContent = q.texto;
 
-            const container = document.getElementById('quizOptionsContainer');
-            container.innerHTML = '';
 
-            q.opciones.forEach((opcion) => {
-                const btn = document.createElement('button');
-                btn.className = "bg-darkbg hover:bg-gray-800 border border-gray-800 hover:border-pink-500 text-gray-200 text-left p-4 rounded-xl text-sm font-medium transition flex items-center justify-between group shadow cursor-pointer";
-                btn.innerHTML = `<span>${opcion}</span><i class="fa-solid fa-chevron-right text-gray-600 group-hover:text-pink-400"></i>`;
-                btn.onclick = () => seleccionarOpcionQuiz(opcion);
-                container.appendChild(btn);
-            });
-        }
 
-        function seleccionarOpcionQuiz(opcionElegida) {
-            quizAnswers.push(opcionElegida);
-            quizCurrentStep++;
-            renderSeriesOnQuestion();
-        }
 
-        function evaluarSeriesOnQuizLocal() {
-            document.getElementById('quizQuestionsView').classList.add('hidden');
-            document.getElementById('quizCargando').classList.remove('hidden');
 
-            setTimeout(() => {
-                let animeRecomendado = allAnimes[0] || {
-                    titulo: "Frieren: Beyond Journey's End",
-                    generos: ["Fantasía", "Aventura", "Drama"],
-                    sinopsis: "Una maga elfa tras derrotar al Rey Demonio se embarca en un viaje de descubrimiento emocional.",
-                    puntuacion: "9.3",
-                    tipo: "Serie"
-                };
 
-                if (allAnimes.length > 0) {
-                    const idx = Math.floor(Math.random() * allAnimes.length);
-                    animeRecomendado = allAnimes[idx];
-                }
-
-                document.getElementById('quizCargando').classList.add('hidden');
-                document.getElementById('quizResultView').classList.remove('hidden');
-
-                const imageUrl = animeRecomendado.imagenUrl || `https://placehold.co/400x550/181a20/13C8D6?text=${encodeURIComponent(animeRecomendado.titulo || 'Anime')}`;
-
-                document.getElementById('quizResultContent').innerHTML = `
-                    <div class="flex flex-col sm:flex-row gap-4 items-center">
-                        <img src="${imageUrl}" class="w-28 h-36 rounded-xl object-contain border border-gray-800 bg-gray-900">
-                        <div class="space-y-1 text-left">
-                            <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded border border-accent/30 text-[10px]">${animeRecomendado.tipo || 'Serie'}</span>
-                            <h5 class="text-lg font-bold text-white">${animeRecomendado.titulo}</h5>
-                            <p class="text-xs text-gray-400 leading-relaxed">${animeRecomendado.sinopsis || 'Recomendación perfecta elegida según tus elecciones.'}</p>
-                            <p class="text-[11px] text-emerald-400 font-bold pt-1"><i class="fa-solid fa-circle-check"></i> Coincide con tu búsqueda</p>
-                        </div>
-                    </div>
-                `;
-                showToast("¡Quiz completado con éxito!", "success");
-            }, 1200);
-        }
 
         async function handleFormSubmit(event) {
             event.preventDefault();
@@ -4646,5 +4568,8 @@ async function reportPost(postId) {
             }
         }
     </script>
+
+<script src="serieson.js"></script>
+
 </body>
 </html>
