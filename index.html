@@ -585,6 +585,28 @@
                     </div>
                 </div>
 
+
+<div class="flex items-center justify-between gap-2 mb-3">
+  <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Filtros de búsqueda</span>
+  <div class="flex items-center gap-2">
+    <button
+      type="button"
+      onclick="resetDirectoryFilters()"
+      class="bg-accent hover:bg-accenthover text-white px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+      <i class="fa-solid fa-rotate-right mr-1"></i>Reiniciar Filtros
+    </button>
+    <button
+      type="button"
+      onclick="toggleFiltrosDirectorio()"
+      aria-label="Abrir o cerrar filtros"
+      class="w-9 h-9 rounded-xl bg-darkbg hover:bg-gray-800 border border-gray-700 text-gray-100 flex items-center justify-center shrink-0 cursor-pointer transition">
+      <i class="fa-solid fa-bars text-sm"></i>
+    </button>
+  </div>
+</div>
+
+<div id="panelFiltrosDirectorio" class="hidden">
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
@@ -639,11 +661,6 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button onclick="resetDirectoryFilters()" class="bg-accent hover:bg-accenthover text-white px-4 py-2 rounded-xl text-xs font-semibold transition shadow-lg shadow-accent/20 cursor-pointer">
-                        <i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar Filtros
-                    </button>
-                </div>
             </div>
 
             <div id="directoryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"></div>
@@ -699,7 +716,8 @@
             <div id="temporadasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"></div>
         </section>
 
-        <!-- PESTAÑA 4: MI LISTA & COMPARTIR -->
+
+<!-- PESTAÑA 4: MI LISTA & COMPARTIR -->
         <section id="section-milista" class="tab-section hidden space-y-6">
             <div class="bg-cardbg border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-xl">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-800">
@@ -707,9 +725,6 @@
                         <h3 class="text-xl font-bold text-white">Mi Lista Personal</h3>
                         <p class="text-xs text-gray-400">Clasifica y comparte tus animes favoritos con amigos</p>
                     </div>
-                    <button onclick="shareMyList()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-emerald-900/30 cursor-pointer">
-                        <i class="fa-solid fa-share-nodes"></i> Compartir mi Lista con Amigos
-                    </button>
                 </div>
 
                 <div class="flex flex-wrap gap-2 mb-6 border-b border-gray-800 pb-4">
@@ -724,57 +739,78 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
-                        <input type="text" id="listSearchInput" oninput="onListFilterChange()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Filtros de mi lista</span>
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="resetListFilters()"
+                            class="bg-accent hover:bg-accenthover text-white px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1"></i>Reiniciar Filtros
+                        </button>
+                        <button
+                            type="button"
+                            onclick="toggleFiltrosMiLista()"
+                            aria-label="Abrir o cerrar filtros de mi lista"
+                            class="w-9 h-9 rounded-xl bg-darkbg hover:bg-gray-800 border border-gray-700 text-gray-100 flex items-center justify-center shrink-0 cursor-pointer transition">
+                            <i class="fa-solid fa-bars text-sm"></i>
+                        </button>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
-                        <select id="listAnioFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="">Todos los años</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
-                        <select id="listGeneroFilter" onchange="onListFilterChange()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="">Todos los géneros</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
-                        <select id="listTagFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="">Todas las etiquetas</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
-                        <select id="listEstadoFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="">Todos los estados</option>
-                            <option value="En emisión">En emisión</option>
-                            <option value="Finalizado">Finalizado</option>
-                            <option value="Próximamente">Próximamente</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
-                        <select id="listTipoFilter" onchange="onListFilterChange()"  class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="">Todos los tipos</option>
-                            <option value="Serie">Serie</option>
-                            <option value="Película">Película</option>
-                            <option value="OVA">OVA</option>
-                            <option value="ONA">ONA</option>
-                            <option value="Especial">Especial</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
-                        <select id="listSortOrder" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
-                            <option value="popular_desc">🔥 Más populares</option>
-                            <option value="popular_asc">📉 Menos populares</option>
-                            <option value="recent">⏰ Recién agregados</option>
-                            <option value="az">🔤 Alfabético (A-Z)</option>
-                        </select>
+                </div>
+
+                <div id="panelFiltrosMiLista" class="hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Buscar por nombre</label>
+                            <input type="text" id="listSearchInput" oninput="onListFilterChange()" placeholder="Título..." class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Año</label>
+                            <select id="listAnioFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="">Todos los años</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Género</label>
+                            <select id="listGeneroFilter" onchange="onListFilterChange()" class="genre-select-options w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="">Todos los géneros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Etiqueta (Tag)</label>
+                            <select id="listTagFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="">Todas las etiquetas</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Estado</label>
+                            <select id="listEstadoFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="">Todos los estados</option>
+                                <option value="En emisión">En emisión</option>
+                                <option value="Finalizado">Finalizado</option>
+                                <option value="Próximamente">Próximamente</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Tipo</label>
+                            <select id="listTipoFilter" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="">Todos los tipos</option>
+                                <option value="Serie">Serie</option>
+                                <option value="Película">Película</option>
+                                <option value="OVA">OVA</option>
+                                <option value="ONA">ONA</option>
+                                <option value="Especial">Especial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ordenar por</label>
+                            <select id="listSortOrder" onchange="onListFilterChange()" class="w-full bg-darkbg border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-accent transition">
+                                <option value="popular_desc">🔥 Más populares</option>
+                                <option value="popular_asc">📉 Menos populares</option>
+                                <option value="recent">⏰ Recién agregados</option>
+                                <option value="az">🔤 Alfabético (A-Z)</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
@@ -1390,6 +1426,7 @@
     </div>
 </div>
 </div>
+
 
     <!-- Modal de Autenticación -->
     <div id="authModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
@@ -3315,17 +3352,6 @@ openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigo
                             <div class="flex flex-wrap gap-1.5" id="modal-tags-container"></div>
                         </div>
 
-                        <div class="bg-darkbg/80 border border-gray-800 p-3 rounded-2xl space-y-2">
-                            <span class="text-xs font-bold text-gray-300 block"><i class="fa-solid fa-music text-gemini mr-1.5"></i> Openings & Endings</span>
-                            <div class="flex gap-2 pt-1">
-                                <a href="https://open.spotify.com/search/${encodeURIComponent(anime.titulo + ' ost')}" target="_blank" class="bg-emerald-950/60 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                    <i class="fa-brands fa-spotify text-emerald-400"></i> Spotify OST
-                                </a>
-                                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(anime.titulo + ' opening')}" target="_blank" class="bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                    <i class="fa-brands fa-youtube text-accent"></i> YouTube Openings
-                                </a>
-                            </div>
-                        </div>
 
                         <div class="grid grid-cols-3 gap-2 my-3">
                             <button onclick="toggleListStatus('${anime._id}', 'planeo'); openAnimeDetail('${anime._id}')" class="text-xs py-2 px-1 rounded-xl border transition cursor-pointer font-bold ${
@@ -3381,6 +3407,48 @@ openShareModal(`Compartir "${anime.titulo}"`, "Recomienda este anime a tus amigo
             document.getElementById('detailModal').classList.remove('hidden');
             document.getElementById('detailModal').classList.add('flex');
         }
+
+        function pintarListaTemas(contenedorId, temas = [], vacioTexto = 'Sin temas registrados.') {
+  const ul = document.getElementById(contenedorId);
+  if (!ul) return;
+
+  if (!Array.isArray(temas) || temas.length === 0) {
+    ul.innerHTML = `<li class="text-gray-400 italic">${vacioTexto}</li>`;
+    return;
+  }
+
+  ul.innerHTML = temas
+    .map((tema, i) => {
+      const textoTema = typeof tema === 'string'
+        ? tema
+        : (tema?.titulo || tema?.title || tema?.name || JSON.stringify(tema));
+      const seguro = String(textoTema).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const escapadoJs = String(textoTema).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return `
+        <li class="flex items-center justify-between gap-2 bg-gray-900/80 border border-gray-800 rounded-xl px-3 py-2">
+          <span class="select-all"><strong class="text-gray-400 mr-1.5">${i + 1}.</strong>${seguro}</span>
+          <button
+            type="button"
+            onclick="copiarTextoTema('${escapadoJs}', this)"
+            class="text-[11px] px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 shrink-0 cursor-pointer">
+            Copiar
+          </button>
+        </li>
+      `;
+    })
+    .join('');
+}
+
+function copiarTextoTema(texto, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copiado';
+      setTimeout(() => { btn.textContent = original; }, 1200);
+    }).catch(() => {});
+  }
+}
+
 
         function closeDetailModal() {
             document.getElementById('detailModal').classList.remove('flex');
@@ -4685,6 +4753,40 @@ async function reportPost(postId) {
 
             renderReviewsModalContent(animeId);
         }
+
+        function toggleFiltrosDirectorio() {
+  const panel = document.getElementById('panelFiltrosDirectorio');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+}
+
+function toggleFiltrosMiLista() {
+  const panel = document.getElementById('panelFiltrosMiLista');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+}
+
+ function resetListFilters() {
+  const search = document.getElementById('listSearchInput');
+  const anio = document.getElementById('listAnioFilter');
+  const genero = document.getElementById('listGeneroFilter');
+  const tag = document.getElementById('listTagFilter');
+  const estado = document.getElementById('listEstadoFilter');
+  const tipo = document.getElementById('listTipoFilter');
+  const sort = document.getElementById('listSortOrder');
+
+  if (search) search.value = '';
+  if (anio) anio.value = '';
+  if (genero) genero.value = '';
+  if (tag) tag.value = '';
+  if (estado) estado.value = '';
+  if (tipo) tipo.value = '';
+  if (sort) sort.value = 'popular_desc';
+
+  if (typeof onListFilterChange === 'function') {
+    onListFilterChange();
+  }
+}
 
         function formatearFechaForo(fechaIso) {
             if (!fechaIso) return 'Reciente';
