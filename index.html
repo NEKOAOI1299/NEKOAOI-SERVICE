@@ -1921,6 +1921,8 @@ setInterval(async () => {
             }
         }
 
+        
+
 async function switchTab(tabId) {
             localStorage.setItem('anibase_current_tab', tabId);
 
@@ -1969,6 +1971,51 @@ let totalPages = 1;
 
 let listCurrentPage = 1;
 let listTotalPages = 1;
+
+function actualizarURL(paramsObj) {
+  const url = new URL(window.location.href);
+  Object.entries(paramsObj).forEach(([clave, valor]) => {
+    if (valor === null || valor === undefined || valor === '') {
+      url.searchParams.delete(clave);
+    } else {
+      url.searchParams.set(clave, valor);
+    }
+  });
+  window.history.replaceState({}, '', url.toString());
+}
+
+function restaurarEstadoDesdeURL() {
+  const params = new URLSearchParams(window.location.search);
+  const seccion = params.get('seccion');
+  const lista = params.get('lista');
+  const pagina = parseInt(params.get('pagina'), 10);
+
+  if (seccion) {
+    switchTab(seccion);
+  }
+
+  if (seccion === 'milista' && lista) {
+    setTimeout(() => {
+      if (typeof switchListCategory === 'function') {
+        switchListCategory(lista);
+      }
+      if (!isNaN(pagina) && pagina > 0) {
+        listCurrentPage = pagina;
+        actualizarURL({ seccion: 'milista', lista: lista, pagina: pagina });
+        if (typeof renderMiListaUI === 'function') renderMiListaUI();
+      }
+    }, 350);
+    return;
+  }
+
+  if (!isNaN(pagina) && pagina > 0) {
+    setTimeout(() => {
+      if (typeof filterDebounceTimer !== 'undefined') clearTimeout(filterDebounceTimer);
+      if (typeof fetchAnimes === 'function') fetchAnimes(pagina);
+    }, 350);
+  }
+}
+
 const LIST_PER_PAGE = 24; // 6 horizontal x 4 filas
 
 
@@ -2019,7 +2066,7 @@ const params = new URLSearchParams({
                 if (allAnimes.length > 0) {
     backupDirectoryAnimes = [...allAnimes];
 }
-                currentPage = data.currentPage || 1;
+currentPage = Number(page) || data.currentPage || 1;
                 totalPages = data.totalPages || Math.max(1, Math.ceil((data.totalAnimes || allAnimes.length) / 24));
 
                 document.getElementById('animeCount').textContent = `${data.totalAnimes || allAnimes.length} animes registrados (Página ${currentPage} de ${totalPages})`;
@@ -2056,10 +2103,11 @@ const params = new URLSearchParams({
         }
 
         function cambiarPagina(nuevaPagina) {
-            if (nuevaPagina < 1 || nuevaPagina > totalPages) return;
-            fetchAnimes(nuevaPagina);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+  if (nuevaPagina < 1 || nuevaPagina > totalPages) return;
+  actualizarURL({ seccion: 'directorio', pagina: nuevaPagina });
+  fetchAnimes(nuevaPagina);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 let filterDebounceTimer = null;
 
@@ -2707,8 +2755,10 @@ async function renderTemporadas() {
         btnActivo.classList.remove('bg-darkbg', 'border', 'border-gray-800', 'text-gray-300');
         btnActivo.classList.add('bg-accent', 'text-white', 'shadow-md');
     }
+
     activeListCat = cat;
     listCurrentPage = 1;
+    actualizarURL({ seccion: 'milista', lista: cat, pagina: 1 });
     renderMiListaUI();
 }
 
@@ -2860,10 +2910,11 @@ renderMiListaPagination();
 }
 
 function cambiarPaginaMiLista(nuevaPagina) {
-    if (nuevaPagina < 1 || nuevaPagina > listTotalPages) return;
-    listCurrentPage = nuevaPagina;
-    renderMiListaUI();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (nuevaPagina < 1 || nuevaPagina > listTotalPages) return;
+  listCurrentPage = nuevaPagina;
+  actualizarURL({ seccion: 'milista', pagina: nuevaPagina });
+  renderMiListaUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
         async function toggleListStatus(id, category) {
@@ -2908,7 +2959,9 @@ function cambiarPaginaMiLista(nuevaPagina) {
 
                 actualizarContadoresYVista();
                 renderHomeSections();
-                applyDirectoryFilters();
+                if (typeof currentPage !== 'undefined' && typeof fetchAnimes === 'function') {
+  fetchAnimes(currentPage);
+}
 
                 const respuesta = await fetch(`${BASE_URL}/api/mi-lista`, {
                     method: 'POST',
@@ -4857,6 +4910,15 @@ function toggleFiltrosMiLista() {
       splash.remove();
     }, 2800);
   })();
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (typeof restaurarEstadoDesdeURL === 'function') {
+      restaurarEstadoDesdeURL();
+    }
+  }, 900);
+});
+
 </script>
 
 </body>
